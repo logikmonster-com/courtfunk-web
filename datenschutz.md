@@ -1,0 +1,149 @@
+---
+layout: default
+title: Datenschutz
+permalink: /datenschutz/
+---
+# Datenschutzerklärung
+
+Stand: 10. Dezember 2026
+
+<div class="note" markdown="1">
+**Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
+</div>
+
+## 1. Kurz gesagt
+
+- Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK und ID-Nummer, und was du und dein Verein in der App eintragen.
+- Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Weitere Dienstleister gibt es nicht.
+- **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
+- Deine Daten sieht nur dein Verein – mit einer Ausnahme, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7).
+
+## 2. Wer verantwortlich ist {#verantwortlich}
+
+Courtfunk wird betrieben von:
+
+Christian Bormann  
+Zeppelinstr. 53a, 58313 Herdecke  
+E-Mail: [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com)
+
+Dabei gibt es zwei Rollen:
+
+| Wofür | Verantwortlich | Rolle von Courtfunk |
+|---|---|---|
+| **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
+| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse | **dein Verein** | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
+
+Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitung** geschlossen. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
+
+## 3. Welche Daten Courtfunk verarbeitet {#daten}
+
+### Dein Konto und Profil
+
+| Daten | Wofür | Wer sieht sie |
+|---|---|---|
+| E-Mail-Adresse | Anmeldung per Code | nur du (und der Betrieb, z. B. bei Support) – **nicht** dein Verein |
+| Anmeldecode | einmalige Anmeldung, 10 Minuten gültig | nur du |
+| Anzeigename | damit dich dein Team erkennt | Mitglieder deiner Vereine |
+| LK (Leistungsklasse), freiwillig | Meldereihenfolge, Aufstellung | Mitglieder deiner Vereine |
+| ID-Nummer des DTB, freiwillig | eindeutige Zuordnung im Kader; wird nicht geprüft und nirgendwo abgefragt | Mitglieder deiner Vereine |
+| Zeitpunkte von Anmeldung und letzter Änderung | Betrieb, Fehlersuche | Betrieb |
+
+### Vereinsdaten
+
+| Daten | Wofür |
+|---|---|
+| Verein: Name, Ort, Webseite, Farben, Logo, Einladungscode | Darstellung, Beitritt |
+| Mitgliedschaft: Rolle (Vereinsleitung/Mitglied), Status (wartet/bestätigt) | Zugriff auf die Vereinsdaten |
+| Mannschaften: Name, Saison, Liga, Spielformat | Organisation |
+| Kader: Meldeposition, Rolle (Mannschaftsführung/Spieler:in) | Organisation |
+| **Platzhalter:** Name, LK und ID-Nummer von Spieler:innen ohne Courtfunk-Konto, eingetragen von der Mannschaftsführung | damit der Kader vollständig ist |
+| Spieltage: Gegner, Termin, Ort, Treffpunkt, Notiz, Antwortfrist | Organisation |
+| Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
+| *geplant:* Aufstellung je Spieltag | wer welches Einzel und Doppel spielt |
+| *geplant:* Live-Stände je Partie mit „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat | Zwischenstände für alle im Verein |
+
+Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo.
+
+### Auf deinem Gerät
+
+- Deine **Anmeldung** (ein Sitzungsschlüssel) und der **zuletzt gewählte Verein** werden auf deinem Gerät gespeichert, damit du angemeldet bleibst. In der Web-Version liegt das im Speicher deines Browsers (Local Storage). Das ist technisch nötig (§ 25 Abs. 2 TDDDG) und dient nicht der Wiedererkennung über andere Seiten.
+- Courtfunk nutzt **keine Cookies**, keine Werbe-ID, keine Analyse- oder Absturzberichts-Werkzeuge und keine Standortdaten.
+- **Kamera:** nur, wenn du einen QR-Code zum Beitritt scannst. Das Bild wird auf dem Gerät ausgewertet und nicht gespeichert oder übertragen.
+- **Fotos/Dateien:** nur, wenn die Vereinsleitung ein Logo auswählt. Übertragen wird nur dieses eine Bild.
+
+## 4. Dienstleister {#dienstleister}
+
+| Dienst | Wofür | Wo |
+|---|---|---|
+| **Supabase** (Supabase Inc.) | Datenbank, Anmeldung, Speicher für Logos, Server-Funktionen | Server in der **EU (Frankfurt am Main)**, betrieben auf Amazon Web Services |
+| **Host Europe** (Host Europe GmbH, Köln) | Versand der Code-Mails über den Mailserver von logikmonster.com | Deutschland |
+| **GitHub Pages** (GitHub Inc.) | nur diese Webseite, nicht die App | USA (siehe Abschnitt 11) |
+| *geplant:* **Apple** und **Google** | nur als Zustelldienst für Mitteilungen (siehe Abschnitt 8) | – |
+
+Mit Supabase und Host Europe bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Supabase Inc. hat seinen Sitz in den USA. Die Daten liegen in Frankfurt; ein Zugriff aus den USA (z. B. durch den Support von Supabase) ist dennoch nicht vollständig auszuschließen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission im Vertrag mit Supabase.
+
+## 5. Anmeldung per E-Mail-Code {#anmeldung}
+
+- Du gibst deine E-Mail-Adresse ein, Supabase erzeugt einen 6-stelligen Code, und der Mailserver von **Host Europe** schickt ihn an dich (Absender `courtfunk@logikmonster.com`). Dabei laufen deine E-Mail-Adresse und der Code über die Server von Host Europe.
+- Die Code-Mail enthält **keine Links, keine Bilder und kein Tracking** (kein „Zählpixel“).
+- **Keine Anmeldung mit Apple, Google oder Facebook.** Diese Unternehmen erfahren über die Anmeldung nicht, dass du Courtfunk nutzt.
+- Zum Schutz vor Missbrauch protokolliert Supabase bei der Anmeldung technische Daten wie die **IP-Adresse** und den Gerätetyp und begrenzt, wie oft Codes angefordert werden können. Diese Protokolle werden nach kurzer Zeit automatisch gelöscht.
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzung von Courtfunk), für die Protokolle Art. 6 Abs. 1 lit. f DSGVO (Sicherheit).
+
+## 6. Logo und Farben von der Vereinswebseite {#vereinswebseite}
+
+Beim Anlegen oder Bearbeiten eines Vereins kann die Vereinsleitung **auf Wunsch** Logo und Farben von der Vereinswebseite vorschlagen lassen. Dafür ruft eine Server-Funktion von Courtfunk (bei Supabase in Frankfurt) die angegebene Webseite ab. Der Betreiber der Vereinswebseite sieht dabei die Adresse des Servers, **nicht deine**. Gespeichert wird nur, was die Vereinsleitung übernimmt. Damit die Funktion nicht missbraucht wird, merkt sich Courtfunk, wer wann einen Abruf gestartet hat (höchstens 5 pro Minute); dieser Eintrag wird **nach einer Stunde gelöscht**.
+
+## 7. Geteilte Ergebnis-Links (geplant) {#ergebnis-links}
+
+Ergebnisse und Zwischenstände eines Spieltags sollen sich als Bild, Text oder **Web-Link** teilen lassen – z. B. in die WhatsApp-Gruppe für Eltern und Fans. Den Link kann jeder öffnen, der ihn hat, auch ohne Courtfunk.
+
+- Der Link enthält einen **zufälligen, nicht erratbaren Schlüssel** und zeigt **nur diesen einen Spieltag**: Vereinsname, Logo, Farben, Gegner, Termin, Gesamtstand und die Partien. **Keine** Kader, Zu- und Absagen, Notizen oder anderen Spieltage.
+- **Namen** erscheinen so, wie es die Mannschaft eingestellt hat: vollständiger Name, nur Nachname, **Initialen (Standard)** oder neutral („Spieler 1“). Die Kürzung geschieht auf dem Server – der Link enthält nie vollere Namen als eingestellt. Gleiches gilt für Bild und Text.
+- Mannschaftsführung und Vereinsleitung können einen Link jederzeit **zurückziehen**; danach zeigt er nichts mehr. Von selbst verfällt er nicht.
+- Was einmal geteilt wurde (z. B. ein Bild in einem Gruppenchat), liegt danach auch beim jeweiligen Messenger; darauf hat Courtfunk keinen Einfluss. WhatsApp & Co. laden für die Vorschau die Seite des Links ab.
+
+Teilen ist eine Entscheidung des Vereins bzw. der Mannschaft (Rechtsgrundlage legt der Verein fest, in der Regel berechtigtes Interesse an der Berichterstattung über den Spielbetrieb).
+
+## 8. Push-Mitteilungen (geplant) {#push}
+
+Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufstellung steht – du spielst Einzel 3“). Dabei gilt:
+
+- **Apple und Google dienen nur als Zustelldienst.** Auf dem iPhone geht die Mitteilung **direkt über Apple** (Apple Push Notification Service), auf Android über **Google** (Firebase Cloud Messaging). Courtfunk legt dort **keine Daten ab** und nutzt **keine weiteren Dienste** von Google oder Firebase (keine Analyse, keine Absturzberichte, keine automatische Datensammlung).
+- **Keine Klarnamen in Mitteilungen.** Mitteilungen enthalten höchstens Vereins- und Mannschaftsnamen, Positionen und Zeiten – nie den Namen eines Mitglieds. Der Server prüft das vor dem Versand.
+- Courtfunk speichert dafür je Gerät einen **Geräteschlüssel (Token)**, die Plattform und wann das Gerät zuletzt gesehen wurde, sowie deine Einstellungen, welche Mitteilungen du möchtest. Apple bzw. Google sehen bei der Zustellung diesen Schlüssel und den Text der Mitteilung.
+- Mitteilungen gibt es nur, wenn du sie erlaubst. Du kannst sie in der App und in den Einstellungen deines Geräts jederzeit abschalten. Beim Abmelden und beim Löschen des Kontos werden die Geräteschlüssel gelöscht.
+- Im Browser gibt es keine Push-Mitteilungen.
+
+## 9. Speicherdauer und Löschen {#speicherdauer}
+
+- **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
+- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins.
+- **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Logo – werden gelöscht.
+- Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
+- **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.
+- **Mail-Protokolle** von Host Europe und Server-Protokolle von Supabase werden nach den kurzen Fristen dieser Anbieter gelöscht.
+- **E-Mails an uns** (Support) bewahren wir auf, solange wir sie zur Bearbeitung brauchen.
+
+## 10. Kinder und Jugendliche {#jugendliche}
+
+Für Jugendmannschaften gibt es noch keine eigenen Regeln. Bis dahin ist Courtfunk für Erwachsene gedacht. Personen unter 16 Jahren sollen Courtfunk nur mit Einwilligung ihrer Eltern nutzen.
+
+## 11. Diese Webseite {#webseite}
+
+Diese Webseite wird über **GitHub Pages** (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Wir setzen **keine Cookies, keine Analyse-Werkzeuge und keine externen Schriften** ein. Näheres in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+
+## 12. Testphase über TestFlight {#testflight}
+
+Während der Testphase wird Courtfunk auf dem iPhone über Apples **TestFlight** verteilt. Apple stellt uns dabei deinen Namen bzw. deine E-Mail-Adresse (falls du per E-Mail eingeladen wurdest), Installations- und Sitzungsdaten, Geräte- und iOS-Version, Absturzberichte (wenn du zustimmst) sowie Feedback, das du selbst sendest, zur Verfügung. Diese Daten nutzen wir nur, um Fehler zu beheben und die App zu verbessern. Für TestFlight gilt zusätzlich die Datenschutzerklärung von Apple.
+
+## 13. Deine Rechte {#rechte}
+
+Du hast das Recht auf **Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch** (Art. 15–21 DSGVO). Vieles kannst du direkt in der App erledigen (Profil bearbeiten, Konto löschen). Sonst schreib an [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com). Betrifft deine Anfrage Vereinsdaten, beziehen wir deinen Verein ein.
+
+Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für uns zuständigen **Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen**.
+
+## 14. Änderungen {#aenderungen}
+
+Ändert sich Courtfunk so, dass sich auch der Umgang mit Daten ändert (z. B. wenn die als „geplant“ markierten Funktionen kommen), passen wir diese Erklärung an. Das Datum oben zeigt den aktuellen Stand.
