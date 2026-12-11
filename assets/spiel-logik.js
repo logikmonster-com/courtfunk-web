@@ -1,0 +1,385 @@
+// Courtfunk – Rechenregeln für die öffentliche Ergebnis-Seite (#14).
+// Nachbau der Dart-Funktionen aus der App (lib/data/scoring.dart, serve.dart,
+// ticker.dart): Gesamtstand, Aufschlag, Breaks und automatische Ticker-Einträge.
+// Ändern sich die Regeln in der App, hier mitziehen (Prüfung: /tests/spiel.html).
+// Seite = "own" (der teilende Verein), "opp" = Gegner.
+(function (root) {
+  'use strict';
+
+  const other = (s) => (s === 'own' ? 'opp' : 'own');
+
+  function set(raw) {
+    return {
+      own: raw.own | 0,
+      opp: raw.opp | 0,
+      tbOwn: raw.tb_own == null ? null : raw.tb_own | 0,
+      tbOpp: raw.tb_opp == null ? null : raw.tb_opp | 0,
+    };
+  }
+
+  /** Stand einer Partie aus dem JSON des Servers. */
+  function score(raw) {
+    raw = raw || {};
+    return {
+      sets: (raw.sets || []).map(set),
+      status: raw.status === 'live' || raw.status === 'finished' ? raw.status : 'open',
+      outcome: raw.outcome === 'retired' || raw.outcome === 'walkover' ? raw.outcome : 'normal',
+      winner: raw.winner === 'own' || raw.winner === 'opp' ? raw.winner : null,
+    };
+  }
+
+  const EMPTY = score({});
+
+  function sameSet(a, b) {
+    return a.own === b.own && a.opp === b.opp && a.tbOwn === b.tbOwn && a.tbOpp === b.tbOpp;
+  }
+
+  function sameScore(a, b) {
+    return a.status === b.status && a.outcome === b.outcome && a.winner === b.winner &&
+      a.sets.length === b.sets.length && a.sets.every((s, i) => sameSet(s, b.sets[i]));
+  }
+
+  const isMatchTiebreak = (index, thirdSet) => index === 2 && thirdSet === 'match_tiebreak';
+  const isTiebreakSet = (s) => (s.own === 7 && s.opp === 6) || (s.own === 6 && s.opp === 7);
+  const hasTiebreak = (s) => s.tbOwn != null || s.tbOpp != null;
+  const isFinished = (s) => s.status === 'finished';
+
+  function setWinner(s, matchTiebreak) {
+    const diff = s.own - s.opp;
+    const hi = Math.max(s.own, s.opp);
+    const lo = Math.min(s.own, s.opp);
+    const done = matchTiebreak
+      ? hi >= 10 && Math.abs(diff) >= 2
+      : (hi === 6 && lo <= 4) || (hi === 7 && (lo === 5 || lo === 6));
+    if (!done) return null;
+    return diff > 0 ? 'own' : 'opp';
+  }
+
+  function matchWinner(sets, thirdSet) {
+    let own = 0, opp = 0;
+    for (let i = 0; i < sets.length; i++) {
+      const w = setWinner(sets[i], isMatchTiebreak(i, thirdSet));
+      if (w === null) return null;
+      if (w === 'own') own++; else opp++;
+      if (own === 2) return 'own';
+      if (opp === 2) return 'opp';
+    }
+    return null;
+  }
+
+  function currentSetIndex(s, thirdSet) {
+    if (s.sets.length === 0) return 0;
+    const last = s.sets.length - 1;
+    if (setWinner(s.sets[last], isMatchTiebreak(last, thirdSet)) === null) return last;
+    if (s.outcome !== 'normal' || matchWinner(s.sets, thirdSet) !== null || s.sets.length >= 3) return last;
+    return s.sets.length;
+  }
+
+  function withGames(s, side, games) {
+    const o = side === 'own' ? games : s.own;
+    const p = side === 'opp' ? games : s.opp;
+    const keep = (o === 7 && p === 6) || (o === 6 && p === 7);
+    return { own: o, opp: p, tbOwn: keep ? s.tbOwn : null, tbOpp: keep ? s.tbOpp : null };
+  }
+
+  const forWinner = (games, w) => (w === 'own' ? { own: games, opp: 0, tbOwn: null, tbOpp: null } : { own: 0, opp: games, tbOwn: null, tbOpp: null });
+
+  function countedSets(s, thirdSet) {
+    const w = s.winner;
+    if (w === null) return s.sets;
+    if (s.outcome === 'walkover') return [forWinner(6, w), forWinner(6, w)];
+    const sets = s.sets.slice();
+    if (s.outcome === 'retired') {
+      if (sets.length) {
+        const i = sets.length - 1;
+        const mtb = isMatchTiebreak(i, thirdSet);
+        if (setWinner(sets[i], mtb) === null) {
+          if (mtb) sets[i] = forWinner(1, w);
+          else {
+            const lo = w === 'own' ? sets[i].opp : sets[i].own;
+            sets[i] = withGames(sets[i], w, lo <= 4 ? 6 : 7);
+          }
+        }
+      }
+      for (;;) {
+        let won = 0;
+        for (let i = 0; i < sets.length; i++) if (setWinner(sets[i], isMatchTiebreak(i, thirdSet)) === w) won++;
+        if (won >= 2 || sets.length >= 3) break;
+        sets.push(forWinner(isMatchTiebreak(sets.length, thirdSet) ? 1 : 6, w));
+      }
+    }
+    return sets.map((x, i) => (isMatchTiebreak(i, thirdSet) && x.own + x.opp !== 1
+      ? forWinner(1, x.own > x.opp ? 'own' : 'opp') : x));
+  }
+
+  /** Punkte, Sätze und Spiele einer beendeten Partie (wie rubberTotals). */
+  function totals(s, thirdSet) {
+    const t = { points: [0, 0], sets: [0, 0], games: [0, 0] };
+    if (!isFinished(s) || s.winner === null) return t;
+    for (const x of countedSets(s, thirdSet)) {
+      t.games[0] += x.own; t.games[1] += x.opp;
+      if (x.own > x.opp) t.sets[0]++;
+      if (x.opp > x.own) t.sets[1]++;
+    }
+    t.points = s.winner === 'own' ? [1, 0] : [0, 1];
+    return t;
+  }
+
+  function addTotals(a, b) {
+    return {
+      points: [a.points[0] + b.points[0], a.points[1] + b.points[1]],
+      sets: [a.sets[0] + b.sets[0], a.sets[1] + b.sets[1]],
+      games: [a.games[0] + b.games[0], a.games[1] + b.games[1]],
+    };
+  }
+
+  function formatSet(s, index, thirdSet) {
+    if (isMatchTiebreak(index, thirdSet)) return '[' + s.own + ':' + s.opp + ']';
+    if (hasTiebreak(s)) return s.own + ':' + s.opp + ' (' + (s.tbOwn || 0) + ':' + (s.tbOpp || 0) + ')';
+    return s.own + ':' + s.opp;
+  }
+
+  const setsText = (s, thirdSet, sep) => s.sets.map((x, i) => formatSet(x, i, thirdSet)).join(sep);
+
+  function formatScore(s, thirdSet) {
+    if (s.outcome === 'walkover') return 'kampflos';
+    const sets = setsText(s, thirdSet, '  ');
+    if (s.outcome === 'retired') return sets ? sets + '  Aufgabe' : 'Aufgabe';
+    return sets;
+  }
+
+  // --- Aufschlag und Breaks (serve.dart) ------------------------------------
+
+  const serverOfGame = (first, game) => (game % 2 === 0 ? first : other(first));
+
+  function gamesBeforeSet(sets, index) {
+    let n = 0;
+    for (let i = 0; i < index && i < sets.length; i++) n += sets[i].own + sets[i].opp;
+    return n;
+  }
+
+  const matchTiebreakServer = (starter, point) => (Math.floor((point + 1) / 2) % 2 === 0 ? starter : other(starter));
+
+  function currentServer(s, first, thirdSet) {
+    if (!first || isFinished(s) || s.outcome !== 'normal') return null;
+    const index = currentSetIndex(s, thirdSet);
+    const x = index < s.sets.length ? s.sets[index] : { own: 0, opp: 0 };
+    const before = gamesBeforeSet(s.sets, index);
+    if (isMatchTiebreak(index, thirdSet)) return matchTiebreakServer(serverOfGame(first, before), x.own + x.opp);
+    return serverOfGame(first, before + x.own + x.opp);
+  }
+
+  function gamesBetween(before, after, first, thirdSet) {
+    if (before.outcome !== 'normal' || after.outcome !== 'normal') return null;
+    const count = Math.max(before.sets.length, after.sets.length);
+    const games = [];
+    for (let i = 0; i < count; i++) {
+      const b = i < before.sets.length ? before.sets[i] : { own: 0, opp: 0 };
+      const a = i < after.sets.length ? after.sets[i] : { own: 0, opp: 0 };
+      const dOwn = a.own - b.own, dOpp = a.opp - b.opp;
+      if (dOwn < 0 || dOpp < 0) return null;
+      if (dOwn > 0 && dOpp > 0) return null;
+      if (dOwn === 0 && dOpp === 0) continue;
+      if (isMatchTiebreak(i, thirdSet)) continue;
+      const side = dOwn > 0 ? 'own' : 'opp';
+      const start = gamesBeforeSet(after.sets, i);
+      let cur = { own: b.own, opp: b.opp };
+      for (let k = 0; k < (dOwn > 0 ? dOwn : dOpp); k++) {
+        const tiebreak = cur.own === 6 && cur.opp === 6;
+        const server = serverOfGame(first, start + cur.own + cur.opp);
+        cur = side === 'own' ? { own: cur.own + 1, opp: cur.opp } : { own: cur.own, opp: cur.opp + 1 };
+        games.push({ setIndex: i, winner: side, server: server, after: cur, isBreak: !tiebreak && side !== server });
+      }
+    }
+    return games;
+  }
+
+  function breakBalance(s, index, first, thirdSet) {
+    if (!first || s.outcome === 'walkover') return 0;
+    if (index < 0 || index >= s.sets.length || isMatchTiebreak(index, thirdSet)) return 0;
+    const x = s.sets[index];
+    const start = gamesBeforeSet(s.sets, index);
+    const ownRegular = isTiebreakSet(x) ? 6 : x.own;
+    const regular = isTiebreakSet(x) ? 12 : x.own + x.opp;
+    let ownServes = 0;
+    for (let k = 0; k < regular; k++) if (serverOfGame(first, start + k) === 'own') ownServes++;
+    return ownRegular - ownServes;
+  }
+
+  /** Wer liegt im laufenden Satz mit Break vorn? */
+  function breakLeader(s, first, thirdSet) {
+    if (s.status !== 'live') return null;
+    const b = breakBalance(s, currentSetIndex(s, thirdSet), first, thirdSet);
+    return b > 0 ? 'own' : b < 0 ? 'opp' : null;
+  }
+
+  // --- Automatischer Ticker (ticker.dart) -----------------------------------
+
+  function autoEntriesFor(before, after, first, thirdSet, us, opponent) {
+    const to = (s) => (s === 'own' ? us : opponent);
+    const out = [];
+    if (!isFinished(before) && isFinished(after) && after.winner) {
+      const w = after.winner;
+      if (after.outcome === 'walkover') return [['walkover', 'Kampflos an ' + to(w)]];
+      if (after.outcome === 'retired') {
+        const stand = setsText(after, thirdSet, ' ');
+        return [['retired', 'Aufgabe' + (stand ? ' beim Stand ' + stand : '') + ' – Partie an ' + to(w)]];
+      }
+    }
+    if (first) {
+      for (const g of gamesBetween(before, after, first, thirdSet) || []) {
+        if (!g.isBreak) continue;
+        out.push(g.winner === 'own'
+          ? ['breakWon', 'Break zum ' + g.after.own + ':' + g.after.opp]
+          : ['breakLost', 'Break kassiert – ' + g.after.own + ':' + g.after.opp]);
+      }
+    }
+    if (before.outcome === 'normal' && after.outcome === 'normal') {
+      const matchOver = !isFinished(before) && isFinished(after);
+      for (let i = 0; i < after.sets.length; i++) {
+        const mtb = isMatchTiebreak(i, thirdSet);
+        const was = i < before.sets.length ? setWinner(before.sets[i], mtb) : null;
+        const now = setWinner(after.sets[i], mtb);
+        if (was !== null || now === null || (matchOver && i === after.sets.length - 1)) continue;
+        const label = mtb ? 'Match-Tiebreak' : 'Satz';
+        const sc = formatSet(after.sets[i], i, thirdSet);
+        out.push(now === 'own' ? ['setWon', label + ' an ' + us + ' ' + sc] : ['setLost', label + ' an ' + opponent + ' ' + sc]);
+      }
+      if (matchOver) {
+        out.push(after.winner === 'own'
+          ? ['matchWon', 'Gewonnen ' + setsText(after, thirdSet, ' ')]
+          : ['matchLost', 'Verloren ' + setsText(after, thirdSet, ' ')]);
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Alle automatischen Einträge eines Spieltags, älteste zuerst.
+   * events: [{id, rubber: "single-1"|null, action, after, at}]
+   * firstServers: {"single-1": "own"|"opp"|null}
+   */
+  function autoTicker(events, firstServers, thirdSet, us, opponent) {
+    const sorted = events.slice().sort((a, b) => a.id - b.id);
+    const paths = new Map();
+    const finals = [];
+    for (const e of sorted) {
+      if (e.action === 'score' || e.action === 'undo') {
+        if (!e.rubber || !e.after) continue;
+        const after = score(e.after);
+        if (!paths.has(e.rubber)) paths.set(e.rubber, [{ event: null, state: EMPTY }]);
+        const path = paths.get(e.rubber);
+        const back = path.findIndex((st) => sameScore(st.state, after));
+        if (back >= 0) path.splice(back + 1);
+        else path.push({ event: e, state: after });
+      } else if (e.action === 'finalize') finals.push(e);
+      else if (e.action === 'reopen') finals.pop();
+    }
+    const steps = [];
+    for (const [r, path] of paths) for (let i = 1; i < path.length; i++) steps.push([r, path[i], path[i - 1].state]);
+    steps.sort((a, b) => a[1].event.id - b[1].event.id);
+
+    const current = new Map();
+    const sum = () => { let t = totals(EMPTY, thirdSet); for (const st of current.values()) t = addTotals(t, totals(st, thirdSet)); return t; };
+    const out = [];
+    for (const [rubber, step, before] of steps) {
+      const e = step.event;
+      const entries = autoEntriesFor(before, step.state, firstServers[rubber] || null, thirdSet, us, opponent);
+      current.set(rubber, step.state);
+      for (const [type, text] of entries) out.push({ type: type, text: text, at: e.at, rubber: rubber, order: e.id });
+      if (!isFinished(before) && isFinished(step.state)) {
+        const t = sum();
+        out.push({ type: 'total', text: 'Zwischenstand ' + t.points[0] + ':' + t.points[1], at: e.at, rubber: null, order: e.id });
+      }
+    }
+    for (const e of finals) {
+      current.clear();
+      for (const [rubber, step] of steps) if (step.event.id < e.id) current.set(rubber, step.state);
+      const t = sum();
+      out.push({ type: 'finalScore', text: 'Endstand ' + t.points[0] + ':' + t.points[1], at: e.at, rubber: null, order: e.id });
+    }
+    out.sort((a, b) => a.order - b.order);
+    return out;
+  }
+
+  // --- Farben (theme.dart) ---------------------------------------------------
+
+  function hex(c) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255); }
+  function toHex(rgb) { return '#' + rgb.map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+  function luminance(c) {
+    const [r, g, b] = hex(c).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(a, b) {
+    const la = luminance(a), lb = luminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function lerp(a, b, t) { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); }
+  function toHsl(c) {
+    const [r, g, b] = hex(c);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (max === min) return [0, 0, l];
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, s, l];
+  }
+  function fromHsl(h, s, l) {
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c / 2;
+    const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return toHex([r + m, g + m, b + m]);
+  }
+  const WHITE = '#FFFFFF', INK = '#14201B';
+  function ensureContrast(color, background) {
+    if (contrast(color, background) >= 4.5) return color;
+    const darker = luminance(background) > 0.5;
+    let [h, s, l] = toHsl(color);
+    for (let i = 0; i < 100; i++) {
+      l = Math.max(0, Math.min(1, l + (darker ? -0.01 : 0.01)));
+      const c = fromHsl(h, s, l);
+      if (contrast(c, background) >= 4.5) return c;
+      if (l === 0 || l === 1) break;
+    }
+    return darker ? '#000000' : WHITE;
+  }
+  const onFill = (fill) => (contrast(WHITE, fill) >= contrast(INK, fill) ? WHITE : INK);
+  const readableFill = (fill) => ensureContrast(fill, onFill(fill));
+
+  /** Farbrollen des Vereins (dunkle Kopfzeile wie in der App). */
+  function clubColors(primary, secondary) {
+    let header = /^#[0-9A-F]{6}$/i.test(secondary || '') ? secondary.toUpperCase() : '#1F4D3A';
+    if (luminance(header) > 0.25) header = lerp(header, '#0F1A15', 0.75);
+    header = readableFill(header);
+    const accentFill = readableFill(/^#[0-9A-F]{6}$/i.test(primary || '') ? primary.toUpperCase() : '#C8553D');
+    return { header: header, onHeader: onFill(header), accentFill: accentFill, onAccentFill: onFill(accentFill) };
+  }
+
+  /** Kürzel-Vorschlag aus dem Vereinsnamen (wie suggestShortName, #28). */
+  const SKIP = new Set(['e', 'v', 'ev', 'von', 'vom', 'der', 'die', 'das', 'und', 'am', 'im', 'an', 'in', 'zu']);
+  const normalize = (v) => String(v).toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, '');
+  function initials(name) {
+    name = String(name || '');
+    const words = name.split(/[\s\-/.,()]+/).filter((w) => w && !SKIP.has(w.toLowerCase()));
+    let result = '';
+    for (const w of words) {
+      const clean = normalize(w);
+      if (!clean) continue;
+      if (/^\d+$/.test(clean) && (clean.length > 1 || result)) continue;
+      const abbreviation = w.length <= 4 && w === w.toUpperCase() && clean.length >= 2;
+      result += abbreviation ? clean : clean[0];
+    }
+    if (result.length < 2) {
+      const all = normalize(name);
+      result = all.length >= 2 ? all.slice(0, 2) : 'TC';
+    }
+    return result.slice(0, 4);
+  }
+
+  root.CourtfunkSpiel = {
+    score, sameScore, setWinner, matchWinner, currentSetIndex, totals, addTotals, formatSet, formatScore,
+    currentServer, gamesBetween, breakLeader, autoTicker, clubColors, contrast, initials, isFinished,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
