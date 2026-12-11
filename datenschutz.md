@@ -52,16 +52,22 @@ Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitu
 
 | Daten | Wofür |
 |---|---|
-| Verein: Name, Ort, Webseite, Farben, Logo, Einladungscode | Darstellung, Beitritt |
+| Verein: Name, Kürzel, Ort, Webseite, Farben, Logo, Einladungscode | Darstellung, Beitritt |
 | Mitgliedschaft: Rolle (Vereinsleitung/Mitglied), Status (wartet/bestätigt) | Zugriff auf die Vereinsdaten |
 | Mannschaften: Name, Saison, Liga, Spielformat | Organisation |
 | Kader: Meldeposition, Rolle (Mannschaftsführung/Spieler:in) | Organisation |
 | **Platzhalter:** Name, LK und ID-Nummer von Spieler:innen ohne Courtfunk-Konto, eingetragen von der Mannschaftsführung | damit der Kader vollständig ist |
 | Spieltage: Gegner, Termin, Ort, Treffpunkt, Notiz, Antwortfrist | Organisation |
 | Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
-| *geplant:* Aufstellung je Spieltag | wer welches Einzel und Doppel spielt |
-| *geplant:* Live-Stände je Partie mit „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat | Zwischenstände für alle im Verein |
+| Aufstellung je Spieltag (Entwurf oder veröffentlicht), wer sie zuletzt geändert hat | wer welches Einzel und Doppel spielt |
+| Live-Stände je Partie mit Satzständen, wer zuerst aufschlägt, „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat; wer das Ergebnis abgeschlossen hat | Zwischenstände und Ergebnis für alle im Verein |
+| Live-Ticker: kurze Texte (höchstens 200 Zeichen) mit Verfasser:in und Zeitpunkt; ggf. wer einen Eintrag gemeldet hat und ob die Vereinsleitung ihn ausgeblendet hat | Spielgeschehen für alle im Verein; Melden an die Vereinsleitung |
+| Aus nuLiga eingefügt: Meldeposition, für welche Mannschaft gemeldet, spielberechtigt ja/nein, Ergebnisse gespielter Begegnungen | Kader und Spielplan ohne Abtippen (siehe unten) |
 | Teilen: Namens-Einstellung je Mannschaft, geteilte Links (Schlüssel, Spieltag, wer ihn angelegt hat, wann) | geteilte Ergebnis-Links (Abschnitt 7) |
+
+**Aus nuLiga einfügen:** Mannschaftsführung oder Vereinsleitung können die Tabellen von der nuLiga-Seite ihrer Mannschaft kopieren und in Courtfunk einfügen. Courtfunk ruft dabei **nichts bei nuLiga ab**, sondern liest nur den eingefügten Text auf dem Gerät aus. Übernommen werden Name, LK, ID-Nummer und Meldeposition sowie Termine, Gegner und Ergebnisse. **Nicht** gespeichert werden Geburtsjahr, Nationalität, Bilanzen und Links zu nuLiga.
+
+Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
 Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo.
 
