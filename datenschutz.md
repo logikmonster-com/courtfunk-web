@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 10. Dezember 2026
+Stand: 11. Dezember 2026
 
 <div class="note" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -61,6 +61,7 @@ Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitu
 | Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
 | *geplant:* Aufstellung je Spieltag | wer welches Einzel und Doppel spielt |
 | *geplant:* Live-Stände je Partie mit „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat | Zwischenstände für alle im Verein |
+| Teilen: Namens-Einstellung je Mannschaft, geteilte Links (Schlüssel, Spieltag, wer ihn angelegt hat, wann) | geteilte Ergebnis-Links (Abschnitt 7) |
 
 Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo.
 
@@ -77,7 +78,7 @@ Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der S
 |---|---|---|
 | **Supabase** (Supabase Inc.) | Datenbank, Anmeldung, Speicher für Logos, Server-Funktionen | Server in der **EU (Frankfurt am Main)**, betrieben auf Amazon Web Services |
 | **Host Europe** (Host Europe GmbH, Köln) | Versand der Code-Mails über den Mailserver von logikmonster.com | Deutschland |
-| **GitHub Pages** (GitHub Inc.) | nur diese Webseite, nicht die App | USA (siehe Abschnitt 11) |
+| **GitHub Pages** (GitHub Inc.) | diese Webseite und die Seite für geteilte Ergebnis-Links (ohne Daten, siehe Abschnitt 7) | USA (siehe Abschnitt 11) |
 | *geplant:* **Apple** und **Google** | nur als Zustelldienst für Mitteilungen (siehe Abschnitt 8) | – |
 
 Mit Supabase und Host Europe bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Supabase Inc. hat seinen Sitz in den USA. Die Daten liegen in Frankfurt; ein Zugriff aus den USA (z. B. durch den Support von Supabase) ist dennoch nicht vollständig auszuschließen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission im Vertrag mit Supabase.
@@ -95,14 +96,16 @@ Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzung von Courtfunk), für die Pr
 
 Beim Anlegen oder Bearbeiten eines Vereins kann die Vereinsleitung **auf Wunsch** Logo und Farben von der Vereinswebseite vorschlagen lassen. Dafür ruft eine Server-Funktion von Courtfunk (bei Supabase in Frankfurt) die angegebene Webseite ab. Der Betreiber der Vereinswebseite sieht dabei die Adresse des Servers, **nicht deine**. Gespeichert wird nur, was die Vereinsleitung übernimmt. Damit die Funktion nicht missbraucht wird, merkt sich Courtfunk, wer wann einen Abruf gestartet hat (höchstens 5 pro Minute); dieser Eintrag wird **nach einer Stunde gelöscht**.
 
-## 7. Geteilte Ergebnis-Links (geplant) {#ergebnis-links}
+## 7. Geteilte Ergebnis-Links {#ergebnis-links}
 
-Ergebnisse und Zwischenstände eines Spieltags sollen sich als Bild, Text oder **Web-Link** teilen lassen – z. B. in die WhatsApp-Gruppe für Eltern und Fans. Den Link kann jeder öffnen, der ihn hat, auch ohne Courtfunk.
+Ergebnisse und Zwischenstände eines Spieltags lassen sich als Bild, Text oder **Web-Link** teilen – z. B. in die WhatsApp-Gruppe für Eltern und Fans. Den Link kann jeder öffnen, der ihn hat, auch ohne Courtfunk.
 
-- Der Link enthält einen **zufälligen, nicht erratbaren Schlüssel** und zeigt **nur diesen einen Spieltag**: Vereinsname, Logo, Farben, Gegner, Termin, Gesamtstand und die Partien. **Keine** Kader, Zu- und Absagen, Notizen oder anderen Spieltage.
+- Der Link enthält einen **zufälligen, nicht erratbaren Schlüssel** und zeigt **nur diesen einen Spieltag**: Vereinsname und -farben, Vereinskürzel, Mannschaft, Gegner, Termin, Gesamtstand, die Partien mit Satzständen, wer aufschlägt, Breaks und die **automatischen** Einträge des Live-Tickers („Break zum 4:3“, „Satz an …“). **Keine** Kader, Zu- und Absagen, Notizen, selbst geschriebenen Ticker-Texte, Namen der Eintragenden, E-Mail-Adressen oder anderen Spieltage.
 - **Namen** erscheinen so, wie es die Mannschaft eingestellt hat: vollständiger Name, nur Nachname, **Initialen (Standard)** oder neutral („Spieler 1“). Die Kürzung geschieht auf dem Server – der Link enthält nie vollere Namen als eingestellt. Gleiches gilt für Bild und Text.
+- **Live-Seite des Vereins:** Die Vereinsleitung kann zusätzlich einen festen Link einschalten (standardmäßig aus), der alle gerade laufenden und heute beendeten Spieltage des Vereins in derselben Form zeigt. Sie kann ihn abschalten oder neu erzeugen; der alte Link gilt dann nicht mehr.
 - Mannschaftsführung und Vereinsleitung können einen Link jederzeit **zurückziehen**; danach zeigt er nichts mehr. Von selbst verfällt er nicht.
-- Was einmal geteilt wurde (z. B. ein Bild in einem Gruppenchat), liegt danach auch beim jeweiligen Messenger; darauf hat Courtfunk keinen Einfluss. WhatsApp & Co. laden für die Vorschau die Seite des Links ab.
+- **Technik:** Die Seite selbst liegt wie diese Webseite bei GitHub Pages und enthält keine Daten. Der Schlüssel steht hinter einem `#` in der Adresse – dieser Teil wird vom Browser **nicht** an GitHub übertragen. Die Daten lädt der Browser direkt von unserem Server bei Supabase in Frankfurt. Keine Cookies, kein Tracking, keine Speicherung im Browser.
+- Was einmal geteilt wurde (z. B. ein Bild in einem Gruppenchat), liegt danach auch beim jeweiligen Messenger; darauf hat Courtfunk keinen Einfluss. WhatsApp & Co. zeigen als Vorschau nur eine allgemeine Courtfunk-Karte ohne Stand oder Namen.
 
 Teilen ist eine Entscheidung des Vereins bzw. der Mannschaft (Rechtsgrundlage legt der Verein fest, in der Regel berechtigtes Interesse an der Berichterstattung über den Spielbetrieb).
 

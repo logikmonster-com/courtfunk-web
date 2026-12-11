@@ -1,0 +1,69 @@
+// Prüfungen für assets/spiel-logik.js – gleiche Erwartungen wie die Dart-Tests der App
+// (test/live13_test.dart, test/ticker26_test.dart, test/zeichen28_test.dart).
+(function () {
+  const L = window.CourtfunkSpiel;
+  const out = [];
+  let failed = 0;
+  function eq(name, actual, expected) {
+    const a = JSON.stringify(actual), e = JSON.stringify(expected);
+    if (a === e) out.push('ok    ' + name);
+    else { failed++; out.push('FEHLER ' + name + '\n      erwartet ' + e + '\n      erhalten ' + a); }
+  }
+  const sc = (sets, status, winner, outcome) => L.score({ sets: sets.map(([o, p, to, tp]) => Object.assign({ own: o, opp: p }, to == null ? {} : { tb_own: to, tb_opp: tp })), status: status, winner: winner || null, outcome: outcome || 'normal' });
+  const MT = 'match_tiebreak';
+
+  // Gesamtstand
+  eq('2:0 gewonnen', L.totals(sc([[6, 4], [6, 3]], 'finished', 'own'), MT), { points: [1, 0], sets: [2, 0], games: [12, 7] });
+  eq('kampflos zählt 6:0 6:0', L.totals(L.score({ sets: [], status: 'finished', outcome: 'walkover', winner: 'own' }), MT), { points: [1, 0], sets: [2, 0], games: [12, 0] });
+  eq('Aufgabe: laufender Satz für den Sieger', L.totals(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), { points: [1, 0], sets: [2, 0], games: [12, 5] });
+  eq('Match-Tiebreak zählt 1:0', L.totals(sc([[6, 4], [3, 6], [10, 8]], 'finished', 'own'), MT), { points: [1, 0], sets: [2, 1], games: [10, 10] });
+  eq('laufend zählt nicht', L.totals(sc([[3, 2]], 'live'), MT).points, [0, 0]);
+  eq('Anzeige mit Tiebreak und MTB', L.formatScore(sc([[7, 6, 7, 5], [4, 6], [10, 7]], 'finished', 'own'), MT), '7:6 (7:5)  4:6  [10:7]');
+  eq('Anzeige Aufgabe', L.formatScore(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), '6:4  2:1  Aufgabe');
+
+  // Aufschlag und Breaks
+  eq('Aufschlag nach drei Spielen', L.currentServer(sc([[2, 1]], 'live'), 'own', MT), 'opp');
+  eq('Aufschlag über Satzgrenzen', L.currentServer(sc([[6, 3], [0, 0]], 'live'), 'own', MT), 'opp');
+  eq('Match-Tiebreak: erster Punkt', L.currentServer(sc([[6, 4], [4, 6], [0, 0]], 'live'), 'own', MT), 'own');
+  eq('Match-Tiebreak: zweiter Punkt', L.currentServer(sc([[6, 4], [4, 6], [1, 0]], 'live'), 'own', MT), 'opp');
+  eq('Match-Tiebreak: dritter Punkt', L.currentServer(sc([[6, 4], [4, 6], [1, 1]], 'live'), 'own', MT), 'opp');
+  eq('Match-Tiebreak: vierter Punkt', L.currentServer(sc([[6, 4], [4, 6], [2, 1]], 'live'), 'own', MT), 'own');
+  eq('kein Aufschlag ohne Angabe', L.currentServer(sc([[2, 1]], 'live'), null, MT), null);
+  eq('kein Aufschlag nach dem Ende', L.currentServer(sc([[6, 0], [6, 0]], 'finished', 'own'), 'own', MT), null);
+  eq('kein Break vorn bei 2:1', L.breakLeader(sc([[2, 1]], 'live'), 'own', MT), null);
+  eq('Break vorn bei 3:1', L.breakLeader(sc([[3, 1]], 'live'), 'own', MT), 'own');
+  eq('Gegner mit Break vorn', L.breakLeader(sc([[0, 2]], 'live'), 'own', MT), 'opp');
+
+  // Automatischer Ticker
+  const ev = (id, rubber, after, action) => ({ id: id, rubber: rubber, action: action || 'score', after: after, at: '2026-12-12T10:0' + (id % 10) + ':00Z' });
+  const st = (sets, status, winner, outcome) => ({ sets: sets.map(([o, p]) => ({ own: o, opp: p })), status: status, outcome: outcome || 'normal', winner: winner || null });
+  const breaks = [ev(1, 'single-1', st([[0, 1]], 'live')), ev(2, 'single-1', st([[1, 1]], 'live'))];
+  eq('Breaks in beide Richtungen', L.autoTicker(breaks, { 'single-1': 'own' }, MT, 'TCS', 'TC Gegner').map((t) => t.text),
+    ['Break kassiert – 0:1', 'Break zum 1:1']);
+  eq('Rückgängig nimmt den Eintrag zurück', L.autoTicker(breaks.concat([ev(3, 'single-1', st([[0, 1]], 'live'), 'undo')]), { 'single-1': 'own' }, MT, 'TCS', 'TC Gegner').map((t) => t.text),
+    ['Break kassiert – 0:1']);
+  eq('ohne Aufschlagseite keine Breaks', L.autoTicker(breaks, {}, MT, 'TCS', 'TC Gegner').length, 0);
+  const match = [
+    ev(10, 'single-2', st([[6, 0], [6, 0]], 'finished', 'own')),
+    ev(11, 'single-1', st([], 'finished', 'opp', 'walkover')),
+    ev(12, null, null, 'finalize'),
+  ];
+  eq('Satz, Sieg, Zwischen- und Endstand', L.autoTicker(match, {}, MT, 'TCS', 'TC Gegner').map((t) => t.text),
+    ['Satz an TCS 6:0', 'Gewonnen 6:0 6:0', 'Zwischenstand 1:0', 'Kampflos an TC Gegner', 'Zwischenstand 1:1', 'Endstand 1:1']);
+  eq('Wieder geöffnet: kein Endstand', L.autoTicker(match.concat([ev(13, null, null, 'reopen')]), {}, MT, 'TCS', 'TC Gegner').map((t) => t.type).includes('finalScore'), false);
+  eq('Aufgabe', L.autoTicker([ev(20, 'double-1', st([[6, 4], [2, 1]], 'finished', 'own', 'retired'))], {}, MT, 'TCS', 'TC Gegner').map((t) => t.text),
+    ['Aufgabe beim Stand 6:4 2:1 – Partie an TCS', 'Zwischenstand 1:0']);
+
+  // Vereinskürzel und Farben
+  eq('Kürzel TC Sandplatz', L.initials('TC Sandplatz'), 'TCS');
+  eq('Kürzel ein Wort', L.initials('Sandplatz'), 'SA');
+  eq('Kürzel mit Jahreszahl und e.V.', L.initials('TC Rot-Weiß 1880 Neustadt e.V.'), 'TCRW');
+  for (const [p, s] of [['#C8553D', '#1F4D3A'], ['#B8E0FF', '#FFE0F0'], ['#39FF14', '#808080'], ['#FFD500', '#FFFFFF'], ['#000000', '#000000']]) {
+    const c = L.clubColors(p, s);
+    eq('lesbare Kopfzeile ' + p + '/' + s, L.contrast(c.header, c.onHeader) >= 4.5 && L.contrast(c.accentFill, c.onAccentFill) >= 4.5, true);
+  }
+
+  out.push('', failed ? failed + ' FEHLER' : 'Alle Prüfungen ok');
+  document.getElementById('out').textContent = out.join('\n');
+  document.title = failed ? 'FEHLER: ' + failed : 'Alle Prüfungen ok';
+})();
