@@ -42432,9 +42432,9 @@ var $async$bg8=A.j(function(a,b){if(a===1){o.push(b)
 s=p}for(;;)switch(s){case 0:p=4
 n=$.amM()
 m=$.bAN().$0()
-l=A.k1(2,"Courtfunk 0.1.0 (Build 43) \u2013 Feedback",B.a5,!1)
+l=A.k1(2,"Courtfunk 0.1.0 (Build 45) \u2013 Feedback",B.a5,!1)
 s=7
-return A.h(n.$1(A.d6("mailto:courtfunk@logikmonster.com?subject="+l+"&body="+A.k1(2,B.c.b0(A.b(["","","\u2014","Courtfunk 0.1.0 (Build 43)"+($.rb()===B.no?" \xb7 dev":""),"Ger\xe4t: "+m],t.s),"\n"),B.a5,!1),0,null)),$async$bg8)
+return A.h(n.$1(A.d6("mailto:courtfunk@logikmonster.com?subject="+l+"&body="+A.k1(2,B.c.b0(A.b(["","","\u2014","Courtfunk 0.1.0 (Build 45)"+($.rb()===B.no?" \xb7 dev":""),"Ger\xe4t: "+m],t.s),"\n"),B.a5,!1),0,null)),$async$bg8)
 case 7:n=b
 q=n
 s=1
@@ -69190,7 +69190,7 @@ m=A.b([p.$1(A.dB(A.aT(A.b([A.d_(!1,j,j,j,!0,j,j,j,!0,j,B.aMY,n,j,j,j,j,j,j,!1,j,
 if(q!=null){n=A.w(q.a.b,j,j,j,j,j,j,j,j)
 l=q.c===B.bC&&q.b===B.bF?"Vereinsleitung":"Mitglied"
 B.c.O(m,A.b([B.ak,p.$1(A.dB(A.aT(A.b([A.d_(!1,j,j,j,!0,j,j,j,!0,j,B.aLI,B.AY,j,j,j,j,j,new A.aFn(a,q),!1,j,j,j,j,A.w(l,j,j,j,j,A.S(j,j,i,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j),j,n,j,B.iO,j),B.cF,A.d_(!1,j,j,j,!0,j,j,j,!0,j,B.aK4,B.B5,j,j,j,j,j,new A.aFo(a),!1,j,j,j,j,A.w("Eltern-, \xdcbergabe- oder Einladungscode",j,j,j,j,A.S(j,j,i,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j),j,B.aGG,j,B.iO,j)],o),B.y,j,B.j,B.p,0,B.x),j,j,j))],o))}m.push(B.ak)
-n=A.w("0.1.0 (Build 43)",j,j,j,j,A.S(j,j,i,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j)
+n=A.w("0.1.0 (Build 45)",j,j,j,j,A.S(j,j,i,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j)
 l=$.rb()===B.no
 n=A.d_(!1,j,j,j,!0,j,j,j,!0,j,B.aJk,B.a45,j,j,j,j,l?new A.aFp(a):j,j,!1,j,j,j,j,j,j,B.aG0,j,n,j)
 l=l?"dev (Testdaten)":"prod"
