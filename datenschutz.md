@@ -143,9 +143,13 @@ Für Jugendmannschaften gibt es noch keine eigenen Regeln. Bis dahin ist Courtfu
 
 Diese Webseite wird über **GitHub Pages** (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Wir setzen **keine Cookies, keine Analyse-Werkzeuge und keine externen Schriften** ein. Näheres in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
+Das gilt auch für die **Web-App** unter [courtfunk.logikmonster.com/app](/app/): Sie wird vollständig von dieser Webseite geladen (keine Schriften oder Programmteile von Google oder anderen Anbietern) und registriert keinen Service Worker. Deine Daten lädt sie direkt von unserem Server bei Supabase in Frankfurt; was sie im Browser speichert, steht in Abschnitt 3 („Auf deinem Gerät“).
+
 ## 12. Testphase über TestFlight {#testflight}
 
 Während der Testphase wird Courtfunk auf dem iPhone über Apples **TestFlight** verteilt. Apple stellt uns dabei deinen Namen bzw. deine E-Mail-Adresse (falls du per E-Mail eingeladen wurdest), Installations- und Sitzungsdaten, Geräte- und iOS-Version, Absturzberichte (wenn du zustimmst) sowie Feedback, das du selbst sendest, zur Verfügung. Diese Daten nutzen wir nur, um Fehler zu beheben und die App zu verbessern. Für TestFlight gilt zusätzlich die Datenschutzerklärung von Apple.
+
+**Feedback per Mail:** „Feedback geben“ im Profil öffnet eine Mail an uns, in der nur die App-Version und das Betriebssystem deines Geräts (z. B. „iOS 26.1“) vorausgefüllt sind – keine Namen und keine Vereinsdaten. Was du dazuschreibst, entscheidest du. Wir nutzen deine Nachricht nur zur Bearbeitung und löschen sie, wenn sie nicht mehr gebraucht wird.
 
 ## 13. Deine Rechte {#rechte}
 

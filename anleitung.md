@@ -1,0 +1,102 @@
+---
+layout: default
+title: Anleitung für die Vereinsleitung
+permalink: /anleitung/
+---
+# Courtfunk im Verein einführen
+
+Diese Anleitung ist für die **Vereinsleitung** (Vorstand, Sportwart) – in sieben Schritten von der Installation bis zum ersten geteilten Ergebnis. Die Bilder stammen aus einem Testverein mit erfundenen Namen.
+
+<div class="note" markdown="1">
+**Testphase.** Courtfunk ist eine frühe Version. Es kann noch ruckeln – genau dafür ist die Testrunde da. Rückmeldungen gern über **Profil → Feedback geben** oder an [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com).
+</div>
+
+## 1. Courtfunk installieren {#installieren}
+
+**iPhone:** über Apples App **TestFlight**.
+{% if site.testflight_link and site.testflight_link != "" %}[Zur Testversion in TestFlight]({{ site.testflight_link }}){% else %}Den Link zur Testversion bekommst du von uns per Mail.{% endif %}
+
+1. Link auf dem iPhone öffnen. Falls nötig, zuerst **TestFlight** aus dem App Store laden (kostenlos).
+2. In TestFlight auf **„Annehmen“** und dann **„Installieren“** tippen.
+3. Neue Testversionen kommen über TestFlight – höchstens eine pro Woche.
+
+**Android und alle anderen:** Courtfunk läuft im Browser unter **[courtfunk.logikmonster.com/app](/app/)**. Mit einem Symbol auf dem Startbildschirm fühlt es sich fast wie eine App an:
+
+- **Android (Chrome):** Seite öffnen → oben rechts **⋮** → **„Zum Startbildschirm hinzufügen“** (manchmal „App installieren“).
+- **iPhone (Safari):** Seite öffnen → **Teilen-Symbol** (Quadrat mit Pfeil) → **„Zum Home-Bildschirm“**.
+
+Die Web-App aktualisiert sich von selbst. Hängt sie einmal an einem alten Stand, die Seite einfach neu laden.
+
+**Anmelden** geht nur mit der E-Mail-Adresse: Courtfunk schickt einen 6-stelligen Code. Ein Passwort gibt es nicht.
+
+## 2. Verein anlegen {#verein}
+
+Nach der ersten Anmeldung **„Verein anlegen“** antippen: Name, Ort, auf Wunsch Webseite, Farben und Logo. Courtfunk übernimmt die Farben auf Wunsch von der Vereinswebseite und sorgt selbst dafür, dass alles lesbar bleibt. Wer den Verein anlegt, ist **Vereinsleitung**.
+
+<p class="bilder">
+<img src="/assets/anleitung/anleitung-1-ohne-verein.png" alt="Start ohne Verein: Verein beitreten oder anlegen" width="414" height="900" loading="lazy">
+<img src="/assets/anleitung/anleitung-2-verein-anlegen.png" alt="Verein anlegen: Name, Ort, Farben" width="414" height="900" loading="lazy">
+</p>
+
+Bitte vor dem Anlegen kurz bei uns melden: Für echte Vereine braucht es einen Vertrag zur Auftragsverarbeitung (siehe [Datenschutz](/datenschutz/)).
+
+## 3. Mannschaften und Spielplan aus nuLiga {#nuliga}
+
+Unter **Mannschaften** legst du jede Mannschaft an (z. B. „Herren 40“, Saison, 4er- oder 6er-Mannschaft). Den Rest musst du nicht abtippen:
+
+- **Spielplan:** In nuLiga die Seite der Mannschaft öffnen, den Spielplan von der Kopfzeile bis zur letzten Begegnung markieren, kopieren und in Courtfunk unter **„Spielplan aus nuLiga“** einfügen. Courtfunk zeigt eine Vorschau mit allen Spieltagen; mit **„Übernehmen“** sind sie angelegt. Verlegungen und Ergebnisse kommen beim erneuten Einfügen dazu.
+- **Kader:** genauso mit der Mannschaftsmeldung über **„Aus nuLiga einfügen“**. Wer noch keine App hat, steht als Platzhalter im Kader und wird später automatisch verbunden.
+
+Courtfunk ruft dabei nichts bei nuLiga ab – es liest nur den eingefügten Text.
+
+<p class="bilder">
+<img src="/assets/anleitung/anleitung-3-mannschaft.png" alt="Mannschaftsseite mit „Spielplan aus nuLiga“ und „Aus nuLiga einfügen“" width="414" height="900" loading="lazy">
+<img src="/assets/anleitung/anleitung-4-nuliga-spielplan.png" alt="Vorschau des eingefügten Spielplans" width="414" height="900" loading="lazy">
+</p>
+
+Für jede Mannschaft eine **Mannschaftsführung** bestimmen: Sie macht Aufstellung und Spieltage, damit nicht alles an dir hängt.
+
+## 4. Mitglieder einladen und bestätigen {#einladen}
+
+Auf der **Vereinsseite** (oben auf den Vereinsnamen tippen → „Zur Seite von …“) steht der **Einladungscode** mit QR-Code. Über **„Teilen“** schickst du ihn in die WhatsApp-Gruppe. Wer beitritt, wartet auf deine Bestätigung unter **Mitglieder** – erst dann sieht die Person Mannschaften und Spieltage. Ist ein Code in falsche Hände geraten: **„Neuen Code erzeugen“**, der alte gilt dann nicht mehr.
+
+<p class="bilder">
+<img src="/assets/anleitung/anleitung-5-einladen.png" alt="Vereinsseite mit Einladungscode und QR-Code" width="414" height="900" loading="lazy">
+<img src="/assets/anleitung/anleitung-6-bestaetigen.png" alt="Mitglieder: Anfragen bestätigen oder ablehnen" width="414" height="900" loading="lazy">
+</p>
+
+Eine fertige Einladung für die WhatsApp-Gruppe findest du unten.
+
+## 5. Jugendliche: Eltern-Codes {#jugend}
+
+Bei Jugendlichen hat oft nicht das Kind die App, sondern Mama oder Papa. Dafür erzeugt die Mannschaftsführung oder Vereinsleitung am Kind im Kader einen **Eltern-Code**. Ein Elternteil gibt ihn in der App ein und ist damit mit dem Kind verbunden – dann kann es für das Kind zu- und absagen. Wird das Kind älter, übernimmt es seinen Kaderplatz mit einem eigenen Konto. Courtfunk speichert kein Geburtsdatum.
+
+## 6. Spieltag: Zusagen, Aufstellung, Live-Stand, Teilen {#spieltag}
+
+Mitglieder sagen am Spieltag zu oder ab, die Mannschaftsführung stellt auf. Während des Spiels trägt ein:e Spieler:in am Platz den Stand ein, alle anderen sehen ihn sofort. Mit **„Teilen“** geht das Ergebnis als Bild, Text oder Link in die Gruppe – den Link kann jede:r öffnen, auch ohne Courtfunk. Namen erscheinen dabei nur so, wie es auf der Mannschaftsseite eingestellt ist (z. B. nur Initialen).
+
+<p class="bilder">
+<img src="/assets/anleitung/anleitung-7-teilen.png" alt="Spieltag mit Live-Stand, Teilen und Live-Ticker" width="414" height="900" loading="lazy">
+<img src="/assets/anleitung/anleitung-8-feedback.png" alt="Profil mit „Feedback geben“" width="414" height="900" loading="lazy">
+</p>
+
+## 7. Feedback geben {#feedback}
+
+Im **Profil** öffnet **„Feedback geben“** eine Mail an uns. Darin stehen nur die App-Version und das Gerät (z. B. „iOS 26.1“) – keine Namen, keine Vereinsdaten. Auf dem iPhone geht auch: Screenshot machen → **„Beta-Feedback senden“** in TestFlight.
+
+## Einladung für die WhatsApp-Gruppe {#einladung}
+
+Zum Kopieren und Anpassen – den Einladungscode findest du auf der Vereinsseite:
+
+<div class="note" markdown="1">
+Hallo zusammen 🎾
+
+wir probieren in der Hallenrunde **Courtfunk** aus: Spieltage, Zu- und Absagen, Aufstellung und Live-Stände in einer App statt Umfragen hier in der Gruppe.
+
+**iPhone:** Testversion über TestFlight: [TestFlight-Link]
+**Android und alle anderen:** https://courtfunk.logikmonster.com/app/ (dann „Zum Startbildschirm hinzufügen“)
+
+Anmelden mit eurer E-Mail-Adresse (ihr bekommt einen Code), dann **„Verein beitreten“** und diesen Code eingeben: **[Vereinscode]**. Ich bestätige euch dann.
+
+Es ist eine frühe Testversion – wenn etwas hakt: im Profil auf „Feedback geben“ oder kurz hier melden. Danke!
+</div>

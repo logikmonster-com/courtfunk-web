@@ -19,5 +19,9 @@ th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line)
 .note { background:var(--note); border:1px solid var(--note-line); border-radius:12px; padding:14px 18px; margin:18px 0; }
 .note p { margin:6px 0; }
 @media (max-width:520px) { body { font-size:16px; } table { font-size:13.5px; } th, td { padding:8px 7px; } }
+/* Bildschirmfotos der App nebeneinander (Anleitung, #34) */
+.bilder { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin:18px 0; }
+.bilder img { width:calc(50% - 8px); max-width:300px; height:auto; border-radius:18px; border:1px solid var(--line); box-shadow:0 2px 10px rgba(13,27,51,.12); }
+@media (max-width:520px) { .bilder img { width:calc(50% - 8px); border-radius:12px; } }
 footer { text-align:center; color:var(--muted); font-size:14px; padding:24px 20px 40px; }
 footer a { color:var(--muted); }
