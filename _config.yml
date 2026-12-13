@@ -4,3 +4,7 @@ markdown: kramdown
 kramdown:
   input: GFM
 exclude: [README.md, tests]
+
+# Öffentlicher TestFlight-Link (#34). Leer lassen, bis Apple ihn freigegeben
+# hat – die Anleitung zeigt dann „bekommst du per Mail“.
+testflight_link: ""

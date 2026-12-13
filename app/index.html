@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Courtfunk – Mannschaften, Spieltage und Plätze für Tennisvereine">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <!-- Browserleiste in Courtfunk-Navy (#28) -->
+  <meta name="theme-color" content="#0D1B33">
+  <meta name="apple-mobile-web-app-title" content="Courtfunk">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Courtfunk</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- Ladebildschirm (#28): Navy mit dem Courtfunk-Zeichen, wie auf iPhone und Android.
+       Geometrie wie CourtfunkMarkPainter (lib/widgets/courtfunk_mark.dart). -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #0D1B33; }
+    #loading {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: #0D1B33; transition: opacity .25s ease-out;
+    }
+    #loading svg { width: 120px; height: auto; }
+    #loading.done { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="loading" aria-label="Courtfunk wird geladen" role="img">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="111 251 802 522">
+      <defs><clipPath id="ball"><circle cx="512" cy="512" r="158"/></clipPath></defs>
+      <g fill="none" stroke-width="70" stroke-linejoin="round">
+        <path stroke="#FFFFFF" d="M300 286H262Q206 286 206 342V448Q206 512 146 512Q206 512 206 576V682Q206 738 262 738H300"/>
+        <path stroke="#FF5A0F" d="M724 286H762Q818 286 818 342V448Q818 512 878 512Q818 512 818 576V682Q818 738 762 738H724"/>
+      </g>
+      <g fill="none" stroke="#FFFFFF">
+        <circle cx="512" cy="512" r="158" stroke-width="38"/>
+        <g clip-path="url(#ball)" stroke-width="34.2">
+          <circle cx="306.6" cy="512" r="145.36"/>
+          <circle cx="717.4" cy="512" r="145.36"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    // Sobald Flutter das erste Bild zeigt, blendet der Ladebildschirm aus.
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (!el) return;
+      el.classList.add('done');
+      setTimeout(function () { el.remove(); }, 300);
+    });
+  </script>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
