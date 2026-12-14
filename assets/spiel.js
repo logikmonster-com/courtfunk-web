@@ -101,6 +101,8 @@
   function fixtureCard(f, club, now, tickerLimit) {
     const us = club.short_name || club.name;
     const third = f.team.third_set;
+    // Heimmannschaft vorne (#38): Gerechnet wird aus eigener Sicht, gezeigt gedreht.
+    const order = L.homeFirst(f.is_home);
     const card = el('section', 'card fixture');
     const live = isLive(f, now);
     const start = new Date(f.starts_at);
@@ -120,7 +122,7 @@
       caption = 'Endstand laut nuLiga';
       const n = f.nuliga_result;
       points = n.matches;
-      details = 'Sätze ' + n.sets[0] + ':' + n.sets[1] + ' · Spiele ' + n.games[0] + ':' + n.games[1];
+      details = 'Sätze ' + order.points(n.sets) + ' · Spiele ' + order.points(n.games);
     } else {
       let t = L.totals(L.score({}), third);
       let finished = 0, running = 0;
@@ -131,13 +133,18 @@
       }
       points = t.points;
       caption = f.final ? 'Endstand' : finished || running ? 'Zwischenstand' : 'Noch kein Stand';
-      if (finished) details = 'Sätze ' + t.sets[0] + ':' + t.sets[1] + ' · Spiele ' + t.games[0] + ':' + t.games[1];
+      if (finished) details = 'Sätze ' + order.points(t.sets) + ' · Spiele ' + order.points(t.games);
       if (!f.final && partien.length && finished === partien.length) caption = 'Alle Partien beendet';
     }
 
     card.append(el('div', 'caption', caption));
     const board = el('div', 'board');
-    board.append(el('div', 'side own', us), el('div', 'score', points ? points[0] + ':' + points[1] : '–'), el('div', 'side opp', f.opponent));
+    const name = { own: us, opp: f.opponent };
+    board.append(
+      el('div', 'side first ' + order.sides[0], name[order.sides[0]]),
+      el('div', 'score', points ? order.points(points) : '–'),
+      el('div', 'side second ' + order.sides[1], name[order.sides[1]]),
+    );
     card.append(board);
     if (details) card.append(el('div', 'details', details));
 
@@ -148,7 +155,7 @@
         const top = el('div', 'row');
         top.append(el('span', 'label', rubberLabel(p.key)));
         top.append(el('span', 'names', p.players.length ? p.players.join(' / ') : '–'));
-        top.append(el('span', 'sets', p.s.status === 'open' ? '–' : L.formatScore(p.s, third)));
+        top.append(el('span', 'sets', p.s.status === 'open' ? '–' : order.formatScore(p.s, third)));
         let state;
         if (p.s.status === 'live') state = el('span', 'state live-text', 'läuft');
         else if (L.isFinished(p.s)) state = el('span', 'state ' + (p.s.winner === 'own' ? 'won' : 'lost'), p.s.winner === 'own' ? 'gewonnen' : 'verloren');
@@ -173,7 +180,7 @@
     // Automatische Ticker-Einträge (eigene Texte gibt es nur in der App).
     const servers = {};
     for (const p of partien) servers[p.key] = p.first_server;
-    let ticker = L.autoTicker(f.events || [], servers, third, us, f.opponent).reverse();
+    let ticker = L.autoTicker(f.events || [], servers, third, us, f.opponent, order).reverse();
     if (ticker.length) {
       const total = ticker.length;
       if (tickerLimit) ticker = ticker.slice(0, tickerLimit);
@@ -193,7 +200,7 @@
       if (tickerLimit && total > tickerLimit) box.append(el('p', 'muted', '… und ' + (total - tickerLimit) + ' frühere Einträge'));
       card.append(box);
     }
-    return { card: card, live: live, title: us + ' – ' + f.opponent + (points ? ' ' + points[0] + ':' + points[1] : '') };
+    return { card: card, live: live, title: order.versus(us, f.opponent) + (points ? ' ' + order.points(points) : '') };
   }
 
   // --- Seiten ---------------------------------------------------------------

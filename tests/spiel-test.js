@@ -54,6 +54,23 @@
   eq('Aufgabe', L.autoTicker([ev(20, 'double-1', st([[6, 4], [2, 1]], 'finished', 'own', 'retired'))], {}, MT, 'TCS', 'TC Gegner').map((t) => t.text),
     ['Aufgabe beim Stand 6:4 2:1 – Partie an TCS', 'Zwischenstand 1:0']);
 
+  // Heimmannschaft vorne (#38) – wie test/heim38_test.dart der App
+  const H = L.homeFirst(true), A = L.homeFirst(false);
+  eq('Heimspiel: wir vorne', [H.sides, H.versus('TCS', 'TC Blau'), H.points([4, 2])], [['own', 'opp'], 'TCS – TC Blau', '4:2']);
+  eq('Ohne Angabe gilt Heimspiel', L.homeFirst(undefined).sides, ['own', 'opp']);
+  eq('Auswärts: Gegner vorne', [A.sides, A.versus('TCS', 'TC Blau'), A.points([4, 2]), A.games(3, 1)], [['opp', 'own'], 'TC Blau – TCS', '2:4', '1:3']);
+  eq('Auswärts: Sätze gedreht', A.formatScore(sc([[7, 6, 7, 5], [4, 6], [10, 7]], 'finished', 'own'), MT), '6:7 (5:7)  6:4  [7:10]');
+  eq('Auswärts: Aufgabe gedreht', A.formatScore(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), '4:6  1:2  Aufgabe');
+  eq('Auswärts: kampflos', A.formatScore(L.score({ sets: [], status: 'finished', outcome: 'walkover', winner: 'own' }), MT), 'kampflos');
+  eq('Heim: Anzeige unverändert', H.formatScore(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), L.formatScore(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT));
+  eq('Auswärts: Ticker-Breaks gedreht', L.autoTicker(breaks, { 'single-1': 'own' }, MT, 'TCS', 'TC Gegner', A).map((t) => t.text),
+    ['Break kassiert – 1:0', 'Break zum 1:1']);
+  eq('Auswärts: Satz, Sieg, Zwischen- und Endstand gedreht', L.autoTicker(match, {}, MT, 'TCS', 'TC Gegner', A).map((t) => t.text),
+    ['Satz an TCS 0:6', 'Gewonnen 0:6 0:6', 'Zwischenstand 0:1', 'Kampflos an TC Gegner', 'Zwischenstand 1:1', 'Endstand 1:1']);
+  eq('Auswärts: Aufgabe im Ticker gedreht', L.autoTicker([ev(20, 'double-1', st([[6, 4], [2, 1]], 'finished', 'own', 'retired'))], {}, MT, 'TCS', 'TC Gegner', A).map((t) => t.text),
+    ['Aufgabe beim Stand 4:6 1:2 – Partie an TCS', 'Zwischenstand 0:1']);
+  eq('Rechnen bleibt aus eigener Sicht', L.totals(sc([[6, 4], [6, 3]], 'finished', 'own'), MT).points, [1, 0]);
+
   // Vereinskürzel und Farben
   eq('Kürzel TC Sandplatz', L.initials('TC Sandplatz'), 'TCS');
   eq('Kürzel ein Wort', L.initials('Sandplatz'), 'SA');

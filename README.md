@@ -17,3 +17,12 @@ Gebaut mit `--base-href /app/` und Prüfsummen in den Dateinamen; kein Service W
 ## Anleitung für die Vereinsleitung
 
 `anleitung.md` (`/anleitung/`), Bilder in `assets/anleitung/` aus `test/anleitung34_bilder_test.dart` im courtfunk-Repo (erfundener Testverein „TC Sandplatz“). Den öffentlichen TestFlight-Link in `_config.yml` bei `testflight_link` eintragen.
+
+## Ergebnis-Seite `/spiel/` (courtfunk#14, #38)
+
+`spiel/index.html` (prod) und `spiel/dev/index.html` (dev) mit `assets/spiel.js` und den Rechenregeln in `assets/spiel-logik.js` (gleich wie die App). Die **Heimmannschaft steht vorne** (#38): Gerechnet wird aus Sicht des teilenden Vereins, gezeigt über `homeFirst(is_home)`.
+
+Lokal prüfen (nicht veröffentlicht, `tests/` ist ausgeschlossen), z. B. mit `python3 -m http.server` im Ordner:
+
+- `tests/spiel.html` – Rechenregeln, Ergebnis „Alle Prüfungen ok“.
+- `tests/spiel-vorschau.html#s00000000000000000000000000000000` (auswärts), `#s11111111111111111111111111111111` (heim), `#v00000000000000000000000000000000` (Live-Seite des Vereins) – die Seite mit erfundenen Daten, ohne Server.
