@@ -155,7 +155,7 @@
         const top = el('div', 'row');
         top.append(el('span', 'label', rubberLabel(p.key)));
         top.append(el('span', 'names', p.players.length ? p.players.join(' / ') : '–'));
-        // Tiebreak wie im Fernsehen: 7:6⁵ (#37).
+        // Tiebreak-Punkte hochgestellt bei beiden: 7⁷:6⁵ (#37).
         top.append(el('span', 'sets', p.s.status === 'open' ? '–' : order.formatScore(p.s, third, true)));
         let state;
         if (p.s.status === 'live') state = el('span', 'state live-text', 'läuft');

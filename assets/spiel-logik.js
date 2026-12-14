@@ -138,27 +138,33 @@
   const isSixAll = (s) => s.own === 6 && s.opp === 6;
   /** Läuft in Satz index gerade ein Tiebreak (6:6 im normalen Satz)? */
   const isLiveTiebreak = (s, index, thirdSet) => isSixAll(s) && !isMatchTiebreak(index, thirdSet);
-  /** Tiebreak-Punkte des Satzverlierers bei 7:6, sonst null. */
-  function tiebreakLoserPoints(s) {
+  /**
+   * Tiebreak-Punkte der Seite side ('own'/'opp') in einem 7:6-Satz, sonst null.
+   * Ist nur der Verlierer eingetragen, ergeben sich die Punkte des Siegers
+   * daraus (7 bzw. zwei mehr) – wie tiebreakPoints in scoring.dart.
+   */
+  function tiebreakPoints(s, side) {
     if (!isTiebreakSet(s) || !hasTiebreak(s)) return null;
-    return (s.own < s.opp ? s.tbOwn : s.tbOpp) || 0;
+    const winner = s.own > s.opp ? 'own' : 'opp';
+    const tb = (x) => (x === 'own' ? s.tbOwn : s.tbOpp);
+    const loserPoints = tb(other(winner)) || 0;
+    if (side !== winner) return loserPoints;
+    return tb(winner) != null ? tb(winner) : loserPoints <= 5 ? 7 : loserPoints + 2;
   }
   const SUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
   const superscript = (n) => String(n).split('').map((d) => SUP[+d]).join('');
 
   /**
-   * "6:4", Tiebreak mit den Punkten des Satzverlierers – als Text "7:6 (5)",
-   * mit tv wie im Fernsehen "7:6⁵" –, laufender Tiebreak als Text "6:6 (TB 5:4)"
-   * (mit tv nur "6:6"),
-   * Match-Tiebreak "[10:8]".
+   * "6:4", Tiebreak mit den Punkten beider Seiten – als Text "7:6 (7:5)",
+   * mit tv hochgestellt "7⁷:6⁵" –, laufender Tiebreak als Text "6:6 (TB 5:4)"
+   * (mit tv nur "6:6"), Match-Tiebreak "[10:8]".
    */
   function formatSet(s, index, thirdSet, tv) {
     if (isMatchTiebreak(index, thirdSet)) return '[' + s.own + ':' + s.opp + ']';
-    const loser = tiebreakLoserPoints(s);
-    if (loser !== null) {
-      if (!tv) return s.own + ':' + s.opp + ' (' + loser + ')';
-      const g = (n) => (n === 6 ? '6' + superscript(loser) : String(n));
-      return g(s.own) + ':' + g(s.opp);
+    const pOwn = tiebreakPoints(s, 'own'), pOpp = tiebreakPoints(s, 'opp');
+    if (pOwn !== null) {
+      if (!tv) return s.own + ':' + s.opp + ' (' + pOwn + ':' + pOpp + ')';
+      return s.own + superscript(pOwn) + ':' + s.opp + superscript(pOpp);
     }
     // Laufender Tiebreak: in Anzeigen (tv) stehen die Punkte daneben ("Tiebreak 5:4").
     if (isSixAll(s) && hasTiebreak(s) && !tv) return '6:6 (TB ' + (s.tbOwn || 0) + ':' + (s.tbOpp || 0) + ')';
@@ -267,7 +273,7 @@
       /** [wir, Gegner] als "4:2" in Anzeigereihenfolge. */
       points: (p) => games(p[0], p[1]),
       formatSet: fmtSet,
-      /** tv: Tiebreak wie im Fernsehen "7:6⁵" (#37). */
+      /** tv: Tiebreak-Punkte hochgestellt "7⁷:6⁵" (#37). */
       formatScore: (s, thirdSet, tv) => formatScore(home ? s : swap(s), thirdSet, tv),
       sets: (s, thirdSet) => s.sets.map((x, i) => fmtSet(x, i, thirdSet)).join(' '),
       /** Punkte des laufenden Tiebreaks in Anzeigereihenfolge ("5:4"), sonst null. */

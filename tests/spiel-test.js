@@ -18,8 +18,9 @@
   eq('Aufgabe: laufender Satz für den Sieger', L.totals(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), { points: [1, 0], sets: [2, 0], games: [12, 5] });
   eq('Match-Tiebreak zählt 1:0', L.totals(sc([[6, 4], [3, 6], [10, 8]], 'finished', 'own'), MT), { points: [1, 0], sets: [2, 1], games: [10, 10] });
   eq('laufend zählt nicht', L.totals(sc([[3, 2]], 'live'), MT).points, [0, 0]);
-  eq('Anzeige mit Tiebreak und MTB', L.formatScore(sc([[7, 6, 7, 5], [4, 6], [10, 7]], 'finished', 'own'), MT), '7:6 (5)  4:6  [10:7]');
-  eq('Tiebreak wie im Fernsehen (#37)', L.formatScore(sc([[7, 6, 7, 5], [6, 7, 10, 12]], 'finished', 'opp'), 'set', true), '7:6⁵  6¹⁰:7');
+  eq('Anzeige mit Tiebreak und MTB', L.formatScore(sc([[7, 6, 7, 5], [4, 6], [10, 7]], 'finished', 'own'), MT), '7:6 (7:5)  4:6  [10:7]');
+  eq('Tiebreak-Punkte hochgestellt (#37)', L.formatScore(sc([[7, 6, 7, 5], [6, 7, 10, 12]], 'finished', 'opp'), 'set', true), '7⁷:6⁵  6¹⁰:7¹²');
+  eq('nur Verlierer eingetragen: Sieger 7 bzw. zwei mehr', [L.formatSet(L.score({ sets: [{ own: 7, opp: 6, tb_opp: 5 }] }).sets[0], 0, MT), L.formatSet(L.score({ sets: [{ own: 6, opp: 7, tb_own: 9 }] }).sets[0], 0, MT)], ['7:6 (7:5)', '6:7 (9:11)']);
   eq('Anzeige Aufgabe', L.formatScore(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), '6:4  2:1  Aufgabe');
 
   // Aufschlag und Breaks
@@ -71,8 +72,8 @@
   eq('Heimspiel: wir vorne', [H.sides, H.versus('TCS', 'TC Blau'), H.points([4, 2])], [['own', 'opp'], 'TCS – TC Blau', '4:2']);
   eq('Ohne Angabe gilt Heimspiel', L.homeFirst(undefined).sides, ['own', 'opp']);
   eq('Auswärts: Gegner vorne', [A.sides, A.versus('TCS', 'TC Blau'), A.points([4, 2]), A.games(3, 1)], [['opp', 'own'], 'TC Blau – TCS', '2:4', '1:3']);
-  eq('Auswärts: Sätze gedreht', A.formatScore(sc([[7, 6, 7, 5], [4, 6], [10, 7]], 'finished', 'own'), MT), '6:7 (5)  6:4  [7:10]');
-  eq('Auswärts: Tiebreak wie im Fernsehen', A.formatScore(sc([[7, 6, 7, 5]], 'live'), MT, true), '6⁵:7');
+  eq('Auswärts: Sätze gedreht', A.formatScore(sc([[7, 6, 7, 5], [4, 6], [10, 7]], 'finished', 'own'), MT), '6:7 (5:7)  6:4  [7:10]');
+  eq('Auswärts: Tiebreak-Punkte hochgestellt', A.formatScore(sc([[7, 6, 7, 5]], 'live'), MT, true), '6⁵:7⁷');
   eq('Auswärts: laufender Tiebreak gedreht', A.liveTiebreak(L.score({ sets: [{ own: 6, opp: 6, tb_own: 5, tb_opp: 4 }] }).sets[0], 0, MT), '4:5');
   eq('Auswärts: Aufgabe gedreht', A.formatScore(sc([[6, 4], [2, 1]], 'finished', 'own', 'retired'), MT), '4:6  1:2  Aufgabe');
   eq('Auswärts: kampflos', A.formatScore(L.score({ sets: [], status: 'finished', outcome: 'walkover', winner: 'own' }), MT), 'kampflos');
@@ -85,8 +86,8 @@
     ['Aufgabe beim Stand 4:6 1:2 – Partie an TCS', 'Zwischenstand 0:1']);
   const tbEv = (id, sets, status, winner) => ev(id, 'single-1', { sets: sets.map(([o, p, to, tp]) => Object.assign({ own: o, opp: p }, to == null ? {} : { tb_own: to, tb_opp: tp })), status: status, outcome: 'normal', winner: winner || null });
   const tbEvents = [tbEv(30, [[6, 6]], 'live'), tbEv(31, [[6, 6, 6, 5]], 'live'), tbEv(32, [[7, 6, 7, 5]], 'live')];
-  eq('Ticker: Tiebreak an … (Heim)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', H).map((t) => t.text), ['Tiebreak an TCS 7:5', 'Satz an TCS 7:6 (5)']);
-  eq('Ticker: Tiebreak an … (Auswärts gedreht)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', A).map((t) => t.text), ['Tiebreak an TCS 5:7', 'Satz an TCS 6:7 (5)']);
+  eq('Ticker: Tiebreak an … (Heim)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', H).map((t) => t.text), ['Tiebreak an TCS 7:5', 'Satz an TCS 7:6 (7:5)']);
+  eq('Ticker: Tiebreak an … (Auswärts gedreht)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', A).map((t) => t.text), ['Tiebreak an TCS 5:7', 'Satz an TCS 6:7 (5:7)']);
   eq('Rechnen bleibt aus eigener Sicht', L.totals(sc([[6, 4], [6, 3]], 'finished', 'own'), MT).points, [1, 0]);
 
   // Vereinskürzel und Farben

@@ -1,7 +1,7 @@
 // Lokale Vorschau der öffentlichen Seite /spiel/ ohne Server (wird nicht
 // veröffentlicht, _config.yml schließt tests/ aus). Ersetzt den Abruf von
 // public_share durch erfundene Daten: Heim- und Auswärtsspiel (#38),
-// laufender Tiebreak und 7:6⁵ (#37).
+// laufender Tiebreak und 7⁷:6⁵ (#37).
 // Öffnen: tests/spiel-vorschau.html#s000…0 (Spieltag auswärts),
 //         #s111…1 (Spieltag heim), #v000…0 (Live-Seite des Vereins).
 (function () {
