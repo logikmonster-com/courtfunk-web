@@ -20,7 +20,7 @@ Bist du die **einzige Vereinsleitung** eines Vereins, gibt Courtfunk die Löschu
 
 Sofort und endgültig:
 
-- deine Anmeldung (E-Mail-Adresse) und dein Profil (Anzeigename, LK, ID-Nummer)
+- deine Anmeldung (E-Mail-Adresse) und dein Profil (Anzeigename, LK, ID-Nummer, Profilbild)
 - deine Mitgliedschaften in Vereinen und deine Plätze in den Kadern
 - deine Zu- und Absagen zu Spieltagen
 

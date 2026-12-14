@@ -13,7 +13,7 @@ Stand: 14. Dezember 2026
 
 ## 1. Kurz gesagt
 
-- Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK und ID-Nummer, und was du und dein Verein in der App eintragen.
+- Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK, ID-Nummer und ein Profilbild, und was du und dein Verein in der App eintragen.
 - Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Weitere Dienstleister gibt es nicht.
 - **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
 - Deine Daten sieht nur dein Verein – mit einer Ausnahme, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7).
@@ -46,7 +46,10 @@ Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitu
 | Anzeigename | damit dich dein Team erkennt | Mitglieder deiner Vereine |
 | LK (Leistungsklasse), freiwillig | Meldereihenfolge, Aufstellung | Mitglieder deiner Vereine |
 | ID-Nummer des DTB, freiwillig | eindeutige Zuordnung im Kader; wird nicht geprüft und nirgendwo abgefragt | Mitglieder deiner Vereine |
+| Profilbild, freiwillig | damit dein Team dich leichter erkennt (siehe unten) | nur bestätigte Mitglieder deiner Vereine – **nie** beim Teilen oder auf der Webseite |
 | Zeitpunkte von Anmeldung und letzter Änderung | Betrieb, Fehlersuche | Betrieb |
+
+**Profilbild:** Ob du ein Foto hochlädst, entscheidest du. Du schneidest es in der App zu; gespeichert wird nur ein kleines, quadratisches Bild (256 × 256 Pixel) – **ohne Metadaten** wie Aufnahmeort, Datum oder Kamera. Es liegt bei Supabase in Frankfurt in einem **nicht öffentlichen** Speicher. Abrufen können es nur du und Personen, die mit dir in einem Verein **beide bestätigt** sind; der Server prüft das bei jedem Abruf. Wer noch auf Bestätigung wartet, ein anderer Verein, geteilte Ergebnis-Bilder, -Texte und -Links (Abschnitt 7) und diese Webseite zeigen es nie. Die App hält geladene Fotos nur im Arbeitsspeicher und vergisst sie beim Abmelden. Du kannst das Foto jederzeit ändern oder entfernen (Profil → Profilbild); beim Ändern wird das alte gelöscht. Platzhalter und Kinder ohne eigenes Konto haben kein Profilbild.
 
 ### Vereinsdaten
 
@@ -76,8 +79,8 @@ Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der S
 
 - Deine **Anmeldung** (ein Sitzungsschlüssel) und der **zuletzt gewählte Verein** werden auf deinem Gerät gespeichert, damit du angemeldet bleibst. In der Web-Version liegt das im Speicher deines Browsers (Local Storage). Das ist technisch nötig (§ 25 Abs. 2 TDDDG) und dient nicht der Wiedererkennung über andere Seiten.
 - Courtfunk nutzt **keine Cookies**, keine Werbe-ID, keine Analyse- oder Absturzberichts-Werkzeuge und keine Standortdaten.
-- **Kamera:** nur, wenn du einen QR-Code zum Beitritt scannst. Das Bild wird auf dem Gerät ausgewertet und nicht gespeichert oder übertragen.
-- **Fotos/Dateien:** nur, wenn die Vereinsleitung ein Logo auswählt. Übertragen wird nur dieses eine Bild.
+- **Kamera:** nur, wenn du einen QR-Code zum Beitritt scannst (das Bild wird auf dem Gerät ausgewertet und nicht gespeichert oder übertragen) oder selbst ein Profilbild aufnimmst (übertragen wird nur der zugeschnittene Ausschnitt).
+- **Fotos/Dateien:** nur, wenn du ein Profilbild oder die Vereinsleitung ein Logo auswählt. Übertragen wird nur dieses eine Bild (beim Profilbild nur der zugeschnittene, verkleinerte Ausschnitt ohne Metadaten).
 
 ## 4. Dienstleister {#dienstleister}
 
@@ -128,7 +131,7 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 
 ## 9. Speicherdauer und Löschen {#speicherdauer}
 
-- **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
+- **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, dein Profilbild, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
 - **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht.
 - **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Logo – werden gelöscht.
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
@@ -140,7 +143,7 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 
 Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden.
 
-- **Kinder ohne eigenes Konto:** In einer Jugendmannschaft steht ein Kind als Platzhalter im Kader – mit Namen und, falls eingetragen, LK und ID-Nummer, wie bei anderen Platzhaltern. Courtfunk speichert **kein Geburtsdatum und kein Alter**.
+- **Kinder ohne eigenes Konto:** In einer Jugendmannschaft steht ein Kind als Platzhalter im Kader – mit Namen und, falls eingetragen, LK und ID-Nummer, wie bei anderen Platzhaltern. Courtfunk speichert **kein Geburtsdatum, kein Alter und kein Foto** des Kindes. Ein Profilbild ist erst mit eigenem Konto möglich (nach der Übergabe, siehe unten) und dann wie bei allen nur für bestätigte Mitglieder des Vereins sichtbar.
 - **Eltern verbinden sich selbst:** Die Mannschaftsführung gibt den Eltern einen **Eltern-Code** (auch als QR-Code). Wer ihn einlöst, wird Mitglied des Vereins und ist mit dem Kind verbunden. Eltern sind normale Mitglieder: Sie sehen die Mannschaft wie ein Mitglied, sagen für ihr Kind zu oder ab (sichtbar als „eingetragen von …“) und können Ticker-Texte schreiben, ändern aber weder Kader noch Aufstellung. Mehrere Elternteile je Kind sind möglich; verbundene Eltern sehen einander.
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
 - **Eigenes Konto fürs Kind:** Mit einem **Übergabe-Code** meldet sich das Kind mit eigener E-Mail-Adresse an und übernimmt seinen Kaderplatz samt bisheriger Antworten; LK und ID-Nummer werden in sein Profil übernommen, wenn sie dort noch leer sind. Mit dem Erzeugen des Übergabe-Codes stimmen die Eltern dem eigenen Konto zu. Danach antwortet das Kind selbst, die Eltern lesen nur noch mit – und das Kind kann die Verbindung zu ihnen jederzeit lösen.
