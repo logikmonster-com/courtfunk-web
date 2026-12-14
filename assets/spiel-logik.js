@@ -213,16 +213,50 @@
     return b > 0 ? 'own' : b < 0 ? 'opp' : null;
   }
 
+  // --- Heimmannschaft vorne (#38, home_first.dart) ----------------------------
+
+  /**
+   * Anzeigereihenfolge eines Spieltags: Wie in nuLiga und auf jeder Anzeigetafel
+   * steht die Heimmannschaft vorne (links bzw. oben). Gerechnet wird weiter aus
+   * eigener Sicht ("own" = teilender Verein, "opp" = Gegner) – nur die Anzeige
+   * dreht sich bei Auswärtsspielen: Namen, Zeilen und alle Stände.
+   * Ohne Angabe (älteste Links) gilt Heimspiel.
+   */
+  function homeFirst(isHome) {
+    const home = isHome !== false;
+    const swapSet = (s) => ({ own: s.opp, opp: s.own, tbOwn: s.tbOpp, tbOpp: s.tbOwn });
+    const swap = (s) => Object.assign({}, s, { sets: s.sets.map(swapSet), winner: s.winner ? other(s.winner) : null });
+    const pair = (own, opp) => (home ? [own, opp] : [opp, own]);
+    const games = (own, opp) => pair(own, opp).join(':');
+    const fmtSet = (s, index, thirdSet) => formatSet(home ? s : swapSet(s), index, thirdSet);
+    return {
+      isHome: home,
+      /** Beide Seiten in Anzeigereihenfolge. */
+      sides: home ? ['own', 'opp'] : ['opp', 'own'],
+      pair: pair,
+      versus: (own, opp, sep) => pair(own, opp).join(sep == null ? ' – ' : sep),
+      games: games,
+      /** [wir, Gegner] als "4:2" in Anzeigereihenfolge. */
+      points: (p) => games(p[0], p[1]),
+      formatSet: fmtSet,
+      formatScore: (s, thirdSet) => formatScore(home ? s : swap(s), thirdSet),
+      sets: (s, thirdSet) => s.sets.map((x, i) => fmtSet(x, i, thirdSet)).join(' '),
+    };
+  }
+  const HOME = homeFirst(true);
+
   // --- Automatischer Ticker (ticker.dart) -----------------------------------
 
-  function autoEntriesFor(before, after, first, thirdSet, us, opponent) {
+  /** order: homeFirst(...) – Stände mit der Heimmannschaft vorne (#38). */
+  function autoEntriesFor(before, after, first, thirdSet, us, opponent, order) {
+    const o = order || HOME;
     const to = (s) => (s === 'own' ? us : opponent);
     const out = [];
     if (!isFinished(before) && isFinished(after) && after.winner) {
       const w = after.winner;
       if (after.outcome === 'walkover') return [['walkover', 'Kampflos an ' + to(w)]];
       if (after.outcome === 'retired') {
-        const stand = setsText(after, thirdSet, ' ');
+        const stand = o.sets(after, thirdSet);
         return [['retired', 'Aufgabe' + (stand ? ' beim Stand ' + stand : '') + ' – Partie an ' + to(w)]];
       }
     }
@@ -230,8 +264,8 @@
       for (const g of gamesBetween(before, after, first, thirdSet) || []) {
         if (!g.isBreak) continue;
         out.push(g.winner === 'own'
-          ? ['breakWon', 'Break zum ' + g.after.own + ':' + g.after.opp]
-          : ['breakLost', 'Break kassiert – ' + g.after.own + ':' + g.after.opp]);
+          ? ['breakWon', 'Break zum ' + o.games(g.after.own, g.after.opp)]
+          : ['breakLost', 'Break kassiert – ' + o.games(g.after.own, g.after.opp)]);
       }
     }
     if (before.outcome === 'normal' && after.outcome === 'normal') {
@@ -242,13 +276,13 @@
         const now = setWinner(after.sets[i], mtb);
         if (was !== null || now === null || (matchOver && i === after.sets.length - 1)) continue;
         const label = mtb ? 'Match-Tiebreak' : 'Satz';
-        const sc = formatSet(after.sets[i], i, thirdSet);
+        const sc = o.formatSet(after.sets[i], i, thirdSet);
         out.push(now === 'own' ? ['setWon', label + ' an ' + us + ' ' + sc] : ['setLost', label + ' an ' + opponent + ' ' + sc]);
       }
       if (matchOver) {
         out.push(after.winner === 'own'
-          ? ['matchWon', 'Gewonnen ' + setsText(after, thirdSet, ' ')]
-          : ['matchLost', 'Verloren ' + setsText(after, thirdSet, ' ')]);
+          ? ['matchWon', 'Gewonnen ' + o.sets(after, thirdSet)]
+          : ['matchLost', 'Verloren ' + o.sets(after, thirdSet)]);
       }
     }
     return out;
@@ -258,8 +292,10 @@
    * Alle automatischen Einträge eines Spieltags, älteste zuerst.
    * events: [{id, rubber: "single-1"|null, action, after, at}]
    * firstServers: {"single-1": "own"|"opp"|null}
+   * order: homeFirst(isHome) – ohne Angabe Heimspiel.
    */
-  function autoTicker(events, firstServers, thirdSet, us, opponent) {
+  function autoTicker(events, firstServers, thirdSet, us, opponent, order) {
+    const o = order || HOME;
     const sorted = events.slice().sort((a, b) => a.id - b.id);
     const paths = new Map();
     const finals = [];
@@ -284,19 +320,19 @@
     const out = [];
     for (const [rubber, step, before] of steps) {
       const e = step.event;
-      const entries = autoEntriesFor(before, step.state, firstServers[rubber] || null, thirdSet, us, opponent);
+      const entries = autoEntriesFor(before, step.state, firstServers[rubber] || null, thirdSet, us, opponent, o);
       current.set(rubber, step.state);
       for (const [type, text] of entries) out.push({ type: type, text: text, at: e.at, rubber: rubber, order: e.id });
       if (!isFinished(before) && isFinished(step.state)) {
         const t = sum();
-        out.push({ type: 'total', text: 'Zwischenstand ' + t.points[0] + ':' + t.points[1], at: e.at, rubber: null, order: e.id });
+        out.push({ type: 'total', text: 'Zwischenstand ' + o.points(t.points), at: e.at, rubber: null, order: e.id });
       }
     }
     for (const e of finals) {
       current.clear();
       for (const [rubber, step] of steps) if (step.event.id < e.id) current.set(rubber, step.state);
       const t = sum();
-      out.push({ type: 'finalScore', text: 'Endstand ' + t.points[0] + ':' + t.points[1], at: e.at, rubber: null, order: e.id });
+      out.push({ type: 'finalScore', text: 'Endstand ' + o.points(t.points), at: e.at, rubber: null, order: e.id });
     }
     out.sort((a, b) => a.order - b.order);
     return out;
@@ -380,6 +416,6 @@
 
   root.CourtfunkSpiel = {
     score, sameScore, setWinner, matchWinner, currentSetIndex, totals, addTotals, formatSet, formatScore,
-    currentServer, gamesBetween, breakLeader, autoTicker, clubColors, contrast, initials, isFinished,
+    currentServer, gamesBetween, breakLeader, autoTicker, clubColors, contrast, initials, isFinished, homeFirst,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

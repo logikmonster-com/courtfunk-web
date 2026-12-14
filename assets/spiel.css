@@ -23,7 +23,7 @@ main { max-width: 640px; margin: 0 auto; padding: 18px 14px 24px; }
 .caption { margin-top: 14px; text-align: center; text-transform: uppercase; letter-spacing: 2px; font-size: 13px; font-weight: 800; color: var(--muted); }
 .board { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 4px 0; }
 .side { font-weight: 700; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
-.side.own { text-align: right; }
+.side.first { text-align: right; }
 .score { font-size: 52px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
 .details { text-align: center; }
 .live { background: var(--ball); color: var(--ball-ink); border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 6px; flex: none; }
