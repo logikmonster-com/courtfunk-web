@@ -282,6 +282,18 @@
   }
   const HOME = homeFirst(true);
 
+  /**
+   * Wer spielt (courtfunk#40): eigene Namen, mit Gegnern "B. B. – Gegner 1",
+   * Heimmannschaft vorne. Gegnernamen kürzt schon der Server (höchstens
+   * Initialen, sonst "Gegner 1"). Ohne Gegner wie bisher; niemand bekannt: "–".
+   */
+  function pairing(players, opponents, order) {
+    const own = (players || []).join(' / ');
+    const opp = (opponents || []).join(' / ');
+    if (!opp) return own || '–';
+    return (order || HOME).versus(own || 'offen', opp);
+  }
+
   // --- Automatischer Ticker (ticker.dart) -----------------------------------
 
   /** order: homeFirst(...) – Stände mit der Heimmannschaft vorne (#38). */
@@ -461,6 +473,6 @@
   root.CourtfunkSpiel = {
     score, sameScore, setWinner, matchWinner, currentSetIndex, totals, addTotals, formatSet, formatScore,
     currentServer, gamesBetween, breakLeader, autoTicker, clubColors, contrast, initials, isFinished, homeFirst,
-    isLiveTiebreak,
+    isLiveTiebreak, pairing,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

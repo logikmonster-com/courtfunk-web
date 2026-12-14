@@ -1,7 +1,7 @@
 // Lokale Vorschau der öffentlichen Seite /spiel/ ohne Server (wird nicht
 // veröffentlicht, _config.yml schließt tests/ aus). Ersetzt den Abruf von
 // public_share durch erfundene Daten: Heim- und Auswärtsspiel (#38),
-// laufender Tiebreak und 7⁷:6⁵ (#37).
+// laufender Tiebreak und 7⁷:6⁵ (#37), Gegner gekürzt (courtfunk#40).
 // Öffnen: tests/spiel-vorschau.html#s000…0 (Spieltag auswärts),
 //         #s111…1 (Spieltag heim), #v000…0 (Live-Seite des Vereins).
 (function () {
@@ -21,8 +21,8 @@
       lineup_published: true,
       nuliga_result: null,
       rubbers: [
-        { kind: 'single', number: 1, players: ['B. B.'], sets: [set(6, 4), set(6, 3)], status: 'finished', outcome: 'normal', winner: 'own', first_server: null },
-        { kind: 'single', number: 2, players: ['C. C.'], sets: [set(6, 4), set(6, 6, 5, 4)], status: 'live', outcome: 'normal', winner: null, first_server: 'own' },
+        { kind: 'single', number: 1, players: ['B. B.'], opponents: ['Gegner 1'], sets: [set(6, 4), set(6, 3)], status: 'finished', outcome: 'normal', winner: 'own', first_server: null },
+        { kind: 'single', number: 2, players: ['C. C.'], opponents: ['Gegner 2'], sets: [set(6, 4), set(6, 6, 5, 4)], status: 'live', outcome: 'normal', winner: null, first_server: 'own' },
         { kind: 'single', number: 3, players: ['X. P.'], sets: [set(3, 6), set(1, 6)], status: 'finished', outcome: 'normal', winner: 'opp', first_server: null },
         { kind: 'single', number: 4, players: ['D. D.'], sets: [set(7, 6, 7, 5), set(6, 2)], status: 'finished', outcome: 'normal', winner: 'own', first_server: null },
       ],

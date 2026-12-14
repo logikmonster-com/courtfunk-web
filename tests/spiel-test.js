@@ -90,6 +90,14 @@
   eq('Ticker: Tiebreak an … (Auswärts gedreht)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', A).map((t) => t.text), ['Tiebreak an TCS 5:7', 'Satz an TCS 6:7 (5:7)']);
   eq('Rechnen bleibt aus eigener Sicht', L.totals(sc([[6, 4], [6, 3]], 'finished', 'own'), MT).points, [1, 0]);
 
+  // Gegner am Spieltag (courtfunk#40): Server kürzt, Seite ordnet nur an.
+  eq('ohne Gegner wie bisher', L.pairing(['B. B.'], [], L.homeFirst(true)), 'B. B.');
+  eq('ohne Gegnerfeld (alter Server)', L.pairing(['B. B.', 'C. C.'], undefined, L.homeFirst(true)), 'B. B. / C. C.');
+  eq('niemand bekannt', L.pairing([], [], L.homeFirst(true)), '–');
+  eq('Heimspiel: wir vorne', L.pairing(['B. B.'], ['Gegner 1'], L.homeFirst(true)), 'B. B. – Gegner 1');
+  eq('Auswärts: Gegner vorne', L.pairing(['B. B.', 'C. C.'], ['M. M.', 'P. P.'], L.homeFirst(false)), 'M. M. / P. P. – B. B. / C. C.');
+  eq('nur Gegner bekannt', L.pairing([], ['Gegner 2'], L.homeFirst(true)), 'offen – Gegner 2');
+
   // Vereinskürzel und Farben
   eq('Kürzel TC Sandplatz', L.initials('TC Sandplatz'), 'TCS');
   eq('Kürzel ein Wort', L.initials('Sandplatz'), 'SA');
