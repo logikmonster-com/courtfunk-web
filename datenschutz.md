@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 12. Dezember 2026
+Stand: 14. Dezember 2026
 
 <div class="note" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
