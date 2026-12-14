@@ -133,17 +133,43 @@
     };
   }
 
-  function formatSet(s, index, thirdSet) {
+  // --- Tiebreak (#37) --------------------------------------------------------
+
+  const isSixAll = (s) => s.own === 6 && s.opp === 6;
+  /** Läuft in Satz index gerade ein Tiebreak (6:6 im normalen Satz)? */
+  const isLiveTiebreak = (s, index, thirdSet) => isSixAll(s) && !isMatchTiebreak(index, thirdSet);
+  /** Tiebreak-Punkte des Satzverlierers bei 7:6, sonst null. */
+  function tiebreakLoserPoints(s) {
+    if (!isTiebreakSet(s) || !hasTiebreak(s)) return null;
+    return (s.own < s.opp ? s.tbOwn : s.tbOpp) || 0;
+  }
+  const SUP = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+  const superscript = (n) => String(n).split('').map((d) => SUP[+d]).join('');
+
+  /**
+   * "6:4", Tiebreak mit den Punkten des Satzverlierers – als Text "7:6 (5)",
+   * mit tv wie im Fernsehen "7:6⁵" –, laufender Tiebreak als Text "6:6 (TB 5:4)"
+   * (mit tv nur "6:6"),
+   * Match-Tiebreak "[10:8]".
+   */
+  function formatSet(s, index, thirdSet, tv) {
     if (isMatchTiebreak(index, thirdSet)) return '[' + s.own + ':' + s.opp + ']';
-    if (hasTiebreak(s)) return s.own + ':' + s.opp + ' (' + (s.tbOwn || 0) + ':' + (s.tbOpp || 0) + ')';
+    const loser = tiebreakLoserPoints(s);
+    if (loser !== null) {
+      if (!tv) return s.own + ':' + s.opp + ' (' + loser + ')';
+      const g = (n) => (n === 6 ? '6' + superscript(loser) : String(n));
+      return g(s.own) + ':' + g(s.opp);
+    }
+    // Laufender Tiebreak: in Anzeigen (tv) stehen die Punkte daneben ("Tiebreak 5:4").
+    if (isSixAll(s) && hasTiebreak(s) && !tv) return '6:6 (TB ' + (s.tbOwn || 0) + ':' + (s.tbOpp || 0) + ')';
     return s.own + ':' + s.opp;
   }
 
-  const setsText = (s, thirdSet, sep) => s.sets.map((x, i) => formatSet(x, i, thirdSet)).join(sep);
+  const setsText = (s, thirdSet, sep, tv) => s.sets.map((x, i) => formatSet(x, i, thirdSet, tv)).join(sep);
 
-  function formatScore(s, thirdSet) {
+  function formatScore(s, thirdSet, tv) {
     if (s.outcome === 'walkover') return 'kampflos';
-    const sets = setsText(s, thirdSet, '  ');
+    const sets = setsText(s, thirdSet, '  ', tv);
     if (s.outcome === 'retired') return sets ? sets + '  Aufgabe' : 'Aufgabe';
     return sets;
   }
@@ -166,6 +192,8 @@
     const x = index < s.sets.length ? s.sets[index] : { own: 0, opp: 0 };
     const before = gamesBeforeSet(s.sets, index);
     if (isMatchTiebreak(index, thirdSet)) return matchTiebreakServer(serverOfGame(first, before), x.own + x.opp);
+    // Tiebreak Punkt für Punkt (#37), wie im Match-Tiebreak.
+    if (isSixAll(x)) return matchTiebreakServer(serverOfGame(first, before + 12), (x.tbOwn || 0) + (x.tbOpp || 0));
     return serverOfGame(first, before + x.own + x.opp);
   }
 
@@ -228,7 +256,7 @@
     const swap = (s) => Object.assign({}, s, { sets: s.sets.map(swapSet), winner: s.winner ? other(s.winner) : null });
     const pair = (own, opp) => (home ? [own, opp] : [opp, own]);
     const games = (own, opp) => pair(own, opp).join(':');
-    const fmtSet = (s, index, thirdSet) => formatSet(home ? s : swapSet(s), index, thirdSet);
+    const fmtSet = (s, index, thirdSet, tv) => formatSet(home ? s : swapSet(s), index, thirdSet, tv);
     return {
       isHome: home,
       /** Beide Seiten in Anzeigereihenfolge. */
@@ -239,8 +267,11 @@
       /** [wir, Gegner] als "4:2" in Anzeigereihenfolge. */
       points: (p) => games(p[0], p[1]),
       formatSet: fmtSet,
-      formatScore: (s, thirdSet) => formatScore(home ? s : swap(s), thirdSet),
+      /** tv: Tiebreak wie im Fernsehen "7:6⁵" (#37). */
+      formatScore: (s, thirdSet, tv) => formatScore(home ? s : swap(s), thirdSet, tv),
       sets: (s, thirdSet) => s.sets.map((x, i) => fmtSet(x, i, thirdSet)).join(' '),
+      /** Punkte des laufenden Tiebreaks in Anzeigereihenfolge ("5:4"), sonst null. */
+      liveTiebreak: (s, index, thirdSet) => (isLiveTiebreak(s, index, thirdSet) ? games(s.tbOwn || 0, s.tbOpp || 0) : null),
     };
   }
   const HOME = homeFirst(true);
@@ -274,6 +305,13 @@
         const mtb = isMatchTiebreak(i, thirdSet);
         const was = i < before.sets.length ? setWinner(before.sets[i], mtb) : null;
         const now = setWinner(after.sets[i], mtb);
+        // Live gezählter Tiebreak (#37): "Tiebreak an … 7:5".
+        const b = i < before.sets.length ? before.sets[i] : { own: 0, opp: 0 };
+        const a = after.sets[i];
+        if (was === null && now !== null && !mtb && isSixAll(b) && isTiebreakSet(a) && hasTiebreak(a)) {
+          const pts = o.games(a.tbOwn || 0, a.tbOpp || 0);
+          out.push(now === 'own' ? ['tiebreakWon', 'Tiebreak an ' + us + ' ' + pts] : ['tiebreakLost', 'Tiebreak an ' + opponent + ' ' + pts]);
+        }
         if (was !== null || now === null || (matchOver && i === after.sets.length - 1)) continue;
         const label = mtb ? 'Match-Tiebreak' : 'Satz';
         const sc = o.formatSet(after.sets[i], i, thirdSet);
@@ -417,5 +455,6 @@
   root.CourtfunkSpiel = {
     score, sameScore, setWinner, matchWinner, currentSetIndex, totals, addTotals, formatSet, formatScore,
     currentServer, gamesBetween, breakLeader, autoTicker, clubColors, contrast, initials, isFinished, homeFirst,
+    isLiveTiebreak,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -155,7 +155,8 @@
         const top = el('div', 'row');
         top.append(el('span', 'label', rubberLabel(p.key)));
         top.append(el('span', 'names', p.players.length ? p.players.join(' / ') : '–'));
-        top.append(el('span', 'sets', p.s.status === 'open' ? '–' : order.formatScore(p.s, third)));
+        // Tiebreak wie im Fernsehen: 7:6⁵ (#37).
+        top.append(el('span', 'sets', p.s.status === 'open' ? '–' : order.formatScore(p.s, third, true)));
         let state;
         if (p.s.status === 'live') state = el('span', 'state live-text', 'läuft');
         else if (L.isFinished(p.s)) state = el('span', 'state ' + (p.s.winner === 'own' ? 'won' : 'lost'), p.s.winner === 'own' ? 'gewonnen' : 'verloren');
@@ -164,8 +165,12 @@
         li.append(top);
         const server = L.currentServer(p.s, p.first_server, third);
         const lead = L.breakLeader(p.s, p.first_server, third);
-        if (server || lead) {
+        // Laufender Tiebreak (#37): Punkte live, Heimmannschaft vorne.
+        const cur = p.s.status === 'live' ? L.currentSetIndex(p.s, third) : -1;
+        const tb = cur >= 0 && cur < p.s.sets.length ? order.liveTiebreak(p.s.sets[cur], cur, third) : null;
+        if (server || lead || tb) {
           const sub = el('div', 'sub');
+          if (tb) sub.append(el('span', 'tiebreak', 'Tiebreak ' + tb));
           if (server) sub.append(ball('Aufschlag'), document.createTextNode('Aufschlag ' + (server === 'own' ? us : f.opponent)));
           if (lead) sub.append(el('span', 'break', 'Break vorn: ' + (lead === 'own' ? us : f.opponent)));
           li.append(sub);
