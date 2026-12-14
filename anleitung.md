@@ -93,7 +93,7 @@ Hallo zusammen 🎾
 
 wir probieren in der Hallenrunde **Courtfunk** aus: Spieltage, Zu- und Absagen, Aufstellung und Live-Stände in einer App statt Umfragen hier in der Gruppe.
 
-**iPhone:** Testversion über TestFlight: [TestFlight-Link]
+**iPhone:** Testversion über TestFlight: {{ site.testflight_link }}
 **Android und alle anderen:** https://courtfunk.logikmonster.com/app/ (dann „Zum Startbildschirm hinzufügen“)
 
 Anmelden mit eurer E-Mail-Adresse (ihr bekommt einen Code), dann **„Verein beitreten“** und diesen Code eingeben: **[Vereinscode]**. Ich bestätige euch dann.
