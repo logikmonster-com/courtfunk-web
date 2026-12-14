@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 11. Dezember 2026
+Stand: 12. Dezember 2026
 
 <div class="note" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -64,6 +64,7 @@ Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitu
 | Live-Ticker: kurze Texte (höchstens 200 Zeichen) mit Verfasser:in und Zeitpunkt; ggf. wer einen Eintrag gemeldet hat und ob die Vereinsleitung ihn ausgeblendet hat | Spielgeschehen für alle im Verein; Melden an die Vereinsleitung |
 | Aus nuLiga eingefügt: Meldeposition, für welche Mannschaft gemeldet, spielberechtigt ja/nein, Ergebnisse gespielter Begegnungen | Kader und Spielplan ohne Abtippen (siehe unten) |
 | Teilen: Namens-Einstellung je Mannschaft, geteilte Links (Schlüssel, Spieltag, wer ihn angelegt hat, wann) | geteilte Ergebnis-Links (Abschnitt 7) |
+| Jugend: ob eine Mannschaft bzw. ein Platzhalter „Jugend“ ist, welche Eltern mit welchem Kind verbunden sind, Eltern- und Übergabe-Codes (mit Zeitpunkt), Fehlversuche beim Einlösen eines Codes (nur Konto und Zeitpunkt, höchstens eine Stunde nötig) | Eltern sagen für ihre Kinder zu (Abschnitt 10) |
 
 **Aus nuLiga einfügen:** Mannschaftsführung oder Vereinsleitung können die Tabellen von der nuLiga-Seite ihrer Mannschaft kopieren und in Courtfunk einfügen. Courtfunk ruft dabei **nichts bei nuLiga ab**, sondern liest nur den eingefügten Text auf dem Gerät aus. Übernommen werden Name, LK, ID-Nummer und Meldeposition sowie Termine, Gegner und Ergebnisse. **Nicht** gespeichert werden Geburtsjahr, Nationalität, Bilanzen und Links zu nuLiga.
 
@@ -107,7 +108,7 @@ Beim Anlegen oder Bearbeiten eines Vereins kann die Vereinsleitung **auf Wunsch*
 Ergebnisse und Zwischenstände eines Spieltags lassen sich als Bild, Text oder **Web-Link** teilen – z. B. in die WhatsApp-Gruppe für Eltern und Fans. Den Link kann jeder öffnen, der ihn hat, auch ohne Courtfunk.
 
 - Der Link enthält einen **zufälligen, nicht erratbaren Schlüssel** und zeigt **nur diesen einen Spieltag**: Vereinsname und -farben, Vereinskürzel, Mannschaft, Gegner, Termin, Gesamtstand, die Partien mit Satzständen, wer aufschlägt, Breaks und die **automatischen** Einträge des Live-Tickers („Break zum 4:3“, „Satz an …“). **Keine** Kader, Zu- und Absagen, Notizen, selbst geschriebenen Ticker-Texte, Namen der Eintragenden, E-Mail-Adressen oder anderen Spieltage.
-- **Namen** erscheinen so, wie es die Mannschaft eingestellt hat: vollständiger Name, nur Nachname, **Initialen (Standard)** oder neutral („Spieler 1“). Die Kürzung geschieht auf dem Server – der Link enthält nie vollere Namen als eingestellt. Gleiches gilt für Bild und Text.
+- **Namen** erscheinen so, wie es die Mannschaft eingestellt hat: vollständiger Name, nur Nachname, **Initialen (Standard)** oder neutral („Spieler 1“). Die Kürzung geschieht auf dem Server – der Link enthält nie vollere Namen als eingestellt. Gleiches gilt für Bild und Text. Bei **Jugendmannschaften** und Kindern ist „neutral“ voreingestellt und mehr als Initialen ist nicht möglich (Abschnitt 10).
 - **Live-Seite des Vereins:** Die Vereinsleitung kann zusätzlich einen festen Link einschalten (standardmäßig aus), der alle gerade laufenden und heute beendeten Spieltage des Vereins in derselben Form zeigt. Sie kann ihn abschalten oder neu erzeugen; der alte Link gilt dann nicht mehr.
 - Mannschaftsführung und Vereinsleitung können einen Link jederzeit **zurückziehen**; danach zeigt er nichts mehr. Von selbst verfällt er nicht.
 - **Technik:** Die Seite selbst liegt wie diese Webseite bei GitHub Pages und enthält keine Daten. Der Schlüssel steht hinter einem `#` in der Adresse – dieser Teil wird vom Browser **nicht** an GitHub übertragen. Die Daten lädt der Browser direkt von unserem Server bei Supabase in Frankfurt. Keine Cookies, kein Tracking, keine Speicherung im Browser.
@@ -128,7 +129,7 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 ## 9. Speicherdauer und Löschen {#speicherdauer}
 
 - **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
-- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins.
+- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht.
 - **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Logo – werden gelöscht.
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
 - **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.
@@ -137,7 +138,14 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 
 ## 10. Kinder und Jugendliche {#jugendliche}
 
-Für Jugendmannschaften gibt es noch keine eigenen Regeln. Bis dahin ist Courtfunk für Erwachsene gedacht. Personen unter 16 Jahren sollen Courtfunk nur mit Einwilligung ihrer Eltern nutzen.
+Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden.
+
+- **Kinder ohne eigenes Konto:** In einer Jugendmannschaft steht ein Kind als Platzhalter im Kader – mit Namen und, falls eingetragen, LK und ID-Nummer, wie bei anderen Platzhaltern. Courtfunk speichert **kein Geburtsdatum und kein Alter**.
+- **Eltern verbinden sich selbst:** Die Mannschaftsführung gibt den Eltern einen **Eltern-Code** (auch als QR-Code). Wer ihn einlöst, wird Mitglied des Vereins und ist mit dem Kind verbunden. Eltern sind normale Mitglieder: Sie sehen die Mannschaft wie ein Mitglied, sagen für ihr Kind zu oder ab (sichtbar als „eingetragen von …“) und können Ticker-Texte schreiben, ändern aber weder Kader noch Aufstellung. Mehrere Elternteile je Kind sind möglich; verbundene Eltern sehen einander.
+- **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
+- **Eigenes Konto fürs Kind:** Mit einem **Übergabe-Code** meldet sich das Kind mit eigener E-Mail-Adresse an und übernimmt seinen Kaderplatz samt bisheriger Antworten; LK und ID-Nummer werden in sein Profil übernommen, wenn sie dort noch leer sind. Mit dem Erzeugen des Übergabe-Codes stimmen die Eltern dem eigenen Konto zu. Danach antwortet das Kind selbst, die Eltern lesen nur noch mit – und das Kind kann die Verbindung zu ihnen jederzeit lösen.
+- **Außenwirkung:** Beim Teilen (Abschnitt 7) erscheinen Kinder und Jugendmannschaften höchstens mit Initialen, voreingestellt neutral („Spieler 1“). Das setzt der Server durch.
+- Personen unter 16 Jahren sollen ein eigenes Courtfunk-Konto nur mit Einwilligung ihrer Eltern nutzen; dafür ist der Übergabe-Code gedacht.
 
 ## 11. Diese Webseite {#webseite}
 
