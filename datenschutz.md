@@ -17,6 +17,7 @@ Stand: 14. Dezember 2026
 - Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Weitere Dienstleister gibt es nicht.
 - **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
 - Deine Daten sieht nur dein Verein – mit einer Ausnahme, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7).
+- Namen von **Gegner-Spieler:innen** speichert Courtfunk nur mit Name und LK für den einen Spieltag, zeigt sie nur im eigenen Verein und löscht sie ein Jahr nach dem Spieltag (Abschnitt 3, „Gegner am Spieltag“).
 
 ## 2. Wer verantwortlich ist {#verantwortlich}
 
@@ -66,10 +67,19 @@ Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitu
 | Live-Stände je Partie mit Satzständen, wer zuerst aufschlägt, „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat; wer das Ergebnis abgeschlossen hat | Zwischenstände und Ergebnis für alle im Verein |
 | Live-Ticker: kurze Texte (höchstens 200 Zeichen) mit Verfasser:in und Zeitpunkt; ggf. wer einen Eintrag gemeldet hat und ob die Vereinsleitung ihn ausgeblendet hat | Spielgeschehen für alle im Verein; Melden an die Vereinsleitung |
 | Aus nuLiga eingefügt: Meldeposition, für welche Mannschaft gemeldet, spielberechtigt ja/nein, Ergebnisse gespielter Begegnungen | Kader und Spielplan ohne Abtippen (siehe unten) |
-| Teilen: Namens-Einstellung je Mannschaft, geteilte Links (Schlüssel, Spieltag, wer ihn angelegt hat, wann) | geteilte Ergebnis-Links (Abschnitt 7) |
+| **Gegner am Spieltag:** Name und, falls bekannt, LK der Spieler:innen des Gegners, welche Partie sie spielen, wer sie eingetragen hat und wann | Namen bei den Partien des einen Spieltags (siehe unten) |
+| Teilen: Namens-Einstellung je Mannschaft (auch für Gegner), geteilte Links (Schlüssel, Spieltag, wer ihn angelegt hat, wann) | geteilte Ergebnis-Links (Abschnitt 7) |
 | Jugend: ob eine Mannschaft bzw. ein Platzhalter „Jugend“ ist, welche Eltern mit welchem Kind verbunden sind, Eltern- und Übergabe-Codes (mit Zeitpunkt), Fehlversuche beim Einlösen eines Codes (nur Konto und Zeitpunkt, höchstens eine Stunde nötig) | Eltern sagen für ihre Kinder zu (Abschnitt 10) |
 
 **Aus nuLiga einfügen:** Mannschaftsführung oder Vereinsleitung können die Tabellen von der nuLiga-Seite ihrer Mannschaft kopieren und in Courtfunk einfügen. Courtfunk ruft dabei **nichts bei nuLiga ab**, sondern liest nur den eingefügten Text auf dem Gerät aus. Übernommen werden Name, LK, ID-Nummer und Meldeposition sowie Termine, Gegner und Ergebnisse. **Nicht** gespeichert werden Geburtsjahr, Nationalität, Bilanzen und Links zu nuLiga.
+
+**Gegner am Spieltag:** Damit bei den Partien steht, gegen wen gespielt wird, können Mannschaftsführung oder Vereinsleitung die Mannschaftsmeldung des Gegners aus nuLiga einfügen oder Namen von Hand eintragen. Die Gegner sind keine Courtfunk-Nutzer:innen und haben dem nicht zugestimmt; deshalb gilt besonders wenig:
+
+- **Nur Name und LK**, nur für **diesen einen Spieltag** – keine Mitgliedschaft, kein Kader, kein Geburtsjahr, keine ID-Nummer, keine Bilanzen (sie werden schon auf dem Gerät verworfen).
+- **Sehen** können die Namen nur bestätigte Mitglieder des eigenen Vereins; **eintragen und löschen** nur Mannschaftsführung und Vereinsleitung. Ein anderer Verein – auch der gegnerische – sieht nichts davon.
+- **Nach außen** (Teilen-Bild, -Text und Ergebnis-Link, Abschnitt 7) erscheinen Gegner **höchstens mit Initialen**, voreingestellt nur als „Gegner 1“, „Gegner 2“ … – unabhängig davon, wie die eigene Mannschaft eingestellt ist. Das erzwingt der Server.
+- **Löschen:** Ein Jahr nach dem Spieltag entfernt der Server die Namen automatisch (täglich; schon ab diesem Zeitpunkt zeigt er sie nicht mehr). Der Stand des Spieltags bleibt. Mannschaftsführung und Vereinsleitung können einzelne oder alle Gegner jederzeit vorher entfernen.
+- **Rechtsgrundlage** ist das berechtigte Interesse des Vereins (Art. 6 Abs. 1 lit. f DSGVO), seinen Mitgliedern den Spielbetrieb vollständig zu zeigen. Die Namen stehen ohnehin in der öffentlichen Mannschaftsmeldung bei nuLiga. Wer als Gegner:in widersprechen möchte, wendet sich an den eintragenden Verein oder an uns (Abschnitt 2); die Namen werden dann gelöscht.
 
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
@@ -112,6 +122,7 @@ Ergebnisse und Zwischenstände eines Spieltags lassen sich als Bild, Text oder *
 
 - Der Link enthält einen **zufälligen, nicht erratbaren Schlüssel** und zeigt **nur diesen einen Spieltag**: Vereinsname und -farben, Vereinskürzel, Mannschaft, Gegner, Termin, Gesamtstand, die Partien mit Satzständen, wer aufschlägt, Breaks und die **automatischen** Einträge des Live-Tickers („Break zum 4:3“, „Satz an …“). **Keine** Kader, Zu- und Absagen, Notizen, selbst geschriebenen Ticker-Texte, Namen der Eintragenden, E-Mail-Adressen oder anderen Spieltage.
 - **Namen** erscheinen so, wie es die Mannschaft eingestellt hat: vollständiger Name, nur Nachname, **Initialen (Standard)** oder neutral („Spieler 1“). Die Kürzung geschieht auf dem Server – der Link enthält nie vollere Namen als eingestellt. Gleiches gilt für Bild und Text. Bei **Jugendmannschaften** und Kindern ist „neutral“ voreingestellt und mehr als Initialen ist nicht möglich (Abschnitt 10).
+- **Gegner** erscheinen höchstens mit Initialen, voreingestellt als „Gegner 1“ (Abschnitt 3, „Gegner am Spieltag“).
 - **Live-Seite des Vereins:** Die Vereinsleitung kann zusätzlich einen festen Link einschalten (standardmäßig aus), der alle gerade laufenden und heute beendeten Spieltage des Vereins in derselben Form zeigt. Sie kann ihn abschalten oder neu erzeugen; der alte Link gilt dann nicht mehr.
 - Mannschaftsführung und Vereinsleitung können einen Link jederzeit **zurückziehen**; danach zeigt er nichts mehr. Von selbst verfällt er nicht.
 - **Technik:** Die Seite selbst liegt wie diese Webseite bei GitHub Pages und enthält keine Daten. Der Schlüssel steht hinter einem `#` in der Adresse – dieser Teil wird vom Browser **nicht** an GitHub übertragen. Die Daten lädt der Browser direkt von unserem Server bei Supabase in Frankfurt. Keine Cookies, kein Tracking, keine Speicherung im Browser.
@@ -134,6 +145,7 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 - **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, dein Profilbild, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
 - **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht.
 - **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Logo – werden gelöscht.
+- **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
 - **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.
 - **Mail-Protokolle** von Host Europe und Server-Protokolle von Supabase werden nach den kurzen Fristen dieser Anbieter gelöscht.

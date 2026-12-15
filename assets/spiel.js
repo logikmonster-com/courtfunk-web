@@ -154,7 +154,8 @@
         const li = el('li', 'partie' + (p.s.status === 'live' ? ' is-live' : ''));
         const top = el('div', 'row');
         top.append(el('span', 'label', rubberLabel(p.key)));
-        top.append(el('span', 'names', p.players.length ? p.players.join(' / ') : '–'));
+        // Gegner (courtfunk#40) kommen vom Server schon gekürzt.
+        top.append(el('span', 'names', L.pairing(p.players, p.opponents, order)));
         // Tiebreak-Punkte hochgestellt bei beiden: 7⁷:6⁵ (#37).
         top.append(el('span', 'sets', p.s.status === 'open' ? '–' : order.formatScore(p.s, third, true)));
         let state;
