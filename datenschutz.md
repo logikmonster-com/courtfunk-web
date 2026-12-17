@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 14. Dezember 2026
+Stand: 17. Dezember 2026
 
 <div class="note" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -88,6 +88,7 @@ Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der S
 ### Auf deinem Gerät
 
 - Deine **Anmeldung** (ein Sitzungsschlüssel) und der **zuletzt gewählte Verein** werden auf deinem Gerät gespeichert, damit du angemeldet bleibst. In der Web-Version liegt das im Speicher deines Browsers (Local Storage). Das ist technisch nötig (§ 25 Abs. 2 TDDDG) und dient nicht der Wiedererkennung über andere Seiten.
+- Auf **Android** ist die Sicherung in Googles Cloud für Courtfunk ausgeschaltet: Deine Anmeldung landet nicht in einer Google-Sicherung und wird auch beim Umzug auf ein neues Handy nicht mitgenommen – dort meldest du dich einfach neu an.
 - Courtfunk nutzt **keine Cookies**, keine Werbe-ID, keine Analyse- oder Absturzberichts-Werkzeuge und keine Standortdaten.
 - **Kamera:** nur, wenn du einen QR-Code zum Beitritt scannst (das Bild wird auf dem Gerät ausgewertet und nicht gespeichert oder übertragen) oder selbst ein Profilbild aufnimmst (übertragen wird nur der zugeschnittene Ausschnitt).
 - **Fotos/Dateien:** nur, wenn du ein Profilbild oder die Vereinsleitung ein Logo auswählt. Übertragen wird nur dieses eine Bild (beim Profilbild nur der zugeschnittene, verkleinerte Ausschnitt ohne Metadaten).
@@ -168,9 +169,11 @@ Diese Webseite wird über **GitHub Pages** (GitHub Inc., USA) bereitgestellt. Be
 
 Das gilt auch für die **Web-App** unter [courtfunk.logikmonster.com/app](/app/): Sie wird vollständig von dieser Webseite geladen (keine Schriften oder Programmteile von Google oder anderen Anbietern) und registriert keinen Service Worker. Deine Daten lädt sie direkt von unserem Server bei Supabase in Frankfurt; was sie im Browser speichert, steht in Abschnitt 3 („Auf deinem Gerät“).
 
-## 12. Testphase über TestFlight {#testflight}
+## 12. Testphase über TestFlight und Google Play {#testflight}
 
 Während der Testphase wird Courtfunk auf dem iPhone über Apples **TestFlight** verteilt. Apple stellt uns dabei deinen Namen bzw. deine E-Mail-Adresse (falls du per E-Mail eingeladen wurdest), Installations- und Sitzungsdaten, Geräte- und iOS-Version, Absturzberichte (wenn du zustimmst) sowie Feedback, das du selbst sendest, zur Verfügung. Diese Daten nutzen wir nur, um Fehler zu beheben und die App zu verbessern. Für TestFlight gilt zusätzlich die Datenschutzerklärung von Apple.
+
+Auf **Android** kommt Courtfunk über den **internen Test von Google Play**. Damit du die App laden kannst, tragen wir die E-Mail-Adresse deines Google-Kontos in die Liste der Tester bei Google Play ein; du nennst sie uns dafür selbst. Die Liste nutzen wir nur für den Test und löschen deine Adresse daraus, wenn du nicht mehr mittestest. Google stellt uns außerdem zusammengefasste Angaben zu Installationen, Abstürzen und hängenden Bildschirmen mit Gerätemodell und Android-Version zur Verfügung (Android Vitals). Diese Daten nutzen wir nur, um Fehler zu beheben. Für Google Play gilt zusätzlich die Datenschutzerklärung von Google.
 
 **Feedback per Mail:** „Feedback geben“ im Profil öffnet eine Mail an uns, in der nur die App-Version und das Betriebssystem deines Geräts (z. B. „iOS 26.1“) vorausgefüllt sind – keine Namen und keine Vereinsdaten. Was du dazuschreibst, entscheidest du. Wir nutzen deine Nachricht nur zur Bearbeitung und löschen sie, wenn sie nicht mehr gebraucht wird.
 
