@@ -449,6 +449,67 @@
     return { header: header, onHeader: onFill(header), accentFill: accentFill, onAccentFill: onFill(accentFill) };
   }
 
+  // --- Tageslicht (monsterform v0.8.0, #92) ---------------------------------
+  // Der Vereinsakzent wird wie in der App (TageszeitFarben.einfarbig) je
+  // Tageszeit lesbar gemacht – Nachbau von mitKontrast, schriftAuf und
+  // lesbareFlaeche aus monsterform (lib/src/web/farbrechnung.dart). Die Gründe
+  // müssen zu assets/monsterform/monsterform.css passen (prüft tests/spiel.html).
+
+  const KONTRAST_TEXT = 4.5, KONTRAST_GROSS = 3;
+  const TINTE = '#1C2030', SCHWARZ = '#000000';
+  const TAGESZEITEN = {
+    morgen: { grund: '#E7EFF3', flaeche: '#FFFFFF', leiste: '#F4F8FA', schleier: '#FFFFFF', deckkraft: 89 / 255 },
+    mittag: { grund: '#F3F1E7', flaeche: '#FFFFFF', leiste: '#F9F8F2', schleier: '#FFFFFF', deckkraft: 89 / 255 },
+    abend: { grund: '#1C2030', flaeche: '#282D40', leiste: '#191C2A', schleier: '#282D40', deckkraft: 128 / 255 },
+  };
+  /** Ohne Verein: der Courtfunk-Akzent je Tageszeit (wie monsterform.css). */
+  const COURTFUNK_AKZENT = { morgen: '#2D6A4C', mittag: '#B4532A', abend: '#7FC29B' };
+
+  /** Farbe vorne mit Deckkraft über hinten (wie Color.alphaBlend). */
+  function ueber(vorne, deckkraft, hinten) {
+    const v = hex(vorne), h = hex(hinten);
+    return toHex(v.map((x, i) => deckkraft * x + (1 - deckkraft) * h[i]));
+  }
+  const kleinster = (f, gruende) => Math.min(...gruende.map((g) => contrast(f, g)));
+  function naechsteHelligkeit(f, passt) {
+    if (passt(f)) return f;
+    const [h, s, l] = toHsl(f);
+    for (let d = 0.005; d <= 1.005; d += 0.005) {
+      for (const x of [l - d, l + d]) {
+        if (x < -0.005 || x > 1.005) continue;
+        const c = fromHsl(h, s, Math.max(0, Math.min(1, x)));
+        if (passt(c)) return c;
+      }
+    }
+    return null;
+  }
+  const besteVonSchwarzWeiss = (gruende) => (kleinster(SCHWARZ, gruende) >= kleinster(WHITE, gruende) ? SCHWARZ : WHITE);
+  const mitKontrast = (f, gruende, mindestens) =>
+    naechsteHelligkeit(f, (c) => kleinster(c, gruende) >= (mindestens || KONTRAST_TEXT)) || besteVonSchwarzWeiss(gruende);
+  const schriftAuf = (f) => (contrast(WHITE, f) >= contrast(TINTE, f) ? WHITE : TINTE);
+  const lesbareFlaeche = (f, gruende) =>
+    naechsteHelligkeit(f, (c) => kleinster(c, gruende) >= KONTRAST_GROSS && contrast(schriftAuf(c), c) >= KONTRAST_TEXT) ||
+    besteVonSchwarzWeiss(gruende);
+
+  /** Gründe, auf denen Akzent-Text stehen muss (Grund, Fläche, Leiste, Schleier). */
+  function akzentGruende(zeit) {
+    const p = TAGESZEITEN[zeit] || TAGESZEITEN.mittag;
+    return [p.grund, p.flaeche, p.leiste, ueber(p.schleier, p.deckkraft, p.grund)];
+  }
+
+  /**
+   * Akzent der Ergebnis-Seite für eine Tageszeit: aus der Hauptfarbe des
+   * Vereins, ohne gültige Farbe der Courtfunk-Akzent. Liefert die Werte für
+   * --akzent, --auf-akzent und --akzent-text (mindestens 4,5 : 1).
+   */
+  function akzentFarben(primary, zeit) {
+    const p = TAGESZEITEN[zeit] ? zeit : 'mittag';
+    const basis = /^#[0-9A-F]{6}$/i.test(primary || '') ? primary.toUpperCase() : COURTFUNK_AKZENT[p];
+    const g = TAGESZEITEN[p];
+    const akzent = lesbareFlaeche(basis, [g.grund, g.flaeche]);
+    return { akzent: akzent, aufAkzent: schriftAuf(akzent), akzentText: mitKontrast(basis, akzentGruende(p)) };
+  }
+
   /** Kürzel-Vorschlag aus dem Vereinsnamen (wie suggestShortName, #28). */
   const SKIP = new Set(['e', 'v', 'ev', 'von', 'vom', 'der', 'die', 'das', 'und', 'am', 'im', 'an', 'in', 'zu']);
   const normalize = (v) => String(v).toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, '');
@@ -473,6 +534,6 @@
   root.CourtfunkSpiel = {
     score, sameScore, setWinner, matchWinner, currentSetIndex, totals, addTotals, formatSet, formatScore,
     currentServer, gamesBetween, breakLeader, autoTicker, clubColors, contrast, initials, isFinished, homeFirst,
-    isLiveTiebreak, pairing,
+    isLiveTiebreak, pairing, akzentFarben, akzentGruende, TAGESZEITEN,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

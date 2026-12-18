@@ -1,0 +1,495 @@
+/*
+ * monsterform 0.8.0 – „Tageslicht“ für Webseiten.
+ * Erzeugt mit `dart run monsterform:web` – nicht von Hand ändern,
+ * sondern das Werkzeug mit neuer Version noch einmal laufen lassen.
+ *
+ * Akzent: morgen=#2d6a4c,mittag=#b4532a,abend=#7fc29b
+ *
+ * Tageszeit: ohne Script Mittag, im Dunkelmodus des Geräts immer Abend.
+ * monsterform-tageslicht.js setzt <html data-tageszeit="morgen|mittag|abend">
+ * nach der Uhrzeit des Besuchers. „Kontrast erhöhen“ (prefers-contrast: more)
+ * und „Bewegung reduzieren“ (prefers-reduced-motion) werden befolgt.
+ *
+ * Schrift: Manrope (SIL Open Font License, schriften/OFL.txt), liegt
+ * neben dieser Datei – nichts wird aus dem Netz geladen.
+ */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("schriften/manrope-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("schriften/manrope-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("schriften/manrope-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("schriften/manrope-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("schriften/manrope-800.woff2") format("woff2");
+}
+
+/* ── Grundwerte ──────────────────────────────────────────────────────── */
+
+:root {
+  --schrift-familie: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --schrift-titel: 2.75rem;
+  --schrift-titel-gewicht: 700;
+  --schrift-titel-zeile: 1.05;
+  --schrift-titel-abstand: -0.02em;
+  --schrift-frage: 2rem;
+  --schrift-frage-gewicht: 700;
+  --schrift-frage-zeile: 1.15;
+  --schrift-frage-abstand: -0.01em;
+  --schrift-text: 1.0625rem;
+  --schrift-text-gewicht: 400;
+  --schrift-text-zeile: 1.55;
+  --schrift-knopf: 1.0625rem;
+  --schrift-knopf-gewicht: 700;
+  --schrift-knopf-zeile: 1;
+  --schrift-hinweis: 0.875rem;
+  --schrift-hinweis-gewicht: 600;
+  --schrift-hinweis-zeile: 1.4;
+  --schrift-klein: 0.75rem;
+  --schrift-klein-gewicht: 600;
+  --schrift-klein-zeile: 1.3;
+  --schrift-zahl: 3.5rem;
+  --schrift-zahl-gewicht: 700;
+  --schrift-zahl-zeile: 1;
+
+  --abstand-xxs: 0.25rem;
+  --abstand-xs: 0.5rem;
+  --abstand-s: 0.75rem;
+  --abstand-m: 1rem;
+  --abstand-l: 1.5rem;
+  --abstand-xl: 2rem;
+  --abstand-xxl: 3rem;
+  --rand: 1.75rem;
+  --inhalt-breite: 35rem;
+
+  --rundung-klein: 0.75rem;
+  --rundung-knopf: 1.125rem;
+  --rundung-flaeche: 1.5rem;
+  --sichtbar-mindestens: 2.75rem;
+  --tippflaeche: 3rem;
+  --hauptknopf: 3.75rem;
+
+  --bewegung-kurz: 250ms;
+  --bewegung-seite: 450ms;
+}
+
+/* ── Farben: Mittag (ohne Script), dann je Tageszeit ─────────────────── */
+
+:root {
+  color-scheme: light;
+  --grund: #f3f1e7;
+  --flaeche: #ffffff;
+  --schleier: rgb(255 255 255 / 34.9%);
+  --schleier-rand: rgb(27 34 29 / 14%);
+  --text: #1b221d;
+  --leise: #535c55;
+  --linie: #dcd8c8;
+  --leiste: #f9f8f2;
+  --akzent: #b4532a;
+  --auf-akzent: #ffffff;
+  --akzent-text: #b05129;
+}
+
+:root[data-tageszeit="morgen"] {
+  color-scheme: light;
+  --grund: #e7eff3;
+  --flaeche: #ffffff;
+  --schleier: rgb(255 255 255 / 34.9%);
+  --schleier-rand: rgb(16 33 43 / 14%);
+  --text: #10212b;
+  --leise: #4a5d68;
+  --linie: #c3d3db;
+  --leiste: #f4f8fa;
+  --akzent: #2d6a4c;
+  --auf-akzent: #ffffff;
+  --akzent-text: #2d6a4c;
+}
+
+:root[data-tageszeit="mittag"] {
+  color-scheme: light;
+  --grund: #f3f1e7;
+  --flaeche: #ffffff;
+  --schleier: rgb(255 255 255 / 34.9%);
+  --schleier-rand: rgb(27 34 29 / 14%);
+  --text: #1b221d;
+  --leise: #535c55;
+  --linie: #dcd8c8;
+  --leiste: #f9f8f2;
+  --akzent: #b4532a;
+  --auf-akzent: #ffffff;
+  --akzent-text: #b05129;
+}
+
+:root[data-tageszeit="abend"] {
+  color-scheme: dark;
+  --grund: #1c2030;
+  --flaeche: #282d40;
+  --schleier: rgb(40 45 64 / 50.2%);
+  --schleier-rand: rgb(242 234 220 / 14%);
+  --text: #f2eadc;
+  --leise: #b6ae9f;
+  --linie: #343a50;
+  --leiste: #191c2a;
+  --akzent: #7fc29b;
+  --auf-akzent: #1c2030;
+  --akzent-text: #7fc29b;
+}
+
+/* Dunkelmodus des Geräts ist immer Abend. */
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root[data-tageszeit] {
+    color-scheme: dark;
+    --grund: #1c2030;
+    --flaeche: #282d40;
+    --schleier: rgb(40 45 64 / 50.2%);
+    --schleier-rand: rgb(242 234 220 / 14%);
+    --text: #f2eadc;
+    --leise: #b6ae9f;
+    --linie: #343a50;
+    --leiste: #191c2a;
+    --akzent: #7fc29b;
+    --auf-akzent: #1c2030;
+    --akzent-text: #7fc29b;
+  }
+}
+
+/* ── Kontrast erhöhen ────────────────────────────────────────────────── */
+
+@media (prefers-contrast: more) {
+  :root {
+    color-scheme: light;
+    --grund: #f3f1e7;
+    --flaeche: #ffffff;
+    --schleier: rgb(255 255 255 / 80%);
+    --schleier-rand: #958a5f;
+    --text: #1b221d;
+    --leise: #434b45;
+    --linie: #958a5f;
+    --leiste: #f9f8f2;
+    --akzent: #b4532a;
+    --auf-akzent: #ffffff;
+    --akzent-text: #b05129;
+  }
+
+  :root[data-tageszeit="morgen"] {
+    color-scheme: light;
+    --grund: #e7eff3;
+    --flaeche: #ffffff;
+    --schleier: rgb(255 255 255 / 80%);
+    --schleier-rand: #658ea3;
+    --text: #10212b;
+    --leise: #38464f;
+    --linie: #658ea3;
+    --leiste: #f4f8fa;
+    --akzent: #2d6a4c;
+    --auf-akzent: #ffffff;
+    --akzent-text: #2d6a4c;
+  }
+
+  :root[data-tageszeit="mittag"] {
+    color-scheme: light;
+    --grund: #f3f1e7;
+    --flaeche: #ffffff;
+    --schleier: rgb(255 255 255 / 80%);
+    --schleier-rand: #958a5f;
+    --text: #1b221d;
+    --leise: #434b45;
+    --linie: #958a5f;
+    --leiste: #f9f8f2;
+    --akzent: #b4532a;
+    --auf-akzent: #ffffff;
+    --akzent-text: #b05129;
+  }
+
+  :root[data-tageszeit="abend"] {
+    color-scheme: dark;
+    --grund: #1c2030;
+    --flaeche: #282d40;
+    --schleier: rgb(40 45 64 / 80%);
+    --schleier-rand: #6c779f;
+    --text: #f2eadc;
+    --leise: #c3bdb0;
+    --linie: #6c779f;
+    --leiste: #191c2a;
+    --akzent: #7fc29b;
+    --auf-akzent: #1c2030;
+    --akzent-text: #7fc29b;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root,
+  :root[data-tageszeit] {
+    color-scheme: dark;
+    --grund: #1c2030;
+    --flaeche: #282d40;
+    --schleier: rgb(40 45 64 / 80%);
+    --schleier-rand: #6c779f;
+    --text: #f2eadc;
+    --leise: #c3bdb0;
+    --linie: #6c779f;
+    --leiste: #191c2a;
+    --akzent: #7fc29b;
+    --auf-akzent: #1c2030;
+    --akzent-text: #7fc29b;
+  }
+}
+
+/* ── Grundstile ──────────────────────────────────────────────────────── */
+/* Keine Bausteine: nur Schrift, Inhalt, Links, Fläche und Knopf.        */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift-familie);
+  font-size: var(--schrift-text);
+  font-weight: var(--schrift-text-gewicht);
+  line-height: var(--schrift-text-zeile);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+.inhalt {
+  display: block;
+  max-width: calc(var(--inhalt-breite) + 2 * var(--rand));
+  margin-inline: auto;
+  padding: var(--abstand-xl) min(var(--rand), 6vw) var(--abstand-xxl);
+}
+
+h1,
+.titel {
+  margin: var(--abstand-l) 0 var(--abstand-m);
+  font-size: var(--schrift-titel);
+  font-weight: var(--schrift-titel-gewicht);
+  line-height: var(--schrift-titel-zeile);
+  letter-spacing: var(--schrift-titel-abstand);
+}
+
+h2,
+.frage {
+  margin: var(--abstand-xl) 0 var(--abstand-s);
+  font-size: var(--schrift-frage);
+  font-weight: var(--schrift-frage-gewicht);
+  line-height: var(--schrift-frage-zeile);
+  letter-spacing: var(--schrift-frage-abstand);
+}
+
+h3,
+h4 {
+  margin: var(--abstand-l) 0 var(--abstand-xs);
+  font-size: var(--schrift-text);
+  font-weight: var(--schrift-knopf-gewicht);
+  line-height: var(--schrift-text-zeile);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+table,
+pre {
+  margin: 0 0 var(--abstand-m);
+}
+
+ul,
+ol {
+  padding-inline-start: var(--abstand-l);
+}
+
+li + li {
+  margin-top: var(--abstand-xxs);
+}
+
+strong,
+b {
+  font-weight: var(--schrift-knopf-gewicht);
+}
+
+small,
+.hinweis {
+  color: var(--leise);
+  font-size: var(--schrift-hinweis);
+  font-weight: var(--schrift-hinweis-gewicht);
+  line-height: var(--schrift-hinweis-zeile);
+}
+
+.klein {
+  font-size: var(--schrift-klein);
+  font-weight: var(--schrift-klein-gewicht);
+  line-height: var(--schrift-klein-zeile);
+}
+
+.zahl {
+  font-size: var(--schrift-zahl);
+  font-weight: var(--schrift-zahl-gewicht);
+  line-height: var(--schrift-zahl-zeile);
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--akzent-text);
+  font-weight: var(--schrift-knopf-gewicht);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: color var(--bewegung-kurz) ease-in-out,
+    background-color var(--bewegung-kurz) ease-in-out;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--akzent-text);
+  outline-offset: 0.1875rem;
+  border-radius: var(--rundung-klein);
+}
+
+hr {
+  height: 0;
+  margin: var(--abstand-xl) 0;
+  border: 0;
+  border-top: 1px solid var(--linie);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+pre,
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--abstand-xs) var(--abstand-s) var(--abstand-xs) 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: start;
+  vertical-align: top;
+}
+
+/* Fläche: durchscheinend mit feinem Rand – wie eine Kachel. */
+.flaeche {
+  margin: 0 0 var(--abstand-m);
+  padding: var(--abstand-l);
+  background: var(--schleier);
+  border: 1px solid var(--schleier-rand);
+  border-radius: var(--rundung-flaeche);
+}
+
+.flaeche > :first-child {
+  margin-top: 0;
+}
+
+.flaeche > :last-child {
+  margin-bottom: 0;
+}
+
+/* Knopf: ein Link oder <button> in der Akzentfarbe. */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-xs);
+  min-height: var(--hauptknopf);
+  min-width: var(--tippflaeche);
+  padding: var(--abstand-s) var(--abstand-l);
+  border: 0;
+  border-radius: var(--rundung-knopf);
+  background: var(--akzent);
+  color: var(--auf-akzent);
+  font: inherit;
+  font-size: var(--schrift-knopf);
+  font-weight: var(--schrift-knopf-gewicht);
+  line-height: var(--schrift-knopf-zeile);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--bewegung-kurz) ease-in-out;
+}
+
+.knopf:hover {
+  text-decoration: underline;
+}
+
+.knopf:active {
+  transform: scale(0.97);
+}
+
+/* Bewegung reduzieren: nichts bewegt sich, nichts gleitet. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .knopf:active {
+    transform: none;
+  }
+}
+
+/* Kontrast erhöhen: Links immer kräftig unterstrichen. */
+@media (prefers-contrast: more) {
+  a {
+    text-decoration-thickness: 0.14em;
+  }
+}

@@ -1,0 +1,12 @@
+# Werkzeug für die Webseite (courtfunk#92): erzeugt assets/monsterform/ aus
+# monsterform (CSS, Tageslicht-Script, Manrope). Wird nicht veröffentlicht.
+# Anleitung: monsterform docs/EINBINDEN.md, Abschnitt 11; README.
+name: monsterform_web
+publish_to: none
+environment:
+  sdk: ^3.14.0
+dependencies:
+  monsterform:
+    git:
+      url: https://github.com/logikmonster-com/monsterform.git
+      ref: v0.8.0   # feste Version, nie main

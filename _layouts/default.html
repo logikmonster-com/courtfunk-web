@@ -6,16 +6,19 @@
   <title>{% if page.title %}{{ page.title }} · {% endif %}Courtfunk</title>
   <meta name="description" content="Courtfunk – Mannschaften, Spieltage und Live-Stände für deinen Tennisverein.">
   <link rel="icon" href="/assets/icon.png">
+  <!-- Tageslicht aus monsterform (#92): Script ohne defer, damit die Tageszeit vor dem ersten Bild feststeht. -->
+  <link rel="stylesheet" href="/assets/monsterform/monsterform.css">
+  <script src="/assets/monsterform/monsterform-tageslicht.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="36" height="36"> Courtfunk</a>
-    <nav><a href="/app/">Web-App</a><a href="/anleitung/">Anleitung</a><a href="/support/">Hilfe</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
+  <header class="kopf">
+    <a class="marke" href="/"><img src="/assets/icon.png" alt="" width="36" height="36"> Courtfunk</a>
+    <nav aria-label="Seiten"><a href="/app/">Web-App</a><a href="/anleitung/">Anleitung</a><a href="/support/">Hilfe</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></nav>
   </header>
   <main>
 {{ content }}
   </main>
-  <footer>Courtfunk · Mannschaften, Spieltage und Live-Stände für Tennisvereine · <a href="/konto-loeschen/">Konto löschen</a></footer>
+  <footer class="fuss">Courtfunk · Mannschaften, Spieltage und Live-Stände für Tennisvereine · <a href="/konto-loeschen/">Konto löschen</a></footer>
 </body>
 </html>

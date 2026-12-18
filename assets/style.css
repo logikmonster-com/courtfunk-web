@@ -1,27 +1,118 @@
-:root { --navy:#0D1B33; --orange:#C2410C; --ball:#D9F24A; --paper:#F3F4F7; --text:#1A2233; --muted:#5B6577; --card:#fff; --line:#DDE1E8; --note:#FFF4E5; --note-line:#F2B880; }
-@media (prefers-color-scheme: dark) { :root { --paper:#0D1B33; --text:#EEF1F6; --muted:#A9B3C4; --card:#162745; --line:#2A3D60; --orange:#FF7A3D; --note:#2B2418; --note-line:#8A5A2B; } }
-* { box-sizing:border-box; }
-body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--paper); color:var(--text); }
-header { background:var(--navy); color:#fff; padding:14px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; border-bottom:4px solid #FF5A0F; }
-header a { color:#fff; text-decoration:none; }
-.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; }
-.brand img { border-radius:9px; }
-nav a { margin-left:18px; opacity:.9; } nav a:first-child { margin-left:0; } nav a:hover { color:#FF7A3D; }
-main { max-width:760px; margin:0 auto; padding:28px 20px 40px; overflow-wrap:break-word; }
-h1 { font-size:30px; line-height:1.2; margin-top:8px; }
-h2 { margin-top:34px; font-size:21px; }
-h3 { margin-top:24px; font-size:18px; }
-a { color:var(--orange); }
-table { border-collapse:collapse; width:100%; background:var(--card); border-radius:10px; overflow:hidden; font-size:15px; hyphens:auto; -webkit-hyphens:auto; }
-th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-.hero { background:var(--card); border-radius:16px; padding:24px; margin-bottom:24px; }
-.lead { font-size:19px; color:var(--muted); }
-.note { background:var(--note); border:1px solid var(--note-line); border-radius:12px; padding:14px 18px; margin:18px 0; }
-.note p { margin:6px 0; }
-@media (max-width:520px) { body { font-size:16px; } table { font-size:13.5px; } th, td { padding:8px 7px; } }
-/* Bildschirmfotos der App nebeneinander (Anleitung, #34) */
-.bilder { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin:18px 0; }
-.bilder img { width:calc(50% - 8px); max-width:300px; height:auto; border-radius:18px; border:1px solid var(--line); box-shadow:0 2px 10px rgba(13,27,51,.12); }
-@media (max-width:520px) { .bilder img { width:calc(50% - 8px); border-radius:12px; } }
-footer { text-align:center; color:var(--muted); font-size:14px; padding:24px 20px 40px; }
-footer a { color:var(--muted); }
+/* Courtfunk – Webseite im Tageslicht von monsterform (#92).
+   Grundwerte (Farben je Tageszeit, Manrope, Abstände, Rundungen, Inhalt 560,
+   Links, .flaeche, .knopf, .hinweis) kommen aus assets/monsterform/monsterform.css.
+   Hier nur, was die Seite zusätzlich braucht – nur mit den Variablen von
+   monsterform: keine festen Farben, keine Pixel außer 1-px-Linien. */
+
+/* Kopfzeile ruhig wie in der App: Grund statt Fläche, kein Akzentstrich. */
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-s) var(--abstand-l);
+  align-items: center;
+  justify-content: space-between;
+  max-width: calc(var(--inhalt-breite) + 2 * var(--rand));
+  margin-inline: auto;
+  padding: var(--abstand-m) min(var(--rand), 6vw) 0;
+}
+.kopf a {
+  color: var(--text);
+  text-decoration: none;
+}
+.kopf .marke {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-s);
+  font-size: var(--schrift-knopf);
+  font-weight: 800;
+}
+.kopf .marke img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--rundung-klein);
+}
+.kopf nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-xxs) var(--abstand-m);
+  font-size: var(--schrift-hinweis);
+}
+.kopf nav a {
+  font-weight: var(--schrift-hinweis-gewicht);
+  color: var(--leise);
+}
+.kopf nav a:hover {
+  color: var(--akzent-text);
+  text-decoration: underline;
+}
+
+main {
+  padding-top: var(--abstand-l);
+}
+
+/* Start: Überschrift mit Einleitung, ohne Kasten. */
+.auftakt h1 {
+  margin-top: var(--abstand-m);
+}
+.lead {
+  color: var(--leise);
+  font-size: 1.1875rem;
+}
+
+/* Lange Wörter (Datenschutz-Tabellen) dürfen umbrechen, damit es auch bei
+   200 % Schrift kein waagerechtes Scrollen gibt. */
+table {
+  font-size: var(--schrift-hinweis);
+  line-height: var(--schrift-hinweis-zeile);
+  overflow-wrap: anywhere;
+}
+th {
+  font-weight: var(--schrift-knopf-gewicht);
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+/* Ein Knopf (z. B. TestFlight) steht in einer eigenen Zeile. */
+a.knopf {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: var(--abstand-s);
+}
+
+/* Bildschirmfotos der App nebeneinander (Anleitung, #34). */
+.bilder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-m);
+  justify-content: center;
+  margin: var(--abstand-l) 0;
+}
+.bilder img {
+  width: calc(50% - var(--abstand-m) / 2);
+  max-width: 18.75rem;
+  height: auto;
+  border-radius: var(--rundung-flaeche);
+  border: 1px solid var(--linie);
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+.fuss {
+  max-width: calc(var(--inhalt-breite) + 2 * var(--rand));
+  margin-inline: auto;
+  padding: var(--abstand-l) min(var(--rand), 6vw) var(--abstand-xxl);
+  border-top: 1px solid var(--linie);
+  color: var(--leise);
+  font-size: var(--schrift-hinweis);
+  font-weight: var(--schrift-hinweis-gewicht);
+  text-align: center;
+  hyphens: manual;
+}
+.fuss a {
+  color: var(--leise);
+}
