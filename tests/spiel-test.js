@@ -107,6 +107,48 @@
     eq('lesbare Kopfzeile ' + p + '/' + s, L.contrast(c.header, c.onHeader) >= 4.5 && L.contrast(c.accentFill, c.onAccentFill) >= 4.5, true);
   }
 
+  // Tageslicht (#92): Vereinsakzent je Tageszeit lesbar (mindestens 4,5 : 1).
+  // Beispielfarben wie test/theme1_test.dart der App (Farbvorschau plus
+  // Extremfälle), dazu ohne Verein (Courtfunk-Akzent).
+  const ZEITEN = ['morgen', 'mittag', 'abend'];
+  const BEISPIELE = ['#C8553D', '#D21F26', '#1E4FA3', '#FFD400', '#000000', '#FFFFFF', '#B8E0FF', '#39FF14', '#FFFF00', '#0000FF', null];
+  for (const farbe of BEISPIELE) {
+    for (const zeit of ZEITEN) {
+      const a = L.akzentFarben(farbe, zeit);
+      const g = L.TAGESZEITEN[zeit];
+      const gruende = L.akzentGruende(zeit);
+      const k = Math.min(...gruende.map((x) => L.contrast(a.akzentText, x)));
+      const name = (farbe || 'ohne Verein') + ' ' + zeit;
+      eq('Akzent-Text lesbar ' + name + ' (' + k.toFixed(2) + ' : 1)', k >= 4.5, true);
+      eq('Schrift auf Akzent lesbar ' + name, L.contrast(a.aufAkzent, a.akzent) >= 4.5, true);
+      eq('Akzent-Fläche hebt sich ab ' + name, L.contrast(a.akzent, g.grund) >= 3 && L.contrast(a.akzent, g.flaeche) >= 3, true);
+    }
+  }
+  eq('Ungültige Farbe: Courtfunk-Akzent', L.akzentFarben('rot', 'mittag'), L.akzentFarben(null, 'mittag'));
+  eq('Live: Tinte auf Ballgelb lesbar', L.contrast('#1C2030', '#D7F23A') >= 4.5, true);
+
+  // Die Gründe und der Courtfunk-Akzent passen zu monsterform.css (tests/spiel.html bindet sie ein).
+  const regeln = {};
+  for (const blatt of document.styleSheets) {
+    let liste;
+    try { liste = blatt.cssRules; } catch (e) { continue; }
+    for (const r of liste || []) {
+      const m = r.selectorText && /^:root\[data-tageszeit="(\w+)"\]$/.exec(r.selectorText);
+      if (m && !regeln[m[1]]) regeln[m[1]] = r.style;
+    }
+  }
+  if (!Object.keys(regeln).length) {
+    eq('monsterform.css geladen (über http://localhost öffnen)', false, true);
+  }
+  for (const zeit of ZEITEN) {
+    const st = regeln[zeit];
+    if (!st) continue;
+    const css = (n) => st.getPropertyValue(n).trim().toUpperCase();
+    eq('Grund ' + zeit + ' wie monsterform.css', [css('--grund'), css('--flaeche'), css('--leiste')], [L.TAGESZEITEN[zeit].grund, L.TAGESZEITEN[zeit].flaeche, L.TAGESZEITEN[zeit].leiste]);
+    const a = L.akzentFarben(null, zeit);
+    eq('Courtfunk-Akzent ' + zeit + ' wie monsterform.css', [a.akzent, a.aufAkzent, a.akzentText], [css('--akzent'), css('--auf-akzent'), css('--akzent-text')]);
+  }
+
   out.push('', failed ? failed + ' FEHLER' : 'Alle Prüfungen ok');
   document.getElementById('out').textContent = out.join('\n');
   document.title = failed ? 'FEHLER: ' + failed : 'Alle Prüfungen ok';

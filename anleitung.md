@@ -7,14 +7,14 @@ permalink: /anleitung/
 
 Diese Anleitung ist für die **Vereinsleitung** (Vorstand, Sportwart) – in sieben Schritten von der Installation bis zum ersten geteilten Ergebnis. Die Bilder stammen aus einem Testverein mit erfundenen Namen.
 
-<div class="note" markdown="1">
+<div class="flaeche" markdown="1">
 **Testphase.** Courtfunk ist eine frühe Version. Es kann noch ruckeln – genau dafür ist die Testrunde da. Rückmeldungen gern über **Profil → Feedback geben** oder an [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com).
 </div>
 
 ## 1. Courtfunk installieren {#installieren}
 
 **iPhone:** über Apples App **TestFlight**.
-{% if site.testflight_link and site.testflight_link != "" %}[Zur Testversion in TestFlight]({{ site.testflight_link }}){% else %}Den Link zur Testversion bekommst du von uns per Mail.{% endif %}
+{% if site.testflight_link and site.testflight_link != "" %}[Zur Testversion in TestFlight]({{ site.testflight_link }}){: .knopf}{% else %}Den Link zur Testversion bekommst du von uns per Mail.{% endif %}
 
 1. Link auf dem iPhone öffnen. Falls nötig, zuerst **TestFlight** aus dem App Store laden (kostenlos).
 2. In TestFlight auf **„Annehmen“** und dann **„Installieren“** tippen.
@@ -88,7 +88,7 @@ Im **Profil** öffnet **„Feedback geben“** eine Mail an uns. Darin stehen nu
 
 Zum Kopieren und Anpassen – den Einladungscode findest du auf der Vereinsseite:
 
-<div class="note" markdown="1">
+<div class="flaeche" markdown="1">
 Hallo zusammen 🎾
 
 wir probieren in der Hallenrunde **Courtfunk** aus: Spieltage, Zu- und Absagen, Aufstellung und Live-Stände in einer App statt Umfragen hier in der Gruppe.

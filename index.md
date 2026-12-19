@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="hero" markdown="1">
+<div class="auftakt" markdown="1">
 # Dein Verein auf einem Platz
 
 <p class="lead">Courtfunk ist eine App für Tennisvereine: Mannschaften, Spieltage, Zu- und Absagen und Live-Zwischenstände – auf dem iPhone, auf Android und im Browser.</p>
