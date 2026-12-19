@@ -20,10 +20,16 @@ Diese Anleitung ist für die **Vereinsleitung** (Vorstand, Sportwart) – in sie
 2. In TestFlight auf **„Annehmen“** und dann **„Installieren“** tippen.
 3. Neue Testversionen kommen über TestFlight – höchstens eine pro Woche.
 
-**Android und alle anderen:** Courtfunk läuft im Browser unter **[courtfunk.logikmonster.com/app](/app/)**. Mit einem Symbol auf dem Startbildschirm fühlt es sich fast wie eine App an:
+**Android:** über den **internen Test bei Google Play**.
 
-- **Android (Chrome):** Seite öffnen → oben rechts **⋮** → **„Zum Startbildschirm hinzufügen“** (manchmal „App installieren“).
+1. Schick uns die E-Mail-Adresse deines **Google-Kontos**, mit dem du im Play Store angemeldet bist, an [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com). Wir tragen dich ein.
+2. Danach bekommst du von uns einen Link. Öffne ihn auf dem Handy, tippe auf **„Annehmen“**, dann auf **„Herunterladen bei Google Play“** und installiere Courtfunk.
+3. Neue Testversionen kommen als Update über den Play Store – höchstens eine pro Woche.
+
+**Computer und alle, die nichts installieren wollen:** Courtfunk läuft im Browser unter **[courtfunk.logikmonster.com/app](/app/)**. Am Handy fühlt es sich mit einem Symbol auf dem Startbildschirm fast wie eine App an:
+
 - **iPhone (Safari):** Seite öffnen → **Teilen-Symbol** (Quadrat mit Pfeil) → **„Zum Home-Bildschirm“**.
+- **Android (Chrome):** Seite öffnen → oben rechts **⋮** → **„Zum Startbildschirm hinzufügen“** (manchmal „App installieren“).
 
 Die Web-App aktualisiert sich von selbst. Hängt sie einmal an einem alten Stand, die Seite einfach neu laden.
 
@@ -94,7 +100,8 @@ Hallo zusammen 🎾
 wir probieren in der Hallenrunde **Courtfunk** aus: Spieltage, Zu- und Absagen, Aufstellung und Live-Stände in einer App statt Umfragen hier in der Gruppe.
 
 **iPhone:** Testversion über TestFlight: {{ site.testflight_link }}
-**Android und alle anderen:** https://courtfunk.logikmonster.com/app/ (dann „Zum Startbildschirm hinzufügen“)
+**Android:** Testversion über Google Play – schickt dafür die E-Mail-Adresse eures Google-Kontos an courtfunk@logikmonster.com, dann kommt der Link.
+**Computer und alle anderen:** https://courtfunk.logikmonster.com/app/
 
 Anmelden mit eurer E-Mail-Adresse (ihr bekommt einen Code), dann **„Verein beitreten“** und diesen Code eingeben: **[Vereinscode]**. Ich bestätige euch dann.
 

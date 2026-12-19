@@ -16,6 +16,6 @@ layout: default
 
 Courtfunk ersetzt keine Vereinsverwaltung (keine Beiträge, keine Rechnungen) und keine Meldung an nuLiga.
 
-**Ausprobieren:** auf dem iPhone über TestFlight, auf Android und am Computer als **[Web-App im Browser](/app/)**. Für Vorstand und Sportwart: die **[Anleitung zur Einführung im Verein](/anleitung/)**.
+**Ausprobieren:** auf dem iPhone über TestFlight, auf Android über Google Play (interner Test, [so geht’s](/anleitung/#installieren)) und am Computer als **[Web-App im Browser](/app/)**. Für Vorstand und Sportwart: die **[Anleitung zur Einführung im Verein](/anleitung/)**.
 
 Courtfunk befindet sich in einer frühen Testphase. Fragen und Rückmeldungen: [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com).
