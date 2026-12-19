@@ -76,7 +76,7 @@ Bei Jugendlichen hat oft nicht das Kind die App, sondern Mama oder Papa. Dafür 
 Mitglieder sagen am Spieltag zu oder ab, die Mannschaftsführung stellt auf. Während des Spiels trägt ein:e Spieler:in am Platz den Stand ein, alle anderen sehen ihn sofort. Mit **„Teilen“** geht das Ergebnis als Bild, Text oder Link in die Gruppe – den Link kann jede:r öffnen, auch ohne Courtfunk. Namen erscheinen dabei nur so, wie es auf der Mannschaftsseite eingestellt ist (z. B. nur Initialen).
 
 <p class="bilder">
-<img src="/assets/anleitung/anleitung-7-teilen.png" alt="Spieltag mit Live-Stand, Teilen und Live-Ticker" width="414" height="900" loading="lazy">
+<img src="/assets/anleitung/anleitung-7-teilen.png" alt="Live-Spieltag mit den Kacheln Zu- und Absagen, Aufstellung, Gegner, Ticker und Teilen" width="414" height="900" loading="lazy">
 <img src="/assets/anleitung/anleitung-8-feedback.png" alt="Profil mit „Feedback geben“" width="414" height="900" loading="lazy">
 </p>
 
