@@ -35,7 +35,7 @@ Dabei gibt es zwei Rollen:
 | **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite, deine **privaten Trainings** („Mein Tennis“) | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
 | **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
 
-Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitung** geschlossen. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
+Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarbeitung](/avv/)**. Ihn schließt, wer den Verein vertritt (Vorstand oder mit Vollmacht), beim Anlegen des Vereins direkt in der App ab; bestehende Vereine stimmen beim nächsten Öffnen nach. Den Nachweis sieht die Vereinsleitung in der App. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
 
 ## 3. Welche Daten Courtfunk verarbeitet {#daten}
 
