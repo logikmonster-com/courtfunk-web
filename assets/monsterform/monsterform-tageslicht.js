@@ -1,4 +1,4 @@
-// monsterform 0.8.0 – „Tageslicht“ für Webseiten.
+// monsterform 0.9.0 – „Tageslicht“ für Webseiten.
 // Erzeugt mit `dart run monsterform:web` – nicht von Hand ändern,
 // sondern das Werkzeug mit neuer Version noch einmal laufen lassen.
 //

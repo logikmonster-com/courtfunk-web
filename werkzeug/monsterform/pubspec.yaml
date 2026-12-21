@@ -9,4 +9,4 @@ dependencies:
   monsterform:
     git:
       url: https://github.com/logikmonster-com/monsterform.git
-      ref: v0.8.0   # feste Version, nie main
+      ref: v0.9.0   # feste Version, nie main
