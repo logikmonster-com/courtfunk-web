@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 17. Dezember 2026
+Stand: 21. Dezember 2026
 
 <div class="flaeche" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -16,7 +16,8 @@ Stand: 17. Dezember 2026
 - Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK, ID-Nummer und ein Profilbild, und was du und dein Verein in der App eintragen.
 - Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Weitere Dienstleister gibt es nicht.
 - **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
-- Deine Daten sieht nur dein Verein – mit einer Ausnahme, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7).
+- Deine Daten sieht nur dein Verein – mit zwei Ausnahmen, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7) und **Gäste in einer Trainingsgruppe**, die deinen Anzeigenamen sehen, wenn du in derselben Gruppe bist (Abschnitt 3, „Gäste in Trainingsgruppen“).
+- **Training:** Eine Trainingsgruppe sehen nur ihre Teilnehmer:innen, nicht der ganze Verein. Gäste ohne Vereinsmitgliedschaft kommen nur mit Gast-Code und Bestätigung der Verwaltung hinein. Kosten rechnet Courtfunk nur aus. Bezahlt wird außerhalb, und Kontodaten speichert Courtfunk nicht. **Private Trainings** sind nur für dich sichtbar (Abschnitt 3, „Training“).
 - Namen von **Gegner-Spieler:innen** speichert Courtfunk nur mit Name und LK für den einen Spieltag, zeigt sie nur im eigenen Verein und löscht sie ein Jahr nach dem Spieltag (Abschnitt 3, „Gegner am Spieltag“).
 
 ## 2. Wer verantwortlich ist {#verantwortlich}
@@ -31,8 +32,8 @@ Dabei gibt es zwei Rollen:
 
 | Wofür | Verantwortlich | Rolle von Courtfunk |
 |---|---|---|
-| **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
-| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse | **dein Verein** | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
+| **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite, deine **privaten Trainings** („Mein Tennis“) | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
+| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
 
 Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitung** geschlossen. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
 
@@ -83,7 +84,49 @@ Mit jedem Verein, der Courtfunk nutzt, wird ein **Vertrag zur Auftragsverarbeitu
 
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
-Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo.
+Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo. Für Trainingsgruppen gilt eine engere Regel (nächster Abschnitt).
+
+### Training
+
+Eine **Trainingsgruppe** gehört zum Verein, aber nicht zu einer Mannschaft. Jedes bestätigte Mitglied kann eine Gruppe anlegen und verwaltet sie dann. Weitere Verwalter:innen kann es selbst bestimmen.
+
+| Daten | Wofür | Wer sieht sie |
+|---|---|---|
+| Gruppe: Name, Standardort, Frist für Zu- und Absagen | Organisation | Teilnehmer:innen der Gruppe, Vereinsleitung |
+| Teilnehmer:innen: wer dabei ist, Rolle (Verwaltung/Teilnehmer:in), ob Gast, seit wann dabei, wann ausgetreten | Organisation, Kosten | Teilnehmer:innen der Gruppe, Vereinsleitung (siehe unten) |
+| Termine: Beginn, Ende, Ort, „fällt aus“, ob sie zu einer wöchentlichen Serie gehören | Organisation | Teilnehmer:innen der Gruppe |
+| Zu- und Absagen: kommt/kommt nicht, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung | Teilnehmer:innen der Gruppe |
+| **Im Wechsel:** Plätze je Termin, wie viele Wochen im Voraus eingeteilt wird, wer zu welchem Termin eingeladen ist, wer nachgerückt ist, wer eingeladen hat, wann die Einteilung freigegeben wurde | Plätze reihum fair verteilen | Teilnehmer:innen der Gruppe |
+| **Regeln**, wann jemand nicht kann (z. B. „jeden ersten Montag“, „vom 1. bis 14. Juli“), und wer sie eingetragen hat | Einteilung im Wechsel | **nur die Person selbst und die Verwaltung** der Gruppe |
+| **Kosten:** Bezeichnung, Gesamtbetrag, Zeitraum, Art der Aufteilung (gleichmäßig oder nach Einsätzen), wer sie angelegt hat | Kosten fair aufteilen | Teilnehmer:innen der Gruppe |
+| **Anteile** je Person: Betrag, Zahl der Einsätze im Zeitraum, ob auf den Cent aufgerundet wurde, „bezahlt“ | Kosten fair aufteilen | **jede:r nur den eigenen Anteil**, die Liste aller Anteile nur die Verwaltung |
+| Gast-Code der Gruppe, offene Anfragen (wer, seit wann) | Gäste aufnehmen (siehe unten) | nur die Verwaltung (die eigene Anfrage sieht man selbst) |
+
+- **Nur die Gruppe:** Termine, Zu- und Absagen, Einteilung und Kosten sehen nur die Teilnehmer:innen der Gruppe, **nicht der ganze Verein** und kein anderer Verein. Das regelt der Server (Row Level Security), nicht nur die App.
+- **Vereinsleitung:** Sie sieht Namen und Teilnehmerliste der Gruppen ihres Vereins, auch die Namen der Gäste. Termine, Zu- und Absagen, Regeln und Kosten sieht sie nicht. Das ist nötig, damit sie eine neue Verwaltung bestimmen kann, wenn eine Gruppe keine mehr hat.
+- **Kosten:** Courtfunk **rechnet nur aus**, wer welchen Anteil trägt. Es gibt kein Bezahlen in der App, keine Mahnungen und **keine Kontodaten**. „Bezahlt“ ist nur ein Merkzettel der Verwaltung.
+- **Wer die Gruppe verlässt**, bleibt mit dem Datum des Austritts gespeichert, mit den vergangenen Zusagen, der Einteilung und den Kostenanteilen. So bleiben die Kosten nachvollziehbar. Den Namen ausgetretener Personen sehen danach nur noch die Verwalter:innen. **Zwölf Monate nach dem Austritt** löscht der Server die Teilnahme automatisch (Abschnitt 9).
+- **Anteile ohne Namen:** Wird eine Teilnahme gelöscht (Konto gelöscht oder Austritt älter als zwölf Monate), bleibt der Kostenanteil mit Betrag stehen, aber **ohne Namen** („Gelöschtes Konto“). Nur so ergeben die Anteile weiter den Gesamtbetrag. Auch diese Anteile sieht nur die Verwaltung.
+
+### Gäste in Trainingsgruppen {#gaeste}
+
+Zu einer Trainingsgruppe können auch **Gäste** gehören, die **nicht Mitglied des Vereins** sind, zum Beispiel ein Trainingspartner aus einem anderen Verein.
+
+- **Beitritt nur mit Gast-Code und Bestätigung:** Die Verwaltung der Gruppe gibt einen 6-stelligen **Gast-Code** weiter (auch als QR-Code oder über „Teilen“, also z. B. per Messenger). Wer den Code eingibt, stellt eine **Anfrage**. Dabei erfährt die Person nur den Namen der Gruppe. Erst wenn die Verwaltung die Anfrage bestätigt, gehört der Gast zur Gruppe.
+- **Der Gast-Code gilt, bis die Verwaltung ihn erneuert.** Danach funktioniert der alte Code nicht mehr. Wer schon in der Gruppe ist oder angefragt hat, bleibt.
+- **Gespeichert** wird für Gäste nur das Konto (E-Mail-Adresse für die Anmeldung, Anzeigename) und die Teilnahme an der Gruppe wie in der Tabelle oben. Eine Mitgliedschaft im Verein entsteht nicht.
+- **Gäste sehen nur ihre Gruppe:** Termine, Teilnehmer:innen, Zu- und Absagen, Einteilung, die Kosten und ihren eigenen Anteil. Vom Verein sehen sie **nichts**: keine Mannschaften, keine Spieltage, keine Mitgliederliste, keine anderen Gruppen. Verwaltung übernehmen können sie nicht.
+- **Nur Anzeigenamen:** In der Gruppe sehen Gäste von den anderen und die anderen von Gästen **nur den Anzeigenamen**, kein Profilbild, keine LK und keine ID-Nummer (außer ihr seid ohnehin im selben Verein).
+- **Verantwortlich** für die Teilnahme von Gästen ist der Verein, zu dem die Gruppe gehört (Abschnitt 2).
+
+### Private Trainings („Mein Tennis“)
+
+Unter „Mein Tennis“ kannst du dir **private Trainings** eintragen (z. B. „Ich mit Peter, Dienstag“), auch ohne Verein.
+
+- Gespeichert werden Titel, Beginn, Ende, Ort, eine freiwillige Notiz und ob der Termin zu einer Serie gehört.
+- **Nur du siehst sie.** Weder dein Verein noch die Vereinsleitung noch andere Nutzer:innen sehen sie. Das regelt der Server. Es gibt keine Zu- oder Absagen und keine Einladungen anderer Personen.
+- Was du in Titel und Notiz schreibst, entscheidest du. Wenn du andere erwähnst, reicht ein Vorname.
+- Du kannst einzelne Termine jederzeit löschen. Beim Löschen deines Kontos verschwinden alle (Abschnitt 9).
 
 ### Auf deinem Gerät
 
@@ -92,6 +135,7 @@ Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der S
 - Courtfunk nutzt **keine Cookies**, keine Werbe-ID, keine Analyse- oder Absturzberichts-Werkzeuge und keine Standortdaten.
 - **Kamera:** nur, wenn du einen QR-Code zum Beitritt scannst (das Bild wird auf dem Gerät ausgewertet und nicht gespeichert oder übertragen) oder selbst ein Profilbild aufnimmst (übertragen wird nur der zugeschnittene Ausschnitt).
 - **Fotos/Dateien:** nur, wenn du ein Profilbild oder die Vereinsleitung ein Logo auswählt. Übertragen wird nur dieses eine Bild (beim Profilbild nur der zugeschnittene, verkleinerte Ausschnitt ohne Metadaten).
+- **Ort in der Karten-App:** Tippst du bei einem Training oder privaten Training auf den Ort, öffnet Courtfunk ihn in einer Karten-App. Weitergegeben wird dabei **nur der Text des Orts** (z. B. „Halle Süd, Platz 3“): auf dem **iPhone an Apple Karten**, unter **Android an die Karten-App**, die du auswählst oder als Standard eingestellt hast, und im **Browser an die Suche von OpenStreetMap**. Gibt es keine passende App, öffnet sich OpenStreetMap im Browser. OpenStreetMap sieht dabei wie jede Webseite deine IP-Adresse (siehe [Datenschutzerklärung der OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Das passiert **nur auf deinen Tipp**. Courtfunk selbst sendet nichts an diese Dienste und bekommt keinen Standort zurück.
 
 ## 4. Dienstleister {#dienstleister}
 
@@ -103,6 +147,8 @@ Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der S
 | *geplant:* **Apple** und **Google** | nur als Zustelldienst für Mitteilungen (siehe Abschnitt 8) | – |
 
 Mit Supabase und Host Europe bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Supabase Inc. hat seinen Sitz in den USA. Die Daten liegen in Frankfurt; ein Zugriff aus den USA (z. B. durch den Support von Supabase) ist dennoch nicht vollständig auszuschließen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission im Vertrag mit Supabase.
+
+Die **Karten-Apps** (Apple Karten, die Karten-App unter Android, OpenStreetMap) sind keine Dienstleister von Courtfunk. Sie öffnen sich nur, wenn du auf einen Ort tippst, und bekommen dann nur den Text des Orts (Abschnitt 3, „Auf deinem Gerät“).
 
 ## 5. Anmeldung per E-Mail-Code {#anmeldung}
 
@@ -144,8 +190,12 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 ## 9. Speicherdauer und Löschen {#speicherdauer}
 
 - **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, dein Profilbild, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
-- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht.
-- **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Logo – werden gelöscht.
+  - **Training:** Ebenso sofort gelöscht werden deine privaten Trainings, deine Teilnahme an allen Trainingsgruppen (auch als Gast), deine Zu- und Absagen und Einteilungen dort, deine Regeln, und offene Anfragen per Gast-Code. **Deine Kostenanteile** bleiben mit Betrag (und ggf. „bezahlt“) stehen, aber **ohne Namen** – als „Gelöschtes Konto“ –, damit die Rechnung der Gruppe stimmt. In Courtfunk ist der Anteil dann nicht mehr mit dir verbunden. Was du für andere eingetragen hast (Zu- und Absagen, Einladungen, Regeln, Kosten), bleibt ohne Hinweis auf dich stehen. Warst du die letzte Verwaltung einer Gruppe, bestimmt die Vereinsleitung eine neue.
+- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht. Aus den Trainingsgruppen dieses Vereins trittst du aus wie unten bei „Trainingsgruppe verlassen“. Teilnahmen als Gast sind davon nicht betroffen.
+- **Trainingsgruppe verlassen** (oder von der Verwaltung entfernt werden, auch als Gast): Deine Zu- und Absagen zu **künftigen** Terminen werden gelöscht. Deine Teilnahme bleibt mit dem Datum des Austritts gespeichert, mit vergangenen Zusagen, Einteilungen, Regeln und Kostenanteilen. Das ist nötig, damit die Kosten der Gruppe nachvollziehbar bleiben. **Zwölf Monate nach dem Austritt** löscht der Server deine Teilnahme automatisch (täglich) samt Zusagen, Einteilungen und Regeln. Deine Kostenanteile bleiben dann ohne Namen stehen wie beim Löschen des Kontos. Kommst du vorher zurück, gilt wieder deine alte Teilnahme.
+- **Trainingsgruppe löschen** (Verwaltung): Alles zur Gruppe wird gelöscht – Termine, Zu- und Absagen, Teilnehmer:innen und Gäste, Anfragen, Gast-Code, Regeln, Einteilungen, Kosten und Anteile. Einzelne Termine und Kostenposten kann die Verwaltung auch einzeln löschen.
+- **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Trainingsgruppen samt Teilnahme von Gästen, Logo – werden gelöscht. Private Trainings gehören nicht zum Verein und bleiben.
+- **Private Trainings** bleiben, bis du sie löschst oder dein Konto löschst.
 - **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
 - **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.
