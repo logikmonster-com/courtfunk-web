@@ -44,7 +44,7 @@ Nach der ersten Anmeldung **„Verein anlegen“** antippen: Name, Ort, auf Wuns
 <img src="/assets/anleitung/anleitung-2-verein-anlegen.png" alt="Verein anlegen: Name, Ort, Farben" width="414" height="900" loading="lazy">
 </p>
 
-Bitte vor dem Anlegen kurz bei uns melden: Für echte Vereine braucht es einen Vertrag zur Auftragsverarbeitung (siehe [Datenschutz](/datenschutz/)).
+**Letzter Schritt: der Vertrag zur Auftragsverarbeitung.** Courtfunk verarbeitet die Daten eures Vereins in eurem Auftrag; dafür schließt ihr beim Anlegen direkt in der App den [Vertrag zur Auftragsverarbeitung](/avv/) ab: deinen Namen und deine Funktion im Verein eingeben (z. B. 1. Vorsitzende, 2. Vorsitzender, Sportwart mit Vollmacht) und den Haken setzen. Das darf, wer den Verein vertritt – der Vorstand oder jemand mit seiner Vollmacht. Den Nachweis findest du danach unter **Verein → Vertrag zur Auftragsverarbeitung**; dort kannst du eine Bestätigung teilen, z. B. per Mail an den Vorstand.
 
 ## 3. Mannschaften und Spielplan aus nuLiga {#nuliga}
 

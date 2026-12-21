@@ -1,0 +1,115 @@
+---
+layout: default
+title: Vertrag zur Auftragsverarbeitung
+permalink: /avv/
+# Aktuelle Version – gleich wie `avvVersion` und `avvVersionVom` in der App
+# (courtfunk: lib/data/avv.dart) und `public.avv_version()` auf dem Server.
+avv_version: "1.0"
+avv_stand: "28.12.2026"
+---
+# Vertrag zur Auftragsverarbeitung
+
+**Version {{ page.avv_version }} vom {{ page.avv_stand }}** · nach Art. 28 DSGVO zwischen einem Verein und Courtfunk
+
+<p class="nicht-drucken"><button type="button" class="knopf" onclick="window.print()">Als PDF speichern</button></p>
+<p class="nicht-drucken leise">Der Knopf öffnet die Druckansicht. Dort „Als PDF sichern“ (iPhone, Mac) bzw. „Als PDF speichern“ (Android, Windows) wählen.</p>
+
+> **Entwurf, nicht juristisch geprüft.** Dieser Text beschreibt die tatsächlichen Datenflüsse von Courtfunk und orientiert sich an Art. 28 DSGVO. Er wird vor dem Start mit weiteren Vereinen fachanwaltlich geprüft; Änderungen kommen als neue Version (§ 9).
+
+## Wie der Vertrag geschlossen wird {#abschluss}
+
+Der Vertrag wird **in der App Courtfunk** geschlossen, elektronisch (Art. 28 Abs. 9 DSGVO): Wer einen Verein anlegt, gibt Namen und Funktion im Verein an (z. B. 1. Vorsitzende, 2. Vorsitzender, Sportwart mit Vollmacht) und bestätigt mit einem Haken, den Vertrag im Namen des Vereins abzuschließen und dazu berechtigt zu sein. Ohne diese Zustimmung legt Courtfunk keinen Verein an.
+
+Als Nachweis speichert Courtfunk: Verein, Konto der Person, Name, Funktion, Zeitpunkt und Vertragsversion. Die Vereinsleitung sieht den Nachweis in der App unter **Verein → Vertrag zur Auftragsverarbeitung** und kann dort eine Bestätigung teilen, z. B. per Mail an den Vorstand. Der Nachweis lässt sich nicht ändern und wird erst mit dem Verein gelöscht.
+
+Vereine, die schon vor dieser Version in Courtfunk waren, stimmen beim nächsten Öffnen der App einmal zu.
+
+---
+
+**zwischen**
+
+dem Verein, der in Courtfunk angelegt ist, vertreten durch die Person, die den Vertrag in der App in seinem Namen abschließt – im Folgenden **Verein** (Verantwortlicher)
+
+**und**
+
+Christian Bormann, Zeppelinstr. 53a, 58313 Herdecke, Betreiber von Courtfunk – im Folgenden **Courtfunk** (Auftragsverarbeiter)
+
+### § 1 Gegenstand und Dauer
+
+(1) Courtfunk stellt dem Verein die App Courtfunk (iPhone, Android, Web) bereit: für Mannschaften, Spieltage, Zu- und Absagen, Aufstellungen, Live-Stände und Ergebnisse sowie für Trainingsgruppen. Dabei verarbeitet Courtfunk personenbezogene Daten im Auftrag des Vereins.
+
+(2) Der Vertrag gilt, solange der Verein Courtfunk nutzt. Er endet, wenn der Verein in Courtfunk gelöscht wird oder eine Seite mit einer Frist von einem Monat in Textform (z. B. per E-Mail) kündigt.
+
+(3) Nicht Gegenstand dieses Vertrags sind das Konto der einzelnen Personen (E-Mail-Adresse, Anmeldecode, Anzeigename als Teil des Kontos), ihre **privaten Trainings** („Mein Tennis“), Support-Anfragen und die Webseite von Courtfunk. Dafür ist Courtfunk selbst verantwortlich (siehe [Datenschutzerklärung](/datenschutz/)).
+
+### § 2 Art, Zweck und Umfang
+
+| | |
+|---|---|
+| **Zweck** | Sportbetrieb des Vereins: Mannschaften und Kader, Spieltage, Zu- und Absagen, Aufstellung, Live-Stände, Live-Ticker und Ergebnisse, auf Wunsch geteilte Ergebnis-Links und die Live-Seite des Vereins; Trainingsgruppen mit Terminen, Einteilung und Kosten |
+| **Datenarten** | **Mitglieder:** Anzeigename, Profilbild (freiwillig), freiwillig LK und ID-Nummer des DTB; Mitgliedschaft (Rolle, Status). **Mannschaften:** Kaderplätze und Meldeposition; Platzhalter (Name, LK, ID-Nummer von Spieler:innen ohne Konto); aus nuLiga eingefügte Meldedaten und Ergebnisse. **Spieltage:** Gegner, Termin, Ort, Treffpunkt, Notiz, Antwortfrist; Zu- und Absagen mit Notiz und „eingetragen von“; Aufstellungen; Spielstände mit Verlauf (wer wann eingetragen hat); Live-Ticker (Texte, Verfasser:in, Meldungen); **Gegner am Spieltag** (Name und LK, nur für diesen Spieltag). **Jugend:** Kennzeichen „Jugend“, Verbindung von Eltern und Kind, Eltern- und Übergabe-Codes. **Training:** Gruppen, Teilnehmer:innen mit Rolle, Gast-Kennzeichen, Beitritt und Austritt; Termine und Serien; Zu- und Absagen; Einteilung im Wechsel (eingeladen, nachgerückt) und Regeln, wann jemand nicht kann; Kosten und Anteile je Person („bezahlt“ als Merkzettel, keine Kontodaten); Gast-Codes und Anfragen. **Verein:** Name, Kürzel, Ort, Webseite, Farben, Logo, Landesverband, Einladungscode; Teilen-Einstellungen und geteilte Links |
+| **Betroffene** | Mitglieder des Vereins mit Courtfunk-Konto; Spieler:innen, die als Platzhalter eingetragen sind; Kinder und Jugendliche und ihre Eltern; **Gäste** in Trainingsgruppen, die **nicht Mitglied des Vereins** sind; Spieler:innen gegnerischer Vereine (Gegner am Spieltag); in Ticker-Texten und Ergebnissen namentlich genannte Personen |
+| **Art der Verarbeitung** | Speichern, Anzeigen für die Berechtigten im Verein (bei Trainingsgruppen nur für die Gruppe), Ändern, Löschen – auch automatisch nach den Fristen der [Datenschutzerklärung](/datenschutz/#speicherdauer); Berechnen von Einteilung und Kostenanteilen; bei geteilten Ergebnis-Links und der Live-Seite Veröffentlichung nach der Namenseinstellung der Mannschaft (Gegner höchstens mit Initialen) |
+
+### § 3 Weisungen
+
+(1) Courtfunk verarbeitet die Daten nur nach dokumentierter Weisung des Vereins. Weisungen sind die Einstellungen und Handlungen der Vereinsleitung, der Mannschaftsführungen und der Verwaltung von Trainingsgruppen in der App sowie Weisungen der Vereinsleitung in Textform (E-Mail an [courtfunk@logikmonster.com](mailto:courtfunk@logikmonster.com)).
+
+(2) Hält Courtfunk eine Weisung für rechtswidrig, weist es den Verein darauf hin.
+
+### § 4 Pflichten von Courtfunk
+
+Courtfunk
+1. verarbeitet die Daten nur für die in § 2 genannten Zwecke und nicht für eigene Zwecke (keine Werbung, kein Tracking, keine Weitergabe);
+2. verpflichtet alle Personen mit Zugriff zur Vertraulichkeit;
+3. trifft die technischen und organisatorischen Maßnahmen nach **Anlage 1**;
+4. unterstützt den Verein bei Anfragen Betroffener (Auskunft, Berichtigung, Löschung usw.) und bei Datenschutzverletzungen;
+5. meldet Datenschutzverletzungen unverzüglich, spätestens innerhalb von 48 Stunden nach Kenntnis, an die Vereinsleitung;
+6. löscht nach Vertragsende alle Daten des Vereins (Verein löschen in der App löscht sie sofort; Reste in Sicherungskopien werden mit deren Ablauf überschrieben), sofern keine Pflicht zur Aufbewahrung besteht;
+7. stellt dem Verein die Informationen zur Verfügung, die zum Nachweis dieser Pflichten nötig sind, und ermöglicht Überprüfungen nach Absprache.
+
+### § 5 Unterauftragsverarbeiter
+
+(1) Der Verein ist einverstanden mit:
+
+| Unterauftragsverarbeiter | Leistung | Ort der Verarbeitung |
+|---|---|---|
+| Supabase Inc. | Datenbank, Anmeldung, Speicher (Logos, Profilbilder), Server-Funktionen | EU (Frankfurt am Main), auf Amazon Web Services; Unternehmen mit Sitz in den USA, Standardvertragsklauseln |
+| Host Europe GmbH | Versand der Anmelde-Mails | Deutschland |
+
+GitHub Pages liefert nur die Webseite, die Web-App und die leere Seite für geteilte Ergebnis-Links aus; die Daten des Vereins lädt der Browser direkt von Supabase. GitHub verarbeitet deshalb keine Vereinsdaten.
+
+(2) Neue Unterauftragsverarbeiter (geplant: Apple und Google nur als Zustelldienst für Push-Mitteilungen, ohne Namen von Mitgliedern in den Texten) kündigt Courtfunk mindestens vier Wochen vorher an – per E-Mail an die Vereinsleitung oder in der App. Der Verein kann widersprechen; dann kann er den Vertrag kündigen.
+
+### § 6 Pflichten des Vereins
+
+Der Verein ist dafür verantwortlich, dass die Verarbeitung zulässig ist – insbesondere, dass Mitglieder und Gäste informiert sind, Platzhalter nur mit Wissen der Betroffenen eingetragen werden und für Kinder und Jugendliche unter 16 Jahren die Einwilligung der Eltern vorliegt. Er entscheidet über die Namenseinstellung beim Teilen von Ergebnissen und darüber, wer Gegner am Spieltag einträgt.
+
+### § 7 Haftung
+
+Es gelten die gesetzlichen Regeln (Art. 82 DSGVO).
+
+### § 8 Schluss
+
+Änderungen bedürfen der Textform; eine Zustimmung in der App genügt. Ist eine Bestimmung unwirksam, bleibt der Rest gültig.
+
+### § 9 Neue Versionen
+
+Ändert sich dieser Vertrag (z. B. durch einen neuen Unterauftragsverarbeiter), erscheint auf dieser Seite eine neue Version. Die Vereinsleitung sieht beim nächsten Öffnen der App einen Hinweis und stimmt der neuen Version zu; bis dahin gilt die bisherige Version weiter und alles in der App läuft weiter.
+
+### Anlage 1: Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
+
+- **Ort:** Daten liegen bei Supabase in der EU (Frankfurt am Main).
+- **Trennung der Vereine:** Jede Tabelle mit Vereinsdaten trägt die Vereins-ID; der Zugriff wird auf dem Server per Row Level Security geprüft, nicht nur in der App. Für jede Tabelle gibt es eine automatische Prüfung, dass ein fremder Verein nichts sieht. Trainingsgruppen sehen nur ihre Teilnehmer:innen; Gäste sehen vom Verein nichts außer ihrer Gruppe.
+- **Zugang:** Anmeldung nur per Einmal-Code an die E-Mail-Adresse (10 Minuten gültig, begrenzte Zahl von Codes), keine Passwörter. Rollen im Verein (Vereinsleitung, Mannschaftsführung, Mitglied; Verwaltung je Trainingsgruppe); neue Mitglieder und Gäste werden bestätigt.
+- **Speicher:** Logos und Profilbilder liegen in nicht öffentlichen Speichern; der Server prüft jeden Abruf. Profilbilder werden ohne Metadaten gespeichert.
+- **Übertragung:** nur verschlüsselt (HTTPS/TLS).
+- **Verwaltung:** Zugang zum Supabase-Dashboard nur durch den Betreiber. Geheime Schlüssel liegen nie in der App oder im Code-Repository.
+- **Getrennte Umgebungen:** Testdaten und echte Vereine in getrennten Projekten.
+- **Datensparsamkeit:** keine Analyse- oder Tracking-Werkzeuge, keine Werbung, keine Cookies; Mails ohne Links, Bilder und Tracking.
+- **Löschung:** Konto löschen und Verein löschen in der App, mit sofortiger Löschung der zugehörigen Daten; automatische Löschung nach den Fristen der Datenschutzerklärung.
+- **Sicherung:** tägliche Sicherungskopien durch Supabase; sie laufen nach der Aufbewahrungsfrist des Tarifs ab.
+
+---
+
+<p class="leise">Version {{ page.avv_version }} vom {{ page.avv_stand }} · erste Fassung für den Abschluss in der App. Frühere Fassungen: Vorlage ohne digitalen Abschluss (nicht veröffentlicht).</p>

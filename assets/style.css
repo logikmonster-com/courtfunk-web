@@ -116,3 +116,44 @@ code {
 .fuss a {
   color: var(--leise);
 }
+
+/* Leiser Zusatz unter einem Abschnitt (Vertrag, #134). */
+.leise {
+  color: var(--leise);
+  font-size: var(--schrift-hinweis);
+}
+
+/* Vertrag zur Auftragsverarbeitung (courtfunk#134): „Als PDF speichern“
+   öffnet die Druckansicht. Gedruckt wird ohne Kopf, Fuß und Knopf, immer
+   hell – mit den Systemfarben des Browsers statt fester Farben. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  .kopf,
+  .fuss,
+  .nicht-drucken {
+    display: none;
+  }
+  html,
+  body,
+  main,
+  main * {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border-color: CanvasText !important;
+  }
+  main {
+    padding-top: 0;
+  }
+  main a {
+    text-decoration: underline;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}

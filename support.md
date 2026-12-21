@@ -34,7 +34,10 @@ Nein, bewusst nicht. So erfahren Apple und Google nichts darüber, dass du Court
 Nach der Anmeldung „Verein beitreten“ antippen und den **Einladungscode** eingeben oder den **QR-Code** scannen. Beides bekommst du von deiner Vereinsleitung. Danach bestätigt dich die Vereinsleitung – erst dann siehst du Mannschaften und Spieltage.
 
 **Mein Verein ist noch nicht in Courtfunk.**
-Dann kann ihn jemand aus dem Vorstand oder der Sportwart über „Verein anlegen“ einrichten und wird damit Vereinsleitung. Bitte vorher kurz mit uns Kontakt aufnehmen: Für echte Vereine braucht es einen Vertrag zur Auftragsverarbeitung (siehe [Datenschutz](/datenschutz/)).
+Dann kann ihn jemand aus dem Vorstand oder mit Vollmacht des Vorstands (z. B. der Sportwart) über „Verein anlegen“ einrichten und wird damit Vereinsleitung. Beim Anlegen schließt ihr in der App den [Vertrag zur Auftragsverarbeitung](/avv/) ab – Name, Funktion im Verein und ein Haken genügen.
+
+**Wo finde ich den Vertrag zur Auftragsverarbeitung?**
+Den Text in der aktuellen Version unter [/avv/](/avv/) – dort auch „Als PDF speichern“. Den Nachweis, wer wann für euren Verein zugestimmt hat, sieht die Vereinsleitung in der App unter **Verein → Vertrag zur Auftragsverarbeitung**. Gibt es eine neue Version, zeigt die App der Vereinsleitung einen Hinweis.
 
 **Ich bin in mehreren Vereinen.**
 Kein Problem: Oben in der App wechselst du zwischen deinen Vereinen.
