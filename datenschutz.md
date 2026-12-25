@@ -14,7 +14,7 @@ Stand: 25. Dezember 2026
 ## 1. Kurz gesagt
 
 - Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK, ID-Nummer und ein Profilbild, und was du und dein Verein in der App eintragen.
-- Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Weitere Dienstleister gibt es nicht.
+- Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Mitteilungen auf das iPhone stellt **Apple** zu, wenn du sie erlaubst (Abschnitt 8). Weitere Dienstleister gibt es nicht.
 - **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
 - Deine Daten sieht nur dein Verein – mit zwei Ausnahmen, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7) und **Gäste in einer Trainingsgruppe**, die deinen Anzeigenamen sehen, wenn du in derselben Gruppe bist (Abschnitt 3, „Gäste in Trainingsgruppen“).
 - **Training:** Eine Trainingsgruppe sehen nur ihre Teilnehmer:innen, nicht der ganze Verein. Gäste ohne Vereinsmitgliedschaft kommen nur mit Gast-Code und Bestätigung der Verwaltung hinein. Kosten rechnet Courtfunk nur aus. Bezahlt wird außerhalb, und Kontodaten speichert Courtfunk für Trainingsgruppen nicht. **Private Trainings** sind nur für dich sichtbar (Abschnitt 3, „Training“).
@@ -178,7 +178,8 @@ Unter „Mein Tennis“ kannst du dir **private Trainings** eintragen (z. B. „
 | **Supabase** (Supabase Inc.) | Datenbank, Anmeldung, Speicher für Logos, Server-Funktionen | Server in der **EU (Frankfurt am Main)**, betrieben auf Amazon Web Services |
 | **Host Europe** (Host Europe GmbH, Köln) | Versand der Code-Mails über den Mailserver von logikmonster.com | Deutschland |
 | **GitHub Pages** (GitHub Inc.) | diese Webseite und die Seite für geteilte Ergebnis-Links (ohne Daten, siehe Abschnitt 7) | USA (siehe Abschnitt 11) |
-| *geplant:* **Apple** und **Google** | nur als Zustelldienst für Mitteilungen (siehe Abschnitt 8) | – |
+| **Apple** (Apple Push Notification Service) | nur als Zustelldienst für Mitteilungen auf dem iPhone, wenn du sie erlaubst (siehe Abschnitt 8) | weltweit, auch USA |
+| *geplant:* **Google** | nur als Zustelldienst für Mitteilungen auf Android (siehe Abschnitt 8) | – |
 
 Mit Supabase und Host Europe bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Supabase Inc. hat seinen Sitz in den USA. Die Daten liegen in Frankfurt; ein Zugriff aus den USA (z. B. durch den Support von Supabase) ist dennoch nicht vollständig auszuschließen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission im Vertrag mit Supabase.
 
@@ -211,15 +212,18 @@ Ergebnisse und Zwischenstände eines Spieltags lassen sich als Bild, Text oder *
 
 Teilen ist eine Entscheidung des Vereins bzw. der Mannschaft (Rechtsgrundlage legt der Verein fest, in der Regel berechtigtes Interesse an der Berichterstattung über den Spielbetrieb).
 
-## 8. Push-Mitteilungen (geplant) {#push}
+## 8. Mitteilungen auf dem iPhone {#push}
 
-Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufstellung steht – du spielst Einzel 3“). Dabei gilt:
+Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auch als Mitteilung auf dein iPhone (z. B. „Herren 40: Aufstellung steht – du spielst Einzel 3“). Dabei gilt:
 
-- **Apple und Google dienen nur als Zustelldienst.** Auf dem iPhone geht die Mitteilung **direkt über Apple** (Apple Push Notification Service), auf Android über **Google** (Firebase Cloud Messaging). Courtfunk legt dort **keine Daten ab** und nutzt **keine weiteren Dienste** von Google oder Firebase (keine Analyse, keine Absturzberichte, keine automatische Datensammlung).
-- **Keine Klarnamen in Mitteilungen.** Mitteilungen enthalten höchstens Vereins- und Mannschaftsnamen, Positionen und Zeiten – nie den Namen eines Mitglieds. Der Server prüft das vor dem Versand.
-- Courtfunk speichert dafür je Gerät einen **Geräteschlüssel (Token)**, die Plattform und wann das Gerät zuletzt gesehen wurde, sowie deine Einstellungen, welche Mitteilungen du möchtest. Apple bzw. Google sehen bei der Zustellung diesen Schlüssel und den Text der Mitteilung.
-- Mitteilungen gibt es nur, wenn du sie erlaubst. Du kannst sie in der App und in den Einstellungen deines Geräts jederzeit abschalten. Beim Abmelden und beim Löschen des Kontos werden die Geräteschlüssel gelöscht.
-- Im Browser gibt es keine Push-Mitteilungen.
+- **Nur mit deiner Erlaubnis.** Courtfunk erklärt kurz, worum es geht, dann fragt dein iPhone. Du kannst Mitteilungen jederzeit abschalten, ganz oder je Bereich: in der App unter Profil → Mitteilungen oder in den Einstellungen deines iPhones. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO).
+- **Apple dient nur als Zustelldienst** (Apple Push Notification Service). Apple sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl am App-Symbol und eine zufällige Kennung des Eintrags. Ist dein iPhone nicht erreichbar, hält Apple die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Courtfunk nutzt dafür keinen weiteren Dienst, auch keinen von Google.
+- **Keine Klarnamen.** Courtfunk schreibt in Mitteilungen höchstens Mannschaft, Gegner, Gruppe, Ort, Zeit und deine Position. Weil dein Verein Orte und Gruppennamen selbst eintippt, prüft der Server jeden Text vor dem Versand auf Namen aus dem Verein. Findet er einen, kommt die Mitteilung mit neutralem Text („Training verlegt – Mehr dazu in Courtfunk“). Nicht erkennen kann diese Prüfung Namen, die der Verein nicht als Mitglied, Gast oder Kaderplatz führt, Spitznamen und einzelne Namensteile, die sehr kurz oder zugleich ein gewöhnliches Wort sind (z. B. „Schwarz“).
+- **Was Courtfunk speichert:** je Gerät den **Geräteschlüssel (Token)**, die Plattform, die App-Variante, den Zustellweg bei Apple und wann das Gerät angemeldet und zuletzt gesehen wurde; dazu deine Schalter und je Eintrag, ob und wann er verschickt wurde. Keinen Gerätenamen und keine Werbe-ID.
+- **Nachts ist Ruhe:** Zwischen 22 und 7 Uhr verschickt Courtfunk nichts, außer einer Testmitteilung, die du selbst auslöst.
+- **Löschen:** Beim Abmelden und beim Löschen des Kontos wird der Geräteschlüssel gelöscht (Abschnitt 9).
+- **Android (geplant):** Mitteilungen auf Android folgen später über **Google** (Firebase Cloud Messaging), ebenfalls nur als Zustelldienst und ohne weitere Dienste von Google oder Firebase. Bis dahin gehen keine Daten dorthin.
+- Im Browser gibt es keine Mitteilungen.
 
 ## 9. Speicherdauer und Löschen {#speicherdauer}
 
@@ -228,7 +232,9 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
   - **Mannschaftskasse:** Deine Einzahlungen und Auslagen bleiben mit Betrag, Datum und Notiz stehen, aber **ohne Namen**, damit der Kassenstand stimmt, ebenso dein Anteil in der Abrechnung. Offene Beiträge werden gelöscht. Warst du Kassenwart, führt wieder die Mannschaftsführung die Kasse allein; hinterlegte Zahlungsdaten werden sofort gelöscht.
   - **Essen und Mitbringen:** Was du mitbringen wolltest, steht wieder als offen und ohne deinen Namen auf der Liste; dein „Diesmal nichts“ wird gelöscht.
   - **Neues und Erinnerungen:** Alle deine Einträge werden gelöscht.
+  - **Mitteilungen:** Deine Geräteschlüssel und deine Schalter werden gelöscht.
 - **Neues und Erinnerungen:** Einträge werden 60 Tage nach der letzten Meldung automatisch gelöscht (täglich). Gehörst du nicht mehr zur Mannschaft oder Trainingsgruppe, zeigt Courtfunk ihre Einträge schon vorher nicht mehr an.
+- **Mitteilungen:** Meldest du dich ab, wird der Geräteschlüssel sofort gelöscht. Bist du dabei offline, meldet sich das iPhone bei Apple ab, und der Server löscht ihn, sobald Apple ihn als ungültig meldet. Sonst löscht ihn der Server nach 180 Tagen, in denen du Courtfunk auf dem Gerät nicht geöffnet hast. Was wann verschickt wurde, verschwindet mit dem Eintrag unter „Neues“.
 - **Mannschaft verlassen** (oder aus dem Kader genommen werden): Für die Mannschaftskasse und für „Essen und Mitbringen“ gilt dasselbe wie beim Löschen des Kontos.
 - **Mannschaftskasse:** Kassenwart und Mannschaftsführung können einzelne Einzahlungen und Ausgaben jederzeit löschen und eine Abrechnung zurückziehen, solange nichts davon erledigt ist, die Mannschaftsführung auch die ganze Kasse. Sonst bleibt sie, solange es die Mannschaft gibt; mit der Mannschaft wird sie gelöscht.
 - **Essen und Mitbringen:** Die Mannschaftsführung kann Zeilen und Vorlagen jederzeit löschen. Sonst bleibt die Liste, solange es den Spieltag gibt, und die Vorlagen, solange es die Mannschaft gibt.
@@ -251,7 +257,7 @@ Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden
 - **Kinder ohne eigenes Konto:** In einer Jugendmannschaft steht ein Kind als Platzhalter im Kader – mit Namen und, falls eingetragen, LK und ID-Nummer, wie bei anderen Platzhaltern. Courtfunk speichert **kein Geburtsdatum, kein Alter und kein Foto** des Kindes. Ein Profilbild ist erst mit eigenem Konto möglich (nach der Übergabe, siehe unten) und dann wie bei allen nur für bestätigte Mitglieder des Vereins sichtbar.
 - **Eltern verbinden sich selbst:** Die Mannschaftsführung gibt den Eltern einen **Eltern-Code** (auch als QR-Code). Wer ihn einlöst, wird Mitglied des Vereins und ist mit dem Kind verbunden. Eltern sind normale Mitglieder: Sie sehen die Mannschaft wie ein Mitglied, sagen für ihr Kind zu oder ab (sichtbar als „eingetragen von …“) und können Ticker-Texte schreiben, ändern aber weder Kader noch Aufstellung. Mehrere Elternteile je Kind sind möglich; verbundene Eltern sehen einander.
 - **Essen und Mitbringen:** Hat das Kind kein eigenes Konto, tragen verbundene Eltern bei Heimspielen ein, was es mitbringt. Auf der Liste steht der Name des Kindes; sehen kann ihn nur die Mannschaft mit ihren Eltern.
-- **Neues und Erinnerungen:** Hat das Kind kein eigenes Konto, bekommen verbundene Eltern die Einträge, z. B. „Dein Kind spielt Einzel 3“ – ohne den Namen des Kindes. Mit eigenem Konto bekommt sie das Kind selbst.
+- **Neues und Erinnerungen:** Hat das Kind kein eigenes Konto, bekommen verbundene Eltern die Einträge, z. B. „Dein Kind spielt Einzel 3“ – ohne den Namen des Kindes. Mit eigenem Konto bekommt sie das Kind selbst. Dasselbe gilt für Mitteilungen auf dem iPhone, wenn die Person sie dort erlaubt hat.
 - **Mannschaftskasse:** Führt eine Jugendmannschaft eine Kasse, stehen dort auch Einzahlungen, Auslagen und die Abrechnung für das Kind. Verbundene Eltern sehen sie, dazu Kassenstand und Ausgaben der Mannschaft; die Beträge anderer Kinder sehen sie nicht (Abschnitt 3, „Mannschaftskasse“).
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
 - **Eigenes Konto fürs Kind:** Mit einem **Übergabe-Code** meldet sich das Kind mit eigener E-Mail-Adresse an und übernimmt seinen Kaderplatz samt bisheriger Antworten; LK und ID-Nummer werden in sein Profil übernommen, wenn sie dort noch leer sind. Mit dem Erzeugen des Übergabe-Codes stimmen die Eltern dem eigenen Konto zu. Danach antwortet das Kind selbst, die Eltern lesen nur noch mit – und das Kind kann die Verbindung zu ihnen jederzeit lösen.
