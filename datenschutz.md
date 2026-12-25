@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 24. Dezember 2026
+Stand: 25. Dezember 2026
 
 <div class="flaeche" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -34,7 +34,7 @@ Dabei gibt es zwei Rollen:
 | Wofür | Verantwortlich | Rolle von Courtfunk |
 |---|---|---|
 | **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite, deine **privaten Trainings** („Mein Tennis“) | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
-| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
+| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, Essenslisten, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
 
 Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarbeitung](/avv/)**. Ihn schließt, wer den Verein vertritt (Vorstand oder mit Vollmacht), beim Anlegen des Vereins direkt in der App ab; bestehende Vereine stimmen beim nächsten Öffnen nach. Den Nachweis sieht die Vereinsleitung in der App. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
 
@@ -66,6 +66,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | Spieltage: Gegner, Termin, Ort, Treffpunkt, Notiz, Antwortfrist | Organisation |
 | Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
 | Aufstellung je Spieltag (Entwurf oder veröffentlicht), wer sie zuletzt geändert hat | wer welches Einzel und Doppel spielt |
+| Essen und Mitbringen bei Heimspielen: was gebraucht wird (kurze Texte, z. B. „Kuchen“), wer was mitbringt, „Diesmal nichts“; Vorlagen der Mannschaft ohne Personen | absprechen, wer was mitbringt (nur Mannschaft und Eltern) |
 | Live-Stände je Partie mit Satzständen, wer zuerst aufschlägt, „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat; wer das Ergebnis abgeschlossen hat | Zwischenstände und Ergebnis für alle im Verein |
 | Live-Ticker: kurze Texte (höchstens 200 Zeichen) mit Verfasser:in und Zeitpunkt; ggf. wer einen Eintrag gemeldet hat und ob die Vereinsleitung ihn ausgeblendet hat | Spielgeschehen für alle im Verein; Melden an die Vereinsleitung |
 | Aus nuLiga eingefügt: Meldeposition, für welche Mannschaft gemeldet, spielberechtigt ja/nein, Ergebnisse gespielter Begegnungen | Kader und Spielplan ohne Abtippen (siehe unten) |
@@ -85,7 +86,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
-Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo. Für Mannschaftskassen und Trainingsgruppen gelten engere Regeln (nächste Abschnitte).
+Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo. Für Mannschaftskassen und Trainingsgruppen gelten engere Regeln (nächste Abschnitte). Auch die Liste **„Essen und Mitbringen“** sieht nur die Mannschaft – Kader, Mannschaftsführung und die Eltern ihrer Kinder –, nicht der übrige Verein und auch nicht die Vereinsleitung, wenn sie nicht zur Mannschaft gehört. Bitte schreibt dort keine Angaben zur Gesundheit (z. B. Allergien) einzelner Personen hinein.
 
 ### Mannschaftskasse {#mannschaftskasse}
 
@@ -216,8 +217,10 @@ Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufst
 - **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, dein Profilbild, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
   - **Training:** Ebenso sofort gelöscht werden deine privaten Trainings, deine Teilnahme an allen Trainingsgruppen (auch als Gast), deine Zu- und Absagen und Einteilungen dort, deine Regeln, und offene Anfragen per Gast-Code. **Deine Kostenanteile** bleiben mit Betrag (und ggf. „bezahlt“) stehen, aber **ohne Namen** – als „Gelöschtes Konto“ –, damit die Rechnung der Gruppe stimmt. In Courtfunk ist der Anteil dann nicht mehr mit dir verbunden. Was du für andere eingetragen hast (Zu- und Absagen, Einladungen, Regeln, Kosten), bleibt ohne Hinweis auf dich stehen. Warst du die letzte Verwaltung einer Gruppe, bestimmt die Vereinsleitung eine neue.
   - **Mannschaftskasse:** Deine Einzahlungen und Auslagen bleiben mit Betrag, Datum und Notiz stehen, aber **ohne Namen**, damit der Kassenstand stimmt, ebenso dein Anteil in der Abrechnung. Offene Beiträge werden gelöscht. Warst du Kassenwart, führt wieder die Mannschaftsführung die Kasse allein; hinterlegte Zahlungsdaten werden sofort gelöscht.
-- **Mannschaft verlassen** (oder aus dem Kader genommen werden): Für die Mannschaftskasse gilt dasselbe wie beim Löschen des Kontos.
+  - **Essen und Mitbringen:** Was du mitbringen wolltest, steht wieder als offen und ohne deinen Namen auf der Liste; dein „Diesmal nichts“ wird gelöscht.
+- **Mannschaft verlassen** (oder aus dem Kader genommen werden): Für die Mannschaftskasse und für „Essen und Mitbringen“ gilt dasselbe wie beim Löschen des Kontos.
 - **Mannschaftskasse:** Kassenwart und Mannschaftsführung können einzelne Einzahlungen und Ausgaben jederzeit löschen und eine Abrechnung zurückziehen, solange nichts davon erledigt ist, die Mannschaftsführung auch die ganze Kasse. Sonst bleibt sie, solange es die Mannschaft gibt; mit der Mannschaft wird sie gelöscht.
+- **Essen und Mitbringen:** Die Mannschaftsführung kann Zeilen und Vorlagen jederzeit löschen. Sonst bleibt die Liste, solange es den Spieltag gibt, und die Vorlagen, solange es die Mannschaft gibt.
 - **Zahlungsdaten des Kassenwarts** werden sofort gelöscht, wenn der Kassenwart sie entfernt, die Aufgabe abgibt (auch, wenn die Mannschaftsführung jemand anderen bestimmt), die Mannschaft oder den Verein verlässt oder sein Konto löscht. Hat jemand aus der Mannschaftsführung sie hinterlegt, gilt dasselbe, wenn er oder sie die Mannschaft nicht mehr führt oder ein anderer Kassenwart bestimmt wird. Spätestens **zwölf Monate nach dem Ende der Saison** löscht der Server sie automatisch (täglich); die Sommersaison endet am 30. September, die Wintersaison am 31. März.
 - **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht. Aus den Trainingsgruppen dieses Vereins trittst du aus wie unten bei „Trainingsgruppe verlassen“. Teilnahmen als Gast sind davon nicht betroffen.
 - **Trainingsgruppe verlassen** (oder von der Verwaltung entfernt werden, auch als Gast): Deine Zu- und Absagen zu **künftigen** Terminen werden gelöscht. Deine Teilnahme bleibt mit dem Datum des Austritts gespeichert, mit vergangenen Zusagen, Einteilungen, Regeln und Kostenanteilen. Das ist nötig, damit die Kosten der Gruppe nachvollziehbar bleiben. **Zwölf Monate nach dem Austritt** löscht der Server deine Teilnahme automatisch (täglich) samt Zusagen, Einteilungen und Regeln. Deine Kostenanteile bleiben dann ohne Namen stehen wie beim Löschen des Kontos. Kommst du vorher zurück, gilt wieder deine alte Teilnahme.
@@ -236,6 +239,7 @@ Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden
 
 - **Kinder ohne eigenes Konto:** In einer Jugendmannschaft steht ein Kind als Platzhalter im Kader – mit Namen und, falls eingetragen, LK und ID-Nummer, wie bei anderen Platzhaltern. Courtfunk speichert **kein Geburtsdatum, kein Alter und kein Foto** des Kindes. Ein Profilbild ist erst mit eigenem Konto möglich (nach der Übergabe, siehe unten) und dann wie bei allen nur für bestätigte Mitglieder des Vereins sichtbar.
 - **Eltern verbinden sich selbst:** Die Mannschaftsführung gibt den Eltern einen **Eltern-Code** (auch als QR-Code). Wer ihn einlöst, wird Mitglied des Vereins und ist mit dem Kind verbunden. Eltern sind normale Mitglieder: Sie sehen die Mannschaft wie ein Mitglied, sagen für ihr Kind zu oder ab (sichtbar als „eingetragen von …“) und können Ticker-Texte schreiben, ändern aber weder Kader noch Aufstellung. Mehrere Elternteile je Kind sind möglich; verbundene Eltern sehen einander.
+- **Essen und Mitbringen:** Hat das Kind kein eigenes Konto, tragen verbundene Eltern bei Heimspielen ein, was es mitbringt. Auf der Liste steht der Name des Kindes; sehen kann ihn nur die Mannschaft mit ihren Eltern.
 - **Mannschaftskasse:** Führt eine Jugendmannschaft eine Kasse, stehen dort auch Einzahlungen, Auslagen und die Abrechnung für das Kind. Verbundene Eltern sehen sie, dazu Kassenstand und Ausgaben der Mannschaft; die Beträge anderer Kinder sehen sie nicht (Abschnitt 3, „Mannschaftskasse“).
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
 - **Eigenes Konto fürs Kind:** Mit einem **Übergabe-Code** meldet sich das Kind mit eigener E-Mail-Adresse an und übernimmt seinen Kaderplatz samt bisheriger Antworten; LK und ID-Nummer werden in sein Profil übernommen, wenn sie dort noch leer sind. Mit dem Erzeugen des Übergabe-Codes stimmen die Eltern dem eigenen Konto zu. Danach antwortet das Kind selbst, die Eltern lesen nur noch mit – und das Kind kann die Verbindung zu ihnen jederzeit lösen.
