@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 21. Dezember 2026
+Stand: 25. Dezember 2026
 
 <div class="flaeche" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -14,10 +14,11 @@ Stand: 21. Dezember 2026
 ## 1. Kurz gesagt
 
 - Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK, ID-Nummer und ein Profilbild, und was du und dein Verein in der App eintragen.
-- Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Weitere Dienstleister gibt es nicht.
+- Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Mitteilungen stellt auf dem iPhone **Apple** zu, auf Android **Google**, wenn du sie erlaubst (Abschnitt 8). Weitere Dienstleister gibt es nicht.
 - **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
 - Deine Daten sieht nur dein Verein – mit zwei Ausnahmen, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7) und **Gäste in einer Trainingsgruppe**, die deinen Anzeigenamen sehen, wenn du in derselben Gruppe bist (Abschnitt 3, „Gäste in Trainingsgruppen“).
-- **Training:** Eine Trainingsgruppe sehen nur ihre Teilnehmer:innen, nicht der ganze Verein. Gäste ohne Vereinsmitgliedschaft kommen nur mit Gast-Code und Bestätigung der Verwaltung hinein. Kosten rechnet Courtfunk nur aus. Bezahlt wird außerhalb, und Kontodaten speichert Courtfunk nicht. **Private Trainings** sind nur für dich sichtbar (Abschnitt 3, „Training“).
+- **Training:** Eine Trainingsgruppe sehen nur ihre Teilnehmer:innen, nicht der ganze Verein. Gäste ohne Vereinsmitgliedschaft kommen nur mit Gast-Code und Bestätigung der Verwaltung hinein. Kosten rechnet Courtfunk nur aus. Bezahlt wird außerhalb, und Kontodaten speichert Courtfunk für Trainingsgruppen nicht. **Private Trainings** sind nur für dich sichtbar (Abschnitt 3, „Training“).
+- **Mannschaftskasse:** Schaltet die Mannschaftsführung sie ein, schreibt Courtfunk Einzahlungen und Ausgaben der Mannschaft mit. Kassenstand und Ausgaben sieht nur die Mannschaft. Beträge einzelner Personen sehen nur Kassenwart, Mannschaftsführung und die Person selbst. Bezahlt wird außerhalb von Courtfunk (Abschnitt 3, „Mannschaftskasse“).
 - Namen von **Gegner-Spieler:innen** speichert Courtfunk nur mit Name und LK für den einen Spieltag, zeigt sie nur im eigenen Verein und löscht sie ein Jahr nach dem Spieltag (Abschnitt 3, „Gegner am Spieltag“).
 
 ## 2. Wer verantwortlich ist {#verantwortlich}
@@ -33,7 +34,7 @@ Dabei gibt es zwei Rollen:
 | Wofür | Verantwortlich | Rolle von Courtfunk |
 |---|---|---|
 | **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite, deine **privaten Trainings** („Mein Tennis“) | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
-| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
+| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, Essenslisten, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
 
 Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarbeitung](/avv/)**. Ihn schließt, wer den Verein vertritt (Vorstand oder mit Vollmacht), beim Anlegen des Vereins direkt in der App ab; bestehende Vereine stimmen beim nächsten Öffnen nach. Den Nachweis sieht die Vereinsleitung in der App. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
 
@@ -65,6 +66,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | Spieltage: Gegner, Termin, Ort, Treffpunkt, Notiz, Antwortfrist | Organisation |
 | Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
 | Aufstellung je Spieltag (Entwurf oder veröffentlicht), wer sie zuletzt geändert hat | wer welches Einzel und Doppel spielt |
+| Essen und Mitbringen bei Heimspielen: was gebraucht wird (kurze Texte, z. B. „Kuchen“), wer was mitbringt, „Diesmal nichts“; Vorlagen der Mannschaft ohne Personen | absprechen, wer was mitbringt (nur Mannschaft und Eltern) |
 | Live-Stände je Partie mit Satzständen, wer zuerst aufschlägt, „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat; wer das Ergebnis abgeschlossen hat | Zwischenstände und Ergebnis für alle im Verein |
 | Live-Ticker: kurze Texte (höchstens 200 Zeichen) mit Verfasser:in und Zeitpunkt; ggf. wer einen Eintrag gemeldet hat und ob die Vereinsleitung ihn ausgeblendet hat | Spielgeschehen für alle im Verein; Melden an die Vereinsleitung |
 | Aus nuLiga eingefügt: Meldeposition, für welche Mannschaft gemeldet, spielberechtigt ja/nein, Ergebnisse gespielter Begegnungen | Kader und Spielplan ohne Abtippen (siehe unten) |
@@ -84,7 +86,39 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
-Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo. Für Trainingsgruppen gilt eine engere Regel (nächster Abschnitt).
+Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo. Für Mannschaftskassen und Trainingsgruppen gelten engere Regeln (nächste Abschnitte). Auch die Liste **„Essen und Mitbringen“** sieht nur die Mannschaft – Kader, Mannschaftsführung und die Eltern ihrer Kinder –, nicht der übrige Verein und auch nicht die Vereinsleitung, wenn sie nicht zur Mannschaft gehört. Bitte schreibt dort keine Angaben zur Gesundheit (z. B. Allergien) einzelner Personen hinein.
+
+### Neues und Erinnerungen {#neues}
+
+Unter der Glocke steht, was sich **für dich** geändert hat, zum Beispiel ein verlegter Spieltag, deine Aufstellung oder ein Training, das ausfällt. Dazu kommen Erinnerungen an deine Termine und an eine fehlende Zu- oder Absage.
+
+- **Gespeichert** wird je Person nur der Anlass, zu welchem Spieltag, Training oder welcher Mannschaft er gehört, wann er entstand und ob du ihn gelesen hast. Den Text bildet der Server erst beim Öffnen aus den aktuellen Daten.
+- **Nur du siehst deine Einträge.** Weder dein Verein noch die Mannschaftsführung sieht, was dir angezeigt wurde oder was du gelesen hast. Das regelt der Server (Row Level Security).
+- **Keine Namen, keine Beträge:** In den Texten stehen Mannschaft, Gegner, Zeit, Ort und deine Position, nie der Name eines Mitglieds, und bei der Mannschaftskasse kein Betrag.
+- **Löschen:** 60 Tage nach der letzten Meldung löscht der Server einen Eintrag automatisch (Abschnitt 9).
+
+### Mannschaftskasse {#mannschaftskasse}
+
+Viele Mannschaften sammeln Geld für Bälle, Halle oder Essen. Dafür kann die Mannschaftsführung eine **Mannschaftskasse** einschalten, eine je Mannschaft und Saison. Ohne diesen Schritt speichert Courtfunk nichts dazu. Geführt wird die Kasse von der Mannschaftsführung und, wenn sie jemanden bestimmt, zusätzlich von einem **Kassenwart** aus dem Kader.
+
+| Daten | Wofür | Wer sieht sie |
+|---|---|---|
+| Kasse: zu welcher Mannschaft sie gehört, wer Kassenwart ist | Organisation | die Mannschaft |
+| Kassenstand: Summe der Einzahlungen und der Ausgaben | Überblick | die Mannschaft |
+| Ausgaben: Betrag, Datum, Art (Bälle, Halle, Verpflegung, Sonstiges), freiwillige Notiz | Überblick | die Mannschaft |
+| Beiträge „von allen“: Bezeichnung und Betrag, z. B. „Startbetrag 50 €“ | Einzahlungen sammeln | Kassenwart und Mannschaftsführung, außerdem alle, die etwas zahlen sollen |
+| **Einzahlungen je Person:** Betrag, offen oder bezahlt, Datum, freiwillige Notiz | Einzahlungen nachhalten | **jede Person nur die eigenen**, alle nur Kassenwart und Mannschaftsführung |
+| **Auslagen:** welche Person eine Ausgabe ausgelegt hat | der Person den Betrag gutschreiben | **jede Person nur die eigenen**, alle nur Kassenwart und Mannschaftsführung |
+| **Abrechnung nach Einsätzen:** gespielte Einzel und Doppel, Punkte (auch korrigierte), Anteil an den Kosten, Nachzahlung oder Guthaben, „erledigt“ mit Datum | Kosten am Saisonende fair aufteilen | **jede Person nur die eigene**, alle nur Kassenwart und Mannschaftsführung |
+| **Zahlungsdaten des Kassenwarts**, freiwillig: PayPal.Me-Name, Kontoinhaber:in und IBAN | damit die Mannschaft weiß, wohin sie zahlt | die Mannschaft |
+
+- **„Die Mannschaft“** sind hier die Personen im Kader mit eigenem Konto und die Eltern, die mit einem Kind im Kader verbunden sind. **Eltern** sehen außerdem Einzahlungen, Auslagen und die Abrechnung ihres eigenen Kindes, nicht die anderer Kinder.
+- **Sonst niemand:** Andere Mitglieder und die Vereinsleitung sehen von der Kasse nichts, es sei denn, sie gehören selbst zur Mannschaft. Ein anderer Verein sieht nichts. Das regelt der Server (Row Level Security), nicht nur die App.
+- **Kein Bezahlen in Courtfunk:** Courtfunk schreibt nur mit, was Kassenwart und Mannschaftsführung eintragen. Es bewegt kein Geld, verschickt keine Mahnungen und hat keine Verbindung zu Banken oder PayPal. „Bezahlt“ ist ein Haken, keine Bestätigung der Bank. Fotos von Belegen gibt es nicht.
+- **Kontodaten nur vom Kassenwart selbst:** Ob er oder sie einen Zahlungsweg hinterlegt, ist freiwillig. Eintragen kann ihn nur die Person selbst, nicht jemand anderes für sie. Ist kein Kassenwart bestimmt, kann eine Person aus der Mannschaftsführung ihre eigenen Daten hinterlegen. Kontodaten der übrigen Spieler:innen speichert Courtfunk nicht. Der Zahlungsweg erscheint nie beim Teilen (Abschnitt 7) oder auf dieser Webseite. Zum Bezahlen zeigt Courtfunk die Daten zum Kopieren und als GiroCode (QR-Code mit Empfänger, IBAN, Betrag und Verwendungszweck, in dem Mannschaft, Saison und dein Vorname mit Anfangsbuchstabe des Nachnamens stehen). Der Code entsteht auf deinem Gerät. Du öffnest selbst deine Banking-App oder PayPal; tippst du auf „Mit PayPal zahlen“, öffnet sich die Seite des Kassenwarts bei PayPal mit dem Betrag, und es gilt die Datenschutzerklärung von PayPal. Courtfunk erfährt nicht, ob du bezahlt hast.
+- **Abrechnung:** Am Saisonende kann der Kassenwart die Ausgaben nach gespielten Partien, gleichmäßig oder gemischt aufteilen. Courtfunk zählt dafür die eingetragenen Partien und rechnet nur aus, wer nachzahlt oder etwas zurückbekommt. Vor dem Veröffentlichen sieht das nur, wer die Kasse führt. Die Mannschaft sieht danach Gesamtkosten, Art der Verteilung und die Summe der Punkte, die Rechnung nur jede Person für sich. Guthaben zahlt der Kassenwart außerhalb von Courtfunk aus.
+- **Notizen** zu Ausgaben sieht die ganze Mannschaft. Schreib dort bitte keine Namen oder Privates hinein.
+- **Wer die Mannschaft verlässt** oder sein Konto löscht: Bezahltes und Auslagen bleiben mit Betrag, Datum und Notiz stehen, aber **ohne Namen**, damit der Kassenstand stimmt. Auch der Anteil in der Abrechnung bleibt ohne Namen, sonst ginge sie nicht auf. Offene Beiträge verschwinden (Abschnitt 9).
 
 ### Training
 
@@ -104,7 +138,7 @@ Eine **Trainingsgruppe** gehört zum Verein, aber nicht zu einer Mannschaft. Jed
 
 - **Nur die Gruppe:** Termine, Zu- und Absagen, Einteilung und Kosten sehen nur die Teilnehmer:innen der Gruppe, **nicht der ganze Verein** und kein anderer Verein. Das regelt der Server (Row Level Security), nicht nur die App.
 - **Vereinsleitung:** Sie sieht Namen und Teilnehmerliste der Gruppen ihres Vereins, auch die Namen der Gäste. Termine, Zu- und Absagen, Regeln und Kosten sieht sie nicht. Das ist nötig, damit sie eine neue Verwaltung bestimmen kann, wenn eine Gruppe keine mehr hat.
-- **Kosten:** Courtfunk **rechnet nur aus**, wer welchen Anteil trägt. Es gibt kein Bezahlen in der App, keine Mahnungen und **keine Kontodaten**. „Bezahlt“ ist nur ein Merkzettel der Verwaltung.
+- **Kosten:** Courtfunk **rechnet nur aus**, wer welchen Anteil trägt. Es gibt kein Bezahlen in der App, keine Mahnungen und für Trainingsgruppen **keine Kontodaten**. „Bezahlt“ ist nur ein Merkzettel der Verwaltung.
 - **Wer die Gruppe verlässt**, bleibt mit dem Datum des Austritts gespeichert, mit den vergangenen Zusagen, der Einteilung und den Kostenanteilen. So bleiben die Kosten nachvollziehbar. Den Namen ausgetretener Personen sehen danach nur noch die Verwalter:innen. **Zwölf Monate nach dem Austritt** löscht der Server die Teilnahme automatisch (Abschnitt 9).
 - **Anteile ohne Namen:** Wird eine Teilnahme gelöscht (Konto gelöscht oder Austritt älter als zwölf Monate), bleibt der Kostenanteil mit Betrag stehen, aber **ohne Namen** („Gelöschtes Konto“). Nur so ergeben die Anteile weiter den Gesamtbetrag. Auch diese Anteile sieht nur die Verwaltung.
 
@@ -144,7 +178,8 @@ Unter „Mein Tennis“ kannst du dir **private Trainings** eintragen (z. B. „
 | **Supabase** (Supabase Inc.) | Datenbank, Anmeldung, Speicher für Logos, Server-Funktionen | Server in der **EU (Frankfurt am Main)**, betrieben auf Amazon Web Services |
 | **Host Europe** (Host Europe GmbH, Köln) | Versand der Code-Mails über den Mailserver von logikmonster.com | Deutschland |
 | **GitHub Pages** (GitHub Inc.) | diese Webseite und die Seite für geteilte Ergebnis-Links (ohne Daten, siehe Abschnitt 7) | USA (siehe Abschnitt 11) |
-| *geplant:* **Apple** und **Google** | nur als Zustelldienst für Mitteilungen (siehe Abschnitt 8) | – |
+| **Apple** (Apple Push Notification Service) | nur als Zustelldienst für Mitteilungen auf dem iPhone, wenn du sie erlaubst (siehe Abschnitt 8) | weltweit, auch USA |
+| **Google** (Firebase Cloud Messaging) | nur als Zustelldienst für Mitteilungen auf Android, wenn du sie erlaubst (siehe Abschnitt 8) | weltweit, auch USA |
 
 Mit Supabase und Host Europe bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Supabase Inc. hat seinen Sitz in den USA. Die Daten liegen in Frankfurt; ein Zugriff aus den USA (z. B. durch den Support von Supabase) ist dennoch nicht vollständig auszuschließen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission im Vertrag mit Supabase.
 
@@ -177,24 +212,37 @@ Ergebnisse und Zwischenstände eines Spieltags lassen sich als Bild, Text oder *
 
 Teilen ist eine Entscheidung des Vereins bzw. der Mannschaft (Rechtsgrundlage legt der Verein fest, in der Regel berechtigtes Interesse an der Berichterstattung über den Spielbetrieb).
 
-## 8. Push-Mitteilungen (geplant) {#push}
+## 8. Mitteilungen auf dem Handy {#push}
 
-Courtfunk soll künftig Mitteilungen schicken können (z. B. „Herren 40: Aufstellung steht – du spielst Einzel 3“). Dabei gilt:
+Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auch als Mitteilung auf dein iPhone oder Android-Handy (z. B. „Herren 40: Aufstellung steht – du spielst Einzel 3“). Dabei gilt:
 
-- **Apple und Google dienen nur als Zustelldienst.** Auf dem iPhone geht die Mitteilung **direkt über Apple** (Apple Push Notification Service), auf Android über **Google** (Firebase Cloud Messaging). Courtfunk legt dort **keine Daten ab** und nutzt **keine weiteren Dienste** von Google oder Firebase (keine Analyse, keine Absturzberichte, keine automatische Datensammlung).
-- **Keine Klarnamen in Mitteilungen.** Mitteilungen enthalten höchstens Vereins- und Mannschaftsnamen, Positionen und Zeiten – nie den Namen eines Mitglieds. Der Server prüft das vor dem Versand.
-- Courtfunk speichert dafür je Gerät einen **Geräteschlüssel (Token)**, die Plattform und wann das Gerät zuletzt gesehen wurde, sowie deine Einstellungen, welche Mitteilungen du möchtest. Apple bzw. Google sehen bei der Zustellung diesen Schlüssel und den Text der Mitteilung.
-- Mitteilungen gibt es nur, wenn du sie erlaubst. Du kannst sie in der App und in den Einstellungen deines Geräts jederzeit abschalten. Beim Abmelden und beim Löschen des Kontos werden die Geräteschlüssel gelöscht.
-- Im Browser gibt es keine Push-Mitteilungen.
+- **Nur mit deiner Erlaubnis.** Courtfunk erklärt kurz, worum es geht, dann fragt dein Handy (Android bis Version 12 fragt nicht selbst, dort gilt dein Ja in Courtfunk). Du kannst Mitteilungen jederzeit abschalten, ganz oder je Bereich: in der App unter Profil → Mitteilungen oder in den Einstellungen deines Handys. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO).
+- **Auf dem iPhone dient Apple nur als Zustelldienst** (Apple Push Notification Service). Apple sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl am App-Symbol und eine zufällige Kennung des Eintrags. Ist dein iPhone nicht erreichbar, hält Apple die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Google bekommt vom iPhone nichts.
+- **Auf Android dient Google nur als Zustelldienst** (Firebase Cloud Messaging). Google sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl der ungelesenen Einträge, den Bereich (z. B. „Training“) und eine zufällige Kennung des Eintrags. Ist dein Handy nicht erreichbar, hält Google die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Damit die Zustellung klappt, vergibt Google eine zufällige Kennung für die installierte App und erhält technische Angaben wie Gerätemodell, Android-Version und App-Version. Das alles beginnt erst, wenn du Mitteilungen einschaltest. Weitere Dienste von Google oder Firebase nutzt Courtfunk nicht, insbesondere keine Auswertung (Analytics) und keine Werbe-ID. Auf Handys ohne Google-Dienste gibt es keine Mitteilungen.
+- **Keine Klarnamen.** Courtfunk schreibt in Mitteilungen höchstens Mannschaft, Gegner, Gruppe, Ort, Zeit und deine Position. Weil dein Verein Orte und Gruppennamen selbst eintippt, prüft der Server jeden Text vor dem Versand auf Namen aus dem Verein. Findet er einen, kommt die Mitteilung mit neutralem Text („Training verlegt – Mehr dazu in Courtfunk“). Nicht erkennen kann diese Prüfung Namen, die der Verein nicht als Mitglied, Gast oder Kaderplatz führt, Spitznamen und einzelne Namensteile, die sehr kurz oder zugleich ein gewöhnliches Wort sind (z. B. „Schwarz“).
+- **Was Courtfunk speichert:** je Gerät den **Geräteschlüssel (Token)**, die Plattform, die App-Variante, bei Apple den Zustellweg und wann das Gerät angemeldet und zuletzt gesehen wurde; dazu deine Schalter und je Eintrag, ob und wann er verschickt wurde. Keinen Gerätenamen und keine Werbe-ID.
+- **Nachts ist Ruhe:** Zwischen 22 und 7 Uhr verschickt Courtfunk nichts, außer einer Testmitteilung, die du selbst auslöst.
+- **Löschen:** Beim Abmelden und beim Löschen des Kontos wird der Geräteschlüssel gelöscht (Abschnitt 9).
+- Im Browser gibt es keine Mitteilungen.
 
 ## 9. Speicherdauer und Löschen {#speicherdauer}
 
 - **Konto löschen** kannst du selbst in der App (Profil → Konto löschen, Anleitung: [Konto löschen](/konto-loeschen/)). Dabei werden deine Anmeldung, dein Profil, dein Profilbild, deine Mitgliedschaften, deine Kaderplätze und deine Zu- und Absagen sofort gelöscht. Antworten, die du für andere eingetragen hast, bleiben ohne Hinweis auf dich stehen.
   - **Training:** Ebenso sofort gelöscht werden deine privaten Trainings, deine Teilnahme an allen Trainingsgruppen (auch als Gast), deine Zu- und Absagen und Einteilungen dort, deine Regeln, und offene Anfragen per Gast-Code. **Deine Kostenanteile** bleiben mit Betrag (und ggf. „bezahlt“) stehen, aber **ohne Namen** – als „Gelöschtes Konto“ –, damit die Rechnung der Gruppe stimmt. In Courtfunk ist der Anteil dann nicht mehr mit dir verbunden. Was du für andere eingetragen hast (Zu- und Absagen, Einladungen, Regeln, Kosten), bleibt ohne Hinweis auf dich stehen. Warst du die letzte Verwaltung einer Gruppe, bestimmt die Vereinsleitung eine neue.
+  - **Mannschaftskasse:** Deine Einzahlungen und Auslagen bleiben mit Betrag, Datum und Notiz stehen, aber **ohne Namen**, damit der Kassenstand stimmt, ebenso dein Anteil in der Abrechnung. Offene Beiträge werden gelöscht. Warst du Kassenwart, führt wieder die Mannschaftsführung die Kasse allein; hinterlegte Zahlungsdaten werden sofort gelöscht.
+  - **Essen und Mitbringen:** Was du mitbringen wolltest, steht wieder als offen und ohne deinen Namen auf der Liste; dein „Diesmal nichts“ wird gelöscht.
+  - **Neues und Erinnerungen:** Alle deine Einträge werden gelöscht.
+  - **Mitteilungen:** Deine Geräteschlüssel und deine Schalter werden gelöscht.
+- **Neues und Erinnerungen:** Einträge werden 60 Tage nach der letzten Meldung automatisch gelöscht (täglich). Gehörst du nicht mehr zur Mannschaft oder Trainingsgruppe, zeigt Courtfunk ihre Einträge schon vorher nicht mehr an.
+- **Mitteilungen:** Meldest du dich ab, wird der Geräteschlüssel sofort gelöscht. Bist du dabei offline, zeigt das Handy trotzdem nichts mehr an: Das iPhone meldet sich bei Apple ab, Android löscht den Schlüssel bei Google, sobald es wieder online ist. Der Server löscht ihn, sobald Apple oder Google ihn als ungültig meldet. Sonst löscht ihn der Server nach 180 Tagen, in denen du Courtfunk auf dem Gerät nicht geöffnet hast. Was wann verschickt wurde, verschwindet mit dem Eintrag unter „Neues“.
+- **Mannschaft verlassen** (oder aus dem Kader genommen werden): Für die Mannschaftskasse und für „Essen und Mitbringen“ gilt dasselbe wie beim Löschen des Kontos.
+- **Mannschaftskasse:** Kassenwart und Mannschaftsführung können einzelne Einzahlungen und Ausgaben jederzeit löschen und eine Abrechnung zurückziehen, solange nichts davon erledigt ist, die Mannschaftsführung auch die ganze Kasse. Sonst bleibt sie, solange es die Mannschaft gibt; mit der Mannschaft wird sie gelöscht.
+- **Essen und Mitbringen:** Die Mannschaftsführung kann Zeilen und Vorlagen jederzeit löschen. Sonst bleibt die Liste, solange es den Spieltag gibt, und die Vorlagen, solange es die Mannschaft gibt.
+- **Zahlungsdaten des Kassenwarts** werden sofort gelöscht, wenn der Kassenwart sie entfernt, die Aufgabe abgibt (auch, wenn die Mannschaftsführung jemand anderen bestimmt), die Mannschaft oder den Verein verlässt oder sein Konto löscht. Hat jemand aus der Mannschaftsführung sie hinterlegt, gilt dasselbe, wenn er oder sie die Mannschaft nicht mehr führt oder ein anderer Kassenwart bestimmt wird. Spätestens **zwölf Monate nach dem Ende der Saison** löscht der Server sie automatisch (täglich); die Sommersaison endet am 30. September, die Wintersaison am 31. März.
 - **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht. Aus den Trainingsgruppen dieses Vereins trittst du aus wie unten bei „Trainingsgruppe verlassen“. Teilnahmen als Gast sind davon nicht betroffen.
 - **Trainingsgruppe verlassen** (oder von der Verwaltung entfernt werden, auch als Gast): Deine Zu- und Absagen zu **künftigen** Terminen werden gelöscht. Deine Teilnahme bleibt mit dem Datum des Austritts gespeichert, mit vergangenen Zusagen, Einteilungen, Regeln und Kostenanteilen. Das ist nötig, damit die Kosten der Gruppe nachvollziehbar bleiben. **Zwölf Monate nach dem Austritt** löscht der Server deine Teilnahme automatisch (täglich) samt Zusagen, Einteilungen und Regeln. Deine Kostenanteile bleiben dann ohne Namen stehen wie beim Löschen des Kontos. Kommst du vorher zurück, gilt wieder deine alte Teilnahme.
 - **Trainingsgruppe löschen** (Verwaltung): Alles zur Gruppe wird gelöscht – Termine, Zu- und Absagen, Teilnehmer:innen und Gäste, Anfragen, Gast-Code, Regeln, Einteilungen, Kosten und Anteile. Einzelne Termine und Kostenposten kann die Verwaltung auch einzeln löschen.
-- **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Trainingsgruppen samt Teilnahme von Gästen, Logo – werden gelöscht. Private Trainings gehören nicht zum Verein und bleiben.
+- **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Mannschaftskassen, Trainingsgruppen samt Teilnahme von Gästen, Logo – werden gelöscht. Private Trainings gehören nicht zum Verein und bleiben.
 - **Private Trainings** bleiben, bis du sie löschst oder dein Konto löschst.
 - **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
@@ -208,6 +256,9 @@ Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden
 
 - **Kinder ohne eigenes Konto:** In einer Jugendmannschaft steht ein Kind als Platzhalter im Kader – mit Namen und, falls eingetragen, LK und ID-Nummer, wie bei anderen Platzhaltern. Courtfunk speichert **kein Geburtsdatum, kein Alter und kein Foto** des Kindes. Ein Profilbild ist erst mit eigenem Konto möglich (nach der Übergabe, siehe unten) und dann wie bei allen nur für bestätigte Mitglieder des Vereins sichtbar.
 - **Eltern verbinden sich selbst:** Die Mannschaftsführung gibt den Eltern einen **Eltern-Code** (auch als QR-Code). Wer ihn einlöst, wird Mitglied des Vereins und ist mit dem Kind verbunden. Eltern sind normale Mitglieder: Sie sehen die Mannschaft wie ein Mitglied, sagen für ihr Kind zu oder ab (sichtbar als „eingetragen von …“) und können Ticker-Texte schreiben, ändern aber weder Kader noch Aufstellung. Mehrere Elternteile je Kind sind möglich; verbundene Eltern sehen einander.
+- **Essen und Mitbringen:** Hat das Kind kein eigenes Konto, tragen verbundene Eltern bei Heimspielen ein, was es mitbringt. Auf der Liste steht der Name des Kindes; sehen kann ihn nur die Mannschaft mit ihren Eltern.
+- **Neues und Erinnerungen:** Hat das Kind kein eigenes Konto, bekommen verbundene Eltern die Einträge, z. B. „Dein Kind spielt Einzel 3“ – ohne den Namen des Kindes. Mit eigenem Konto bekommt sie das Kind selbst. Dasselbe gilt für Mitteilungen auf dem Handy, wenn die Person sie dort erlaubt hat.
+- **Mannschaftskasse:** Führt eine Jugendmannschaft eine Kasse, stehen dort auch Einzahlungen, Auslagen und die Abrechnung für das Kind. Verbundene Eltern sehen sie, dazu Kassenstand und Ausgaben der Mannschaft; die Beträge anderer Kinder sehen sie nicht (Abschnitt 3, „Mannschaftskasse“).
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
 - **Eigenes Konto fürs Kind:** Mit einem **Übergabe-Code** meldet sich das Kind mit eigener E-Mail-Adresse an und übernimmt seinen Kaderplatz samt bisheriger Antworten; LK und ID-Nummer werden in sein Profil übernommen, wenn sie dort noch leer sind. Mit dem Erzeugen des Übergabe-Codes stimmen die Eltern dem eigenen Konto zu. Danach antwortet das Kind selbst, die Eltern lesen nur noch mit – und das Kind kann die Verbindung zu ihnen jederzeit lösen.
 - **Außenwirkung:** Beim Teilen (Abschnitt 7) erscheinen Kinder und Jugendmannschaften höchstens mit Initialen, voreingestellt neutral („Spieler 1“). Das setzt der Server durch.
