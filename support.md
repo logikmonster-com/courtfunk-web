@@ -55,4 +55,4 @@ Niemand im Verein. Andere Mitglieder sehen deinen Anzeigenamen und – falls du 
 
 ## Rechtliches
 
-[Datenschutzerklärung](/datenschutz/) · [Impressum](/impressum/)
+[Nutzungsregeln für Chat und Ticker](/nutzungsregeln/) · [Datenschutzerklärung](/datenschutz/) · [Impressum](/impressum/)
