@@ -23,6 +23,7 @@ Sofort und endgültig:
 - deine Anmeldung (E-Mail-Adresse) und dein Profil (Anzeigename, LK, ID-Nummer, Profilbild)
 - deine Mitgliedschaften in Vereinen und deine Plätze in den Kadern
 - deine Zu- und Absagen zu Spieltagen
+- deine Zustimmung zu den Nutzungsregeln
 - deine Einträge unter „Neues“ und die Geräteschlüssel für Mitteilungen
 
 Was bleibt: Vereine, Mannschaften und Spieltage gehören dem Verein und bleiben erhalten. Deine Beiträge im Chat bleiben ohne deinen Namen stehen; lösche sie vorher selbst, wenn auch der Text weg soll. Hast du für andere eine Zu- oder Absage eingetragen, bleibt diese Antwort stehen – ohne Hinweis auf dich. In Sicherungskopien des Servers können Daten noch kurze Zeit enthalten sein, bis diese überschrieben werden (siehe [Datenschutz](/datenschutz/#speicherdauer)).

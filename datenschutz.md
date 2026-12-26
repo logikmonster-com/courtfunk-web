@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 25. Dezember 2026
+Stand: 26. Dezember 2026
 
 <div class="flaeche" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -50,6 +50,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | LK (Leistungsklasse), freiwillig | Meldereihenfolge, Aufstellung | Mitglieder deiner Vereine |
 | ID-Nummer des DTB, freiwillig | eindeutige Zuordnung im Kader; wird nicht geprüft und nirgendwo abgefragt | Mitglieder deiner Vereine |
 | Profilbild, freiwillig | damit dein Team dich leichter erkennt (siehe unten) | nur bestätigte Mitglieder deiner Vereine – **nie** beim Teilen oder auf der Webseite |
+| Zustimmung zu den [Nutzungsregeln](/nutzungsregeln/): Version und Zeitpunkt | Schreiben in Chat und Live-Ticker (siehe unten) | nur du (und der Betrieb) |
 | Zeitpunkte von Anmeldung und letzter Änderung | Betrieb, Fehlersuche | Betrieb |
 
 **Profilbild:** Ob du ein Foto hochlädst, entscheidest du. Du schneidest es in der App zu; gespeichert wird nur ein kleines, quadratisches Bild (256 × 256 Pixel) – **ohne Metadaten** wie Aufnahmeort, Datum oder Kamera. Es liegt bei Supabase in Frankfurt in einem **nicht öffentlichen** Speicher. Abrufen können es nur du und Personen, die mit dir in einem Verein **beide bestätigt** sind; der Server prüft das bei jedem Abruf. Wer noch auf Bestätigung wartet, ein anderer Verein, geteilte Ergebnis-Bilder, -Texte und -Links (Abschnitt 7) und diese Webseite zeigen es nie. Die App hält geladene Fotos nur im Arbeitsspeicher und vergisst sie beim Abmelden. Du kannst das Foto jederzeit ändern oder entfernen (Profil → Profilbild); beim Ändern wird das alte gelöscht. Platzhalter und Kinder ohne eigenes Konto haben kein Profilbild.
@@ -100,6 +101,11 @@ Im Chat besprecht ihr Themen, zum Beispiel „Fahrgemeinschaft“. Es gibt nur T
 - **Blockieren:** Texte einer blockierten Person zeigt dir der Server nicht mehr. Wen du blockiert hast, siehst nur du.
 - **Mitteilungen** zum Chat nennen Bereich und Thema, nie den Beitrag oder wer ihn geschrieben hat (Abschnitt 8).
 - **Löschen:** Zwölf Monate nach dem letzten Beitrag löscht der Server ein Thema mit allen Beiträgen und Meldungen (Abschnitt 9).
+
+### Nutzungsregeln und Wortfilter {#regeln}
+
+- **Nutzungsregeln:** Bevor du zum ersten Mal im Chat oder im Live-Ticker schreibst, stimmst du den [Nutzungsregeln](/nutzungsregeln/) zu. Courtfunk speichert dazu dein Konto, die Version der Regeln und den Zeitpunkt. Das gilt für alle deine Vereine. Bei einer neuen Version fragt die App noch einmal. Lesen kannst du ohne Zustimmung.
+- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat oder ein Ticker-Text gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
 
 ### Neues und Erinnerungen {#neues}
 
@@ -245,6 +251,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
   - **Mannschaftskasse:** Deine Einzahlungen und Auslagen bleiben mit Betrag, Datum und Notiz stehen, aber **ohne Namen**, damit der Kassenstand stimmt, ebenso dein Anteil in der Abrechnung. Offene Beiträge werden gelöscht. Warst du Kassenwart, führt wieder die Mannschaftsführung die Kasse allein; hinterlegte Zahlungsdaten werden sofort gelöscht.
   - **Essen und Mitbringen:** Was du mitbringen wolltest, steht wieder als offen und ohne deinen Namen auf der Liste; dein „Diesmal nichts“ wird gelöscht.
   - **Chat:** Deine Beiträge bleiben stehen, aber **ohne Namen** („Ehemaliges Mitglied“), damit der Verlauf verständlich bleibt. Möchtest du auch die Texte löschen, lösche sie vorher selbst oder schreib uns. Was du gelesen, stummgeschaltet und wen du blockiert hast, wird gelöscht; deine Meldungen bleiben ohne Hinweis auf dich.
+  - **Nutzungsregeln:** Deine Zustimmung wird gelöscht.
   - **Neues und Erinnerungen:** Alle deine Einträge werden gelöscht.
   - **Mitteilungen:** Deine Geräteschlüssel und deine Schalter werden gelöscht.
 - **Neues und Erinnerungen:** Einträge werden 60 Tage nach der letzten Meldung automatisch gelöscht (täglich). Gehörst du nicht mehr zur Mannschaft oder Trainingsgruppe, zeigt Courtfunk ihre Einträge schon vorher nicht mehr an.
