@@ -43,7 +43,7 @@ Den Text in der aktuellen Version unter [/avv/](/avv/) – dort auch „Als PDF 
 Kein Problem: Oben in der App wechselst du zwischen deinen Vereinen.
 
 **Wie verlasse ich einen Verein?**
-In der App: Vereinsseite → „Verein verlassen“. Du verschwindest dann aus allen Kadern dieses Vereins.
+In der App: Reiter **Verein** → „Verein verlassen“. Du verschwindest dann aus allen Kadern dieses Vereins.
 
 ### Konto
 
