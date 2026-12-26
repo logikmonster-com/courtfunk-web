@@ -43,3 +43,14 @@ Lokal prüfen (nicht veröffentlicht, `tests/` ist ausgeschlossen), z. B. mit `p
 
 - `tests/spiel.html` – Rechenregeln und Kontrast des Vereinsakzents (Beispiel-Vereinsfarben × Morgen/Mittag/Abend), Ergebnis „Alle Prüfungen ok“. Über `http://localhost` öffnen, damit `monsterform.css` mitgeprüft wird.
 - `tests/spiel-vorschau.html#s00000000000000000000000000000000` (auswärts), `#s11111111111111111111111111111111` (heim), `#v00000000000000000000000000000000` (Live-Seite des Vereins) – die Seite mit erfundenen Daten, ohne Server.
+
+## Turnier-Webseite `/turnier/` (courtfunk#185)
+
+`turnier/index.html` (prod) und `turnier/dev/index.html` (dev) mit `assets/turnier.js` (Abruf alle 30 Sekunden, Anzeige), `assets/turnier-logik.js` (Tabellen, Rundennamen, Stand, gleich wie die App) und `assets/turnier.css`. Der Link hat die Form `/turnier/#t…`. Namen, Reihenfolge und was überhaupt zu sehen ist, entscheidet nur der Server (`public_share`); die Seite kürzt nichts. Turnierbaum: am Handy Runde für Runde, ab 45rem der ganze Baum.
+
+**Gemeinsame Testfälle:** `tests/turnier_webseite_faelle.json` ist eine Kopie von `test/daten/turnier_webseite_faelle.json` im courtfunk-Repo. Ändert sich dort eine Turnierregel, die Datei neu herüberkopieren und die Logik hier im selben Zug anpassen.
+
+Lokal prüfen:
+
+- `tests/turnier.html`: Tabellen (auch bei Gleichstand), Turnierbaum und Korkenzieher gegen die Testfälle der App, Ergebnis „Alle Prüfungen ok“.
+- `tests/turnier-vorschau.html#t0…` bis `#t8…` (jeweils `t`, eine Ziffer und 31 Nullen): 0 Anmeldung, 1 Gruppen, 2 Endrunde, 3 Endrunde fertig, 4 Turnierbaum mit 21, 5 Turnierbaum fertig, 6 Korkenzieher, 7 ungültiger Link, 8 Turnierbaum, der sich beim Aktualisieren ändert.
