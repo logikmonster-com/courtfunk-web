@@ -8,7 +8,7 @@ regeln_version: "1.0"
 ---
 # Nutzungsregeln
 
-**Version {{ page.regeln_version }}** · für Chat und Live-Ticker in Courtfunk
+**Version {{ page.regeln_version }}** · für Chat, Live-Ticker und Spielsuche in Courtfunk
 
 ## Fair bleiben, auch neben dem Platz
 
