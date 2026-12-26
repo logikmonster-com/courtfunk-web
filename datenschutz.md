@@ -16,7 +16,7 @@ Stand: 26. Dezember 2026
 - Courtfunk organisiert Mannschaften und Spieltage eines Tennisvereins. Dafür speichert es **nur, was dafür nötig ist**: deine E-Mail-Adresse für die Anmeldung, deinen Anzeigenamen, freiwillig LK, ID-Nummer und ein Profilbild, und was du und dein Verein in der App eintragen.
 - Die Daten liegen bei **Supabase auf Servern in Frankfurt**. Die Code-Mails verschickt **Host Europe**. Mitteilungen stellt auf dem iPhone **Apple** zu, auf Android **Google**, wenn du sie erlaubst (Abschnitt 8). Weitere Dienstleister gibt es nicht.
 - **Keine Anmeldung mit Apple oder Google**, keine Werbung, keine Analyse- oder Tracking-Werkzeuge, keine Cookies.
-- Deine Daten sieht nur dein Verein – mit zwei Ausnahmen, die ihr selbst steuert: geteilte Ergebnis-Links (Abschnitt 7) und **Gäste in einer Trainingsgruppe**, die deinen Anzeigenamen sehen, wenn du in derselben Gruppe bist (Abschnitt 3, „Gäste in Trainingsgruppen“).
+- Deine Daten sieht nur dein Verein – mit zwei Ausnahmen, die ihr selbst steuert: geteilte Links zu Ergebnissen und Turnieren (Abschnitt 7) und **Gäste in einer Trainingsgruppe**, die deinen Anzeigenamen sehen, wenn du in derselben Gruppe bist (Abschnitt 3, „Gäste in Trainingsgruppen“).
 - **Training:** Eine Trainingsgruppe sehen nur ihre Teilnehmer:innen, nicht der ganze Verein. Gäste ohne Vereinsmitgliedschaft kommen nur mit Gast-Code und Bestätigung der Verwaltung hinein. Kosten rechnet Courtfunk nur aus. Bezahlt wird außerhalb, und Kontodaten speichert Courtfunk für Trainingsgruppen nicht. **Private Trainings** sind nur für dich sichtbar (Abschnitt 3, „Training“).
 - **Mannschaftskasse:** Schaltet die Mannschaftsführung sie ein, schreibt Courtfunk Einzahlungen und Ausgaben der Mannschaft mit. Kassenstand und Ausgaben sieht nur die Mannschaft. Beträge einzelner Personen sehen nur Kassenwart, Mannschaftsführung und die Person selbst. Bezahlt wird außerhalb von Courtfunk (Abschnitt 3, „Mannschaftskasse“).
 - Namen von **Gegner-Spieler:innen** speichert Courtfunk nur mit Name und LK für den einen Spieltag, zeigt sie nur im eigenen Verein und löscht sie ein Jahr nach dem Spieltag (Abschnitt 3, „Gegner am Spieltag“).
@@ -68,7 +68,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
 | Aufstellung je Spieltag (Entwurf oder veröffentlicht), wer sie zuletzt geändert hat | wer welches Einzel und Doppel spielt |
 | Essen und Mitbringen bei Heimspielen: was gebraucht wird (kurze Texte, z. B. „Kuchen“), wer was mitbringt, „Diesmal nichts“; Vorlagen der Mannschaft ohne Personen | absprechen, wer was mitbringt (nur Mannschaft und Eltern) |
-| **Vereinsturniere:** Name, Zeitraum, Meldeschluss, Turnierleitung; wer mitspielt, Gruppe, Spiele und Ergebnisse und wer sie zuletzt eingetragen hat; bei von Hand Eingetragenen Name und, falls bekannt, LK; beim Korkenzieher die LK zum Zeitpunkt der Ansetzung oder eine nur für das Turnier eingetragene LK, die Paarungen und ob jemand ausgefallen ist; beim Turnierbaum die Setzliste und der Platz im Baum | Turniere im Verein (siehe unten) |
+| **Vereinsturniere:** Name, Zeitraum, Meldeschluss, Turnierleitung; wer mitspielt, Gruppe, Spiele und Ergebnisse und wer sie zuletzt eingetragen hat; bei von Hand Eingetragenen Name und, falls bekannt, LK; beim Korkenzieher die LK zum Zeitpunkt der Ansetzung oder eine nur für das Turnier eingetragene LK, die Paarungen und ob jemand ausgefallen ist; beim Turnierbaum die Setzliste und der Platz im Baum; für die Turnier-Webseite der Link, die Namens-Einstellung, ob dein Name dort stehen darf und bei von Hand Eingetragenen, ob es ein Kind ist | Turniere im Verein (siehe unten) und auf Wunsch die Turnier-Webseite (Abschnitt 7) |
 | **Spielsuche:** Gesuche mit Termin, Ort, Einzel oder Doppel, wie viele fehlen, gewünschter Spielstärke und freiwilligem Text; wer sucht; wer sich wann gemeldet hat und ob angenommen oder abgesagt | Mitspieler:innen für einen Termin finden (siehe unten) |
 | **Chat:** Themen (Titel, wer sie eröffnet hat), Beiträge mit Verfasser:in und Zeitpunkt, ob geändert oder ausgeblendet; Meldungen; was du gelesen und stummgeschaltet hast; wen du blockiert hast | absprechen in Mannschaft, Trainingsgruppe und Verein und zum Spieltag (siehe unten) |
 | Live-Stände je Partie mit Satzständen, wer zuerst aufschlägt, „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat; wer das Ergebnis abgeschlossen hat | Zwischenstände und Ergebnis für alle im Verein |
@@ -90,7 +90,8 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 
 **Vereinsturniere:** Die Vereinsleitung legt ein Turnier an und bestimmt die Turnierleitung. Mitglieder melden sich selbst an, Eltern ihr Kind ohne eigenes Konto.
 
-- **Sehen** können ein Turnier alle bestätigten Mitglieder des Vereins: wer mitspielt (Name und LK), die Gruppen, Paarungen oder den Turnierbaum mit Setzliste und alle Ergebnisse. Das gilt auch für Kinder, die ihre Eltern anmelden. Ein anderer Verein sieht nichts davon.
+- **Sehen** können ein Turnier alle bestätigten Mitglieder des Vereins: wer mitspielt (Name und LK), die Gruppen, Paarungen oder den Turnierbaum mit Setzliste und alle Ergebnisse. Das gilt auch für Kinder, die ihre Eltern anmelden. Ein anderer Verein sieht in der App nichts davon.
+- **Turnier-Webseite:** Die Turnierleitung kann einen Link einschalten (standardmäßig aus), mit dem jeder Paarungen und Ergebnisse sieht, auch ohne Courtfunk. Welche Namen dort stehen, steht in Abschnitt 7, [„Turnier-Webseite“](#turnier-links).
 - **Von Hand eingetragen:** Die Turnierleitung kann Personen ohne Courtfunk-Konto eintragen, auch Auswärtige, und zwar **nur mit Name und LK** und nur mit ihrem Einverständnis. Einen Zugang zur App bekommen sie dadurch nicht. Wer das nicht möchte, wendet sich an den Verein oder an uns (Abschnitt 2).
 - **LK im Turnier:** Beim Korkenzieher zählt die LK aus deinem Profil. Fehlt sie oder stimmt sie nicht, kann die Turnierleitung eine LK nur für dieses Turnier eintragen. Dein Profil ändert sich dadurch nicht.
 - **Setzliste:** Beim Turnierbaum schlägt die App nach LK vor, wer gesetzt wird. Die Turnierleitung entscheidet und kann die Reihenfolge ändern.
@@ -217,7 +218,7 @@ Unter „Mein Tennis“ kannst du dir **private Trainings** eintragen (z. B. „
 |---|---|---|
 | **Supabase** (Supabase Inc.) | Datenbank, Anmeldung, Speicher für Logos, Server-Funktionen | Server in der **EU (Frankfurt am Main)**, betrieben auf Amazon Web Services |
 | **Host Europe** (Host Europe GmbH, Köln) | Versand der Code-Mails über den Mailserver von logikmonster.com | Deutschland |
-| **GitHub Pages** (GitHub Inc.) | diese Webseite und die Seite für geteilte Ergebnis-Links (ohne Daten, siehe Abschnitt 7) | USA (siehe Abschnitt 11) |
+| **GitHub Pages** (GitHub Inc.) | diese Webseite und die Seiten für geteilte Links zu Ergebnissen und Turnieren (ohne Daten, siehe Abschnitt 7) | USA (siehe Abschnitt 11) |
 | **Apple** (Apple Push Notification Service) | nur als Zustelldienst für Mitteilungen auf dem iPhone, wenn du sie erlaubst (siehe Abschnitt 8) | weltweit, auch USA |
 | **Google** (Firebase Cloud Messaging) | nur als Zustelldienst für Mitteilungen auf Android, wenn du sie erlaubst (siehe Abschnitt 8) | weltweit, auch USA |
 
@@ -251,6 +252,20 @@ Ergebnisse und Zwischenstände eines Spieltags lassen sich als Bild, Text oder *
 - Was einmal geteilt wurde (z. B. ein Bild in einem Gruppenchat), liegt danach auch beim jeweiligen Messenger; darauf hat Courtfunk keinen Einfluss. WhatsApp & Co. zeigen als Vorschau nur eine allgemeine Courtfunk-Karte ohne Stand oder Namen.
 
 Teilen ist eine Entscheidung des Vereins bzw. der Mannschaft (Rechtsgrundlage legt der Verein fest, in der Regel berechtigtes Interesse an der Berichterstattung über den Spielbetrieb).
+
+### Turnier-Webseite {#turnier-links}
+
+Für ein Vereinsturnier kann die Turnierleitung einen eigenen Link mit QR-Code einschalten, zum Beispiel für einen Aushang im Vereinsheim. Er ist **standardmäßig aus**. Ist er an, können ihn alle bestätigten Mitglieder weitergeben, und jeder kann die Seite öffnen, der den Link hat oder den Code scannt.
+
+- **Zu sehen ist nur dieses eine Turnier:** Vereinsname, Kürzel und Farben, Name und Zeitraum des Turniers, Gruppen mit Tabellen, Paarungen oder Turnierbaum und die Ergebnisse, auch „Aufgabe“ und „nicht angetreten“. Bis zur Auslosung stehen dort nur Name, Zeitraum, Zahl der Teilnehmer:innen und ob die Anmeldung noch läuft. **Nie** zu sehen sind LK, Setzliste, E-Mail-Adressen, die Turnierleitung oder wer ein Ergebnis eingetragen hat. Diese Angaben gibt der Server auch in den Rohdaten nicht heraus.
+- **Namen:** Die Turnierleitung stellt je Turnier ein, wie sie erscheinen: vollständig, nur Nachname, **Initialen (Standard)** oder neutral („Spieler 1“). Die Kürzung geschieht auf dem Server.
+- **Vollständiger Name und Nachname nur mit deiner Zustimmung:** Du gibst sie selbst beim Turnier, für jedes Turnier neu, und nur, wenn du volljährig bist. Ohne Zustimmung stehst du mit Initialen dort. Du kannst sie **jederzeit in der App zurücknehmen**, auch während des Turniers; die Seite zeigt dann beim nächsten Laden wieder deine Initialen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO). Die Teilnahme am Turnier hängt nicht davon ab.
+- **Von Hand Eingetragene:** Bei Erwachsenen ohne Courtfunk-Konto bestätigt die Turnierleitung, dass die Person zugestimmt hat. Wer das zurücknehmen möchte, wendet sich an die Turnierleitung, den Verein oder an uns (Abschnitt 2).
+- **Kinder und Jugendliche** erscheinen höchstens mit Initialen (Abschnitt 10).
+- **Ende:** Vier Wochen nach dem letzten Turniertag zeigt der Link von selbst nichts mehr. Die Turnierleitung kann ihn danach für jeweils vier Wochen wieder einschalten. Schaltet sie ihn vorher ab oder erneuert ihn, gilt der alte Link sofort nicht mehr.
+- **Technik:** wie bei den Ergebnis-Links oben: zufälliger Schlüssel hinter dem `#`, keine Daten bei GitHub, keine Cookies, kein Tracking. Die Seite bittet Suchmaschinen, sie nicht aufzunehmen.
+
+Ob ein Turnier nach außen gezeigt wird, entscheidet der Verein. Für Paarungen und Ergebnisse mit Initialen oder neutral legt er die Rechtsgrundlage fest, in der Regel sein berechtigtes Interesse, über das Turnier zu berichten. Möchtest du auch mit Initialen nicht erscheinen, sprich die Turnierleitung an; sie kann das ganze Turnier auf „neutral“ stellen.
 
 ## 8. Mitteilungen auf dem Handy {#push}
 
@@ -290,6 +305,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Mannschaftskassen, Trainingsgruppen samt Teilnahme von Gästen, Logo – werden gelöscht. Dazu gehören alle Chats. Private Trainings gehören nicht zum Verein und bleiben.
 - **Private Trainings** bleiben, bis du sie löschst oder dein Konto löschst.
 - **Vereinsturniere:** Von Hand eingetragene Namen und LK werden zwölf Monate nach dem letzten Turniertag automatisch gelöscht (täglich geprüft). Das Turnier selbst bleibt, bis die Vereinsleitung es oder den Verein löscht.
+- **Turnier-Webseite:** Der Link zeigt vier Wochen nach dem letzten Turniertag nichts mehr, wenn ihn die Turnierleitung nicht wieder einschaltet. Der Schlüssel wird gelöscht, wenn sie ihn abschaltet oder erneuert, spätestens mit dem Turnier. Deine Zustimmung zum Namen wird mit deiner Teilnahme gelöscht.
 - **Spielsuche:** Gesuche und Meldungen werden sieben Tage nach dem Termin automatisch gelöscht (täglich).
 - **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
@@ -311,6 +327,7 @@ Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
 - **Eigenes Konto fürs Kind:** Mit einem **Übergabe-Code** meldet sich das Kind mit eigener E-Mail-Adresse an und übernimmt seinen Kaderplatz samt bisheriger Antworten; LK und ID-Nummer werden in sein Profil übernommen, wenn sie dort noch leer sind. Mit dem Erzeugen des Übergabe-Codes stimmen die Eltern dem eigenen Konto zu. Danach antwortet das Kind selbst, die Eltern lesen nur noch mit – und das Kind kann die Verbindung zu ihnen jederzeit lösen.
 - **Außenwirkung:** Beim Teilen (Abschnitt 7) erscheinen Kinder und Jugendmannschaften höchstens mit Initialen, voreingestellt neutral („Spieler 1“). Das setzt der Server durch.
+- **Turnier-Webseite:** Auch dort erscheinen Kinder höchstens mit Initialen: Kinder, die ihre Eltern anmelden, Jugendliche mit eigenem Konto, die in Courtfunk in einer Jugendmannschaft gemeldet oder als Jugend gekennzeichnet sind, und von Hand Eingetragene, die die Turnierleitung als Kind kennzeichnet. Das setzt der Server durch, auch wenn jemand anders eingestellt hat. Weil Courtfunk kein Alter speichert, erkennt es andere Jugendliche mit eigenem Konto nicht. Deshalb bestätigt jede Person mit der Zustimmung, dass sie volljährig ist.
 - Personen unter 16 Jahren sollen ein eigenes Courtfunk-Konto nur mit Einwilligung ihrer Eltern nutzen; dafür ist der Übergabe-Code gedacht.
 
 ## 11. Diese Webseite {#webseite}

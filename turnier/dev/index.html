@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de" data-backend="dev">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://jjxsdojjbnhuocoluzle.supabase.co https://yprwaqaplbtaiwspsstr.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Turnier (Test) · Courtfunk</title>
+  <meta name="description" content="Tabellen, Turnierbaum und Ergebnisse eines Vereinsturniers – geteilt aus der Courtfunk-App.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Courtfunk">
+  <meta property="og:title" content="Tennis-Turnier – Paarungen und Ergebnisse">
+  <meta property="og:description" content="Tipp hier, um Tabellen, Turnierbaum und Ergebnisse zu sehen. Die Seite aktualisiert sich von selbst.">
+  <meta property="og:image" content="https://courtfunk.logikmonster.com/assets/icon.png">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="/assets/icon.png">
+  <!-- Tageslicht aus monsterform (#92): Script ohne defer, damit die Tageszeit vor dem ersten Bild feststeht. -->
+  <link rel="stylesheet" href="/assets/monsterform/monsterform.css">
+  <script src="/assets/monsterform/monsterform-tageslicht.js"></script>
+  <link rel="stylesheet" href="/assets/spiel.css">
+  <link rel="stylesheet" href="/assets/turnier.css">
+</head>
+<body>
+  <!-- Tennisball hinter dem Inhalt wie in der App (#92); Geometrie wie BallFlaeche. -->
+  <svg class="ballflaeche" id="ball" viewBox="-1 -1 2 2" aria-hidden="true" focusable="false"><defs><clipPath id="ball-rand"><circle r="1"/></clipPath></defs><circle class="koerper" r="1"/><g clip-path="url(#ball-rand)"><g class="naehte"><circle cx="-1.3" r="0.92"/><circle cx="1.3" r="0.92"/></g></g></svg>
+  <header class="kopf" id="club" hidden></header>
+  <main id="app"><p class="hinweis">Lade Turnier …</p></main>
+  <footer class="fuss">Geteilt mit <a href="/">Courtfunk</a> · <a href="/datenschutz/#turnier-links">Datenschutz</a> · <a href="/impressum/">Impressum</a></footer>
+  <noscript><p class="inhalt">Zum Anzeigen des Turniers braucht diese Seite JavaScript.</p></noscript>
+  <script src="/assets/spiel-logik.js"></script>
+  <script src="/assets/turnier-logik.js"></script>
+  <script src="/assets/turnier.js"></script>
+</body>
+</html>
