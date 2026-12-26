@@ -34,7 +34,7 @@ Dabei gibt es zwei Rollen:
 | Wofür | Verantwortlich | Rolle von Courtfunk |
 |---|---|---|
 | **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite, deine **privaten Trainings** („Mein Tennis“) | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
-| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, Essenslisten, **Chat**, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
+| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, Essenslisten, **Vereinsturniere**, **Chat**, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
 
 Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarbeitung](/avv/)**. Ihn schließt, wer den Verein vertritt (Vorstand oder mit Vollmacht), beim Anlegen des Vereins direkt in der App ab; bestehende Vereine stimmen beim nächsten Öffnen nach. Den Nachweis sieht die Vereinsleitung in der App. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
 
@@ -68,6 +68,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | Zu- und Absagen mit Notiz, Zeitpunkt und ggf. wer für wen eingetragen hat | Planung der Mannschaft |
 | Aufstellung je Spieltag (Entwurf oder veröffentlicht), wer sie zuletzt geändert hat | wer welches Einzel und Doppel spielt |
 | Essen und Mitbringen bei Heimspielen: was gebraucht wird (kurze Texte, z. B. „Kuchen“), wer was mitbringt, „Diesmal nichts“; Vorlagen der Mannschaft ohne Personen | absprechen, wer was mitbringt (nur Mannschaft und Eltern) |
+| **Vereinsturniere:** Name, Zeitraum, Meldeschluss, Turnierleitung; wer mitspielt, Gruppe, Spiele und Ergebnisse und wer sie zuletzt eingetragen hat; bei von Hand Eingetragenen Name und, falls bekannt, LK | Turniere im Verein (siehe unten) |
 | **Chat:** Themen (Titel, wer sie eröffnet hat), Beiträge mit Verfasser:in und Zeitpunkt, ob geändert oder ausgeblendet; Meldungen; was du gelesen und stummgeschaltet hast; wen du blockiert hast | absprechen in Mannschaft, Trainingsgruppe und Verein und zum Spieltag (siehe unten) |
 | Live-Stände je Partie mit Satzständen, wer zuerst aufschlägt, „zuletzt aktualisiert von …“ und einem Verlauf, wer wann was eingetragen hat; wer das Ergebnis abgeschlossen hat | Zwischenstände und Ergebnis für alle im Verein |
 | Live-Ticker: kurze Texte (höchstens 200 Zeichen) mit Verfasser:in und Zeitpunkt; ggf. wer einen Eintrag gemeldet hat und ob die Vereinsleitung ihn ausgeblendet hat | Spielgeschehen für alle im Verein; Melden an die Vereinsleitung |
@@ -85,6 +86,13 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 - **Nach außen** (Teilen-Bild, -Text und Ergebnis-Link, Abschnitt 7) erscheinen Gegner **höchstens mit Initialen**, voreingestellt nur als „Gegner 1“, „Gegner 2“ … – unabhängig davon, wie die eigene Mannschaft eingestellt ist. Das erzwingt der Server.
 - **Löschen:** Ein Jahr nach dem Spieltag entfernt der Server die Namen automatisch (täglich; schon ab diesem Zeitpunkt zeigt er sie nicht mehr). Der Stand des Spieltags bleibt. Mannschaftsführung und Vereinsleitung können einzelne oder alle Gegner jederzeit vorher entfernen.
 - **Rechtsgrundlage** ist das berechtigte Interesse des Vereins (Art. 6 Abs. 1 lit. f DSGVO), seinen Mitgliedern den Spielbetrieb vollständig zu zeigen. Die Namen stehen ohnehin in der öffentlichen Mannschaftsmeldung bei nuLiga. Wer als Gegner:in widersprechen möchte, wendet sich an den eintragenden Verein oder an uns (Abschnitt 2); die Namen werden dann gelöscht.
+
+**Vereinsturniere:** Die Vereinsleitung legt ein Turnier an und bestimmt die Turnierleitung. Mitglieder melden sich selbst an, Eltern ihr Kind ohne eigenes Konto.
+
+- **Sehen** können ein Turnier alle bestätigten Mitglieder des Vereins: wer mitspielt (Name und LK), die Gruppen und alle Ergebnisse. Das gilt auch für Kinder, die ihre Eltern anmelden. Ein anderer Verein sieht nichts davon, und nach außen geteilt wird nichts.
+- **Von Hand eingetragen:** Die Turnierleitung kann Personen ohne Courtfunk-Konto eintragen, auch Auswärtige, und zwar **nur mit Name und LK** und nur mit ihrem Einverständnis. Einen Zugang zur App bekommen sie dadurch nicht. Wer das nicht möchte, wendet sich an den Verein oder an uns (Abschnitt 2).
+- **Abmelden** kannst du dich bis zum Meldeschluss selbst, danach nimmt dich die Turnierleitung heraus, solange die Gruppen noch nicht feststehen.
+- **Löschen:** Namen und LK von Hand Eingetragener löscht der Server zwölf Monate nach dem letzten Turniertag. Verlässt du den Verein oder löschst du dein Konto, fällt deine Anmeldung weg. Sind die Gruppen schon eingeteilt, bleiben die Ergebnisse **ohne deinen Namen** stehen, damit die Tabellen stimmen. Löscht die Vereinsleitung das Turnier, ist alles weg.
 
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
@@ -251,6 +259,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
   - **Mannschaftskasse:** Deine Einzahlungen und Auslagen bleiben mit Betrag, Datum und Notiz stehen, aber **ohne Namen**, damit der Kassenstand stimmt, ebenso dein Anteil in der Abrechnung. Offene Beiträge werden gelöscht. Warst du Kassenwart, führt wieder die Mannschaftsführung die Kasse allein; hinterlegte Zahlungsdaten werden sofort gelöscht.
   - **Essen und Mitbringen:** Was du mitbringen wolltest, steht wieder als offen und ohne deinen Namen auf der Liste; dein „Diesmal nichts“ wird gelöscht.
   - **Chat:** Deine Beiträge bleiben stehen, aber **ohne Namen** („Ehemaliges Mitglied“), damit der Verlauf verständlich bleibt. Möchtest du auch die Texte löschen, lösche sie vorher selbst oder schreib uns. Was du gelesen, stummgeschaltet und wen du blockiert hast, wird gelöscht; deine Meldungen bleiben ohne Hinweis auf dich.
+  - **Vereinsturniere:** Vor der Einteilung der Gruppen wird deine Anmeldung gelöscht. Danach bleiben die Ergebnisse stehen, aber **ohne deinen Namen**.
   - **Nutzungsregeln:** Deine Zustimmung wird gelöscht.
   - **Neues und Erinnerungen:** Alle deine Einträge werden gelöscht.
   - **Mitteilungen:** Deine Geräteschlüssel und deine Schalter werden gelöscht.
@@ -266,6 +275,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Trainingsgruppe löschen** (Verwaltung): Alles zur Gruppe wird gelöscht – Termine, Zu- und Absagen, Teilnehmer:innen und Gäste, Anfragen, Gast-Code, Regeln, Einteilungen, Kosten und Anteile, Chat. Einzelne Termine und Kostenposten kann die Verwaltung auch einzeln löschen.
 - **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Mannschaftskassen, Trainingsgruppen samt Teilnahme von Gästen, Logo – werden gelöscht. Dazu gehören alle Chats. Private Trainings gehören nicht zum Verein und bleiben.
 - **Private Trainings** bleiben, bis du sie löschst oder dein Konto löschst.
+- **Vereinsturniere:** Von Hand eingetragene Namen und LK werden zwölf Monate nach dem letzten Turniertag automatisch gelöscht (täglich geprüft). Das Turnier selbst bleibt, bis die Vereinsleitung es oder den Verein löscht.
 - **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
 - **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.
