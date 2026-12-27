@@ -64,10 +64,10 @@ Für jede Mannschaft eine **Mannschaftsführung** bestimmen: Sie macht Aufstellu
 
 ## 4. Mitglieder einladen und bestätigen {#einladen}
 
-Auf der **Vereinsseite** (oben auf den Vereinsnamen tippen → „Zur Seite von …“) steht der **Einladungscode** mit QR-Code. Über **„Teilen“** schickst du ihn in die WhatsApp-Gruppe. Wer beitritt, wartet auf deine Bestätigung unter **Mitglieder** – erst dann sieht die Person Mannschaften und Spieltage. Ist ein Code in falsche Hände geraten: **„Neuen Code erzeugen“**, der alte gilt dann nicht mehr.
+Im Reiter **Verein** steht unter **„Vereinsleitung“** der **Einladungscode** mit QR-Code. Über **„Teilen“** schickst du ihn in die WhatsApp-Gruppe. Wer beitritt, wartet auf deine Bestätigung im selben Reiter unter **Mitglieder** – erst dann sieht die Person Mannschaften und Spieltage. Ist ein Code in falsche Hände geraten: **„Neuen Code erzeugen“**, der alte gilt dann nicht mehr.
 
 <p class="bilder">
-<img src="/assets/anleitung/anleitung-5-einladen.png" alt="Vereinsseite mit Einladungscode und QR-Code" width="414" height="900" loading="lazy">
+<img src="/assets/anleitung/anleitung-5-einladen.png" alt="Reiter „Verein“ mit Einladungscode und QR-Code" width="414" height="900" loading="lazy">
 <img src="/assets/anleitung/anleitung-6-bestaetigen.png" alt="Mitglieder: Anfragen bestätigen oder ablehnen" width="414" height="900" loading="lazy">
 </p>
 
@@ -92,7 +92,7 @@ Im **Profil** öffnet **„Feedback geben“** eine Mail an uns. Darin stehen nu
 
 ## Einladung für die WhatsApp-Gruppe {#einladung}
 
-Zum Kopieren und Anpassen – den Einladungscode findest du auf der Vereinsseite:
+Zum Kopieren und Anpassen – den Einladungscode findest du im Reiter „Verein“:
 
 <div class="flaeche" markdown="1">
 Hallo zusammen 🎾
