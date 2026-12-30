@@ -63,6 +63,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | **Orte:** Name, Straße, PLZ und Ort von Anlagen und Hallen, die Vereinsleitung oder Mannschaftsführung einträgt, und welche davon die Heimanlage ist | Orte bei Terminen antippen statt abtippen, Adresse am Spieltag. Orte aus privaten Trainings kommen nie von selbst in die Liste |
 | **Plätze und Buchungsregeln:** Name, Anlage, Belag, Licht, Öffnungszeit und Saison der Plätze; wie lange, wie weit im Voraus und wie oft gebucht werden darf | Plätze eintragen und buchen; keine Angaben zu Personen |
 | **Platzbuchungen:** Platz, Beginn und Ende, Einzel oder Doppel, wer spielt, wie viele Gäste (ohne Namen), bis wann abgesagt werden kann | Tagesplan der Plätze, faire Verteilung (siehe unten) |
+| **Platzsperren:** Platz, Beginn und Ende, Grund (Heimspiel, Training, Turnier, Veranstaltung, Platzpflege, Wetter oder anderes), freiwillig ein kurzer Text; wie viele Plätze eine Mannschaft bei Heimspielen braucht | freie Plätze für Spieltage, Training und Pflege (siehe unten) |
 | Mitgliedschaft: Rolle (Vereinsleitung/Mitglied), Status (wartet/bestätigt) | Zugriff auf die Vereinsdaten |
 | Mannschaften: Name, Saison, Liga, Spielformat | Organisation |
 | Kader: Meldeposition, Rolle (Mannschaftsführung/Spieler:in) | Organisation |
@@ -125,9 +126,15 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 - **Jugend:** Ist jemand aus einer Jugendmannschaft dabei, sehen die Namen nur die Eingetragenen und die Eltern eingetragener Kinder ohne eigenes Konto. Für alle anderen, auch für die Vereinsleitung, steht dort „belegt“. Das setzt der Server durch.
 - **Gäste** werden nur gezählt. Ihren Namen fragt Courtfunk nicht.
 - **Grenzen:** Damit alle zum Spielen kommen, zählt der Server deine offenen Buchungen, auch die, in denen dich andere eintragen. Ist deine Grenze erreicht, erfährt das, wer mit dir buchen will, mit der Zahl deiner offenen Buchungen, aber nicht, wann du spielst.
-- **Bescheid:** Trägt dich jemand ein oder sagt ab, steht das unter „Neues“, ohne Namen.
+- **Bescheid:** Trägt dich jemand ein, sagt ab oder wird der Platz gesperrt, steht das unter „Neues“, ohne Namen.
 - **Absagen** können alle Eingetragenen, für Kinder ohne eigenes Konto ihre Eltern, und die Vereinsleitung.
 - **Löschen:** Vier Wochen nach dem Spiel löscht der Server die Buchung mit allen Namen, eine abgesagte am Tag nach dem Termin.
+
+**Platzsperren:** Heimspiele sperren ihre Plätze von selbst. Training sperrt nur, wenn die Vereinsleitung es der Gruppe erlaubt. Turniere, Veranstaltungen, Platzpflege, Wetter und anderes trägt die Vereinsleitung ein.
+
+- **Sehen:** Den Grund und einen eingetippten Text sehen alle bestätigten Mitglieder im Tagesplan. Bei Heimspielen steht dort die Mannschaft. Welche Trainingsgruppe einen Platz belegt, sehen nur die Gruppe und die Vereinsleitung, für alle anderen steht dort „Training“. Wer eine Sperre eingetragen hat, speichert Courtfunk nicht. Bitte schreibt keine Namen in den Text.
+- **Betroffene Buchungen** entfallen. Alle Eingetragenen bekommen Bescheid mit dem Grund, für Kinder ohne eigenes Konto ihre Eltern. Wer sperrt, sieht vorher, welche Buchungen betroffen sind, Namen aber nur so wie im Tagesplan.
+- **Löschen:** Vier Wochen nach ihrem Ende löscht der Server eine Sperre.
 
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
@@ -148,15 +155,16 @@ Im Chat besprecht ihr Themen, zum Beispiel „Fahrgemeinschaft“. Es gibt nur T
 ### Nutzungsregeln und Wortfilter {#regeln}
 
 - **Nutzungsregeln:** Bevor du zum ersten Mal im Chat, im Live-Ticker, in der Spielsuche oder bei Veranstaltungen schreibst, stimmst du den [Nutzungsregeln](/nutzungsregeln/) zu. Courtfunk speichert dazu dein Konto, die Version der Regeln und den Zeitpunkt. Das gilt für alle deine Vereine. Bei einer neuen Version fragt die App noch einmal. Lesen kannst du ohne Zustimmung.
-- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat, ein Ticker-Text, Ort und Text eines Gesuchs, ein Text einer Veranstaltung, ein Ort der Ortsliste oder der Name eines Platzes gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
+- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat, ein Ticker-Text, Ort und Text eines Gesuchs, ein Text einer Veranstaltung, ein Ort der Ortsliste, der Name eines Platzes oder der Text einer Platzsperre gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
 
 ### Neues und Erinnerungen {#neues}
 
-Unter der Glocke steht, was sich **für dich** geändert hat, zum Beispiel ein verlegter Spieltag, deine Aufstellung oder ein Training, das ausfällt. Dazu kommen Erinnerungen an deine Termine und an eine fehlende Zu- oder Absage.
+Unter der Glocke steht, was sich **für dich** geändert hat, zum Beispiel ein verlegter Spieltag, deine Aufstellung, ein Training, das ausfällt, oder deine Aufnahme in einen Verein. Dazu kommen Erinnerungen an deine Termine und an eine fehlende Zu- oder Absage.
 
-- **Gespeichert** wird je Person nur der Anlass, zu welchem Spieltag, Training, Gesuch, welcher Veranstaltung, welcher Platzbuchung oder welcher Mannschaft er gehört, wann er entstand und ob du ihn gelesen hast. Den Text bildet der Server erst beim Öffnen aus den aktuellen Daten.
+- **Gespeichert** wird je Person nur der Anlass, zu welchem Spieltag, Training, Gesuch, welcher Veranstaltung, welcher Platzbuchung, welcher Mannschaft, welcher Trainingsgruppe oder welchem Verein er gehört, wann er entstand und ob du ihn gelesen hast. Den Text bildet der Server erst beim Öffnen aus den aktuellen Daten.
 - **Nur du siehst deine Einträge.** Weder dein Verein noch die Mannschaftsführung sieht, was dir angezeigt wurde oder was du gelesen hast. Das regelt der Server (Row Level Security).
-- **Keine Namen, keine Beträge:** In den Texten stehen Mannschaft, Gegner, Zeit, Ort und deine Position, nie der Name eines Mitglieds, und bei der Mannschaftskasse kein Betrag.
+- **Keine Namen, keine Beträge:** In den Texten stehen Verein, Mannschaft, Gruppe, Gegner, Zeit, Ort und deine Position, nie der Name eines Mitglieds, und bei der Mannschaftskasse kein Betrag.
+- **Beitrittsanfragen:** Möchte jemand in den Verein, erfährt das die Vereinsleitung, bei Gästen einer Trainingsgruppe deren Verwaltung. Der Eintrag nennt nur, wie viele Personen warten. Wer das ist, steht erst in der Liste der Mitglieder oder der Gruppe. Wirst du aufgenommen, bekommst du Bescheid. Bei einer Ablehnung schickt Courtfunk dir nichts.
 - **Neue Gesuche** der Spielsuche erscheinen dort nur, wenn du das einschaltest. Meldungen und Absagen zu deinen eigenen Spielen sind voreingestellt an.
 - **Löschen:** 60 Tage nach der letzten Meldung löscht der Server einen Eintrag automatisch (Abschnitt 9).
 
@@ -296,7 +304,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Nur mit deiner Erlaubnis.** Courtfunk erklärt kurz, worum es geht, dann fragt dein Handy (Android bis Version 12 fragt nicht selbst, dort gilt dein Ja in Courtfunk). Du kannst Mitteilungen jederzeit abschalten, ganz oder je Bereich: in der App unter Profil → Mitteilungen oder in den Einstellungen deines Handys. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO).
 - **Auf dem iPhone dient Apple nur als Zustelldienst** (Apple Push Notification Service). Apple sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl am App-Symbol und eine zufällige Kennung des Eintrags. Ist dein iPhone nicht erreichbar, hält Apple die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Google bekommt vom iPhone nichts.
 - **Auf Android dient Google nur als Zustelldienst** (Firebase Cloud Messaging). Google sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl der ungelesenen Einträge, den Bereich (z. B. „Training“) und eine zufällige Kennung des Eintrags. Ist dein Handy nicht erreichbar, hält Google die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Damit die Zustellung klappt, vergibt Google eine zufällige Kennung für die installierte App und erhält technische Angaben wie Gerätemodell, Android-Version und App-Version. Das alles beginnt erst, wenn du Mitteilungen einschaltest. Weitere Dienste von Google oder Firebase nutzt Courtfunk nicht, insbesondere keine Auswertung (Analytics) und keine Werbe-ID. Auf Handys ohne Google-Dienste gibt es keine Mitteilungen.
-- **Keine Klarnamen.** Courtfunk schreibt in Mitteilungen höchstens Mannschaft, Gegner, Gruppe, Ort, Platz, Zeit, deine Position und den Titel eines Chat-Themas. Weil ihr Orte, Gruppennamen und Titel selbst eintippt, prüft der Server jeden Text vor dem Versand auf Namen aus dem Verein. Findet er einen, kommt die Mitteilung mit neutralem Text („Training verlegt – Mehr dazu in Courtfunk“). Nicht erkennen kann diese Prüfung Namen, die der Verein nicht als Mitglied, Gast oder Kaderplatz führt, Spitznamen und einzelne Namensteile, die sehr kurz oder zugleich ein gewöhnliches Wort sind (z. B. „Schwarz“).
+- **Keine Klarnamen.** Courtfunk schreibt in Mitteilungen höchstens Verein, Mannschaft, Gegner, Gruppe, Ort, Platz, Zeit, deine Position, den Titel eines Chat-Themas, die Zahl offener Beitrittsanfragen und den Grund einer Platzsperre (z. B. „Platzpflege“, nie den eingetippten Text dazu). Der **Name des Vereins** steht zum Beispiel darin, wenn er dich aufgenommen hat. Auch ihn sieht dann Apple oder Google. Weil ihr Vereinsnamen, Orte, Gruppennamen und Titel selbst eintippt, prüft der Server jeden Text vor dem Versand auf Namen aus dem Verein. Findet er einen, kommt die Mitteilung mit neutralem Text („Training verlegt – Mehr dazu in Courtfunk“). Nicht erkennen kann diese Prüfung Namen, die der Verein nicht als Mitglied, Gast oder Kaderplatz führt, Spitznamen und einzelne Namensteile, die sehr kurz oder zugleich ein gewöhnliches Wort sind (z. B. „Schwarz“).
 - **Was Courtfunk speichert:** je Gerät den **Geräteschlüssel (Token)**, die Plattform, die App-Variante, bei Apple den Zustellweg und wann das Gerät angemeldet und zuletzt gesehen wurde; dazu deine Schalter und je Eintrag, ob und wann er verschickt wurde. Keinen Gerätenamen und keine Werbe-ID.
 - **Nachts ist Ruhe:** Zwischen 22 und 7 Uhr verschickt Courtfunk nichts, außer einer Testmitteilung, die du selbst auslöst.
 - **Löschen:** Beim Abmelden und beim Löschen des Kontos wird der Geräteschlüssel gelöscht (Abschnitt 9).
@@ -333,6 +341,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Turnier-Webseite:** Der Link zeigt vier Wochen nach dem letzten Turniertag nichts mehr, wenn ihn die Turnierleitung nicht wieder einschaltet. Der Schlüssel wird gelöscht, wenn sie ihn abschaltet oder erneuert, spätestens mit dem Turnier. Deine Zustimmung zum Namen wird mit deiner Teilnahme gelöscht.
 - **Spielsuche:** Gesuche und Meldungen werden sieben Tage nach dem Termin automatisch gelöscht (täglich).
 - **Platzbuchungen** werden vier Wochen nach dem Spiel mit allen Namen automatisch gelöscht, abgesagte am Tag nach dem Termin (täglich).
+- **Platzsperren** werden vier Wochen nach ihrem Ende automatisch gelöscht (täglich).
 - **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
 - **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.

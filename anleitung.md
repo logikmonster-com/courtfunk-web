@@ -64,7 +64,7 @@ Für jede Mannschaft eine **Mannschaftsführung** bestimmen: Sie macht Aufstellu
 
 ## 4. Mitglieder einladen und bestätigen {#einladen}
 
-Im Reiter **Verein** steht unter **„Vereinsleitung“** der **Einladungscode** mit QR-Code. Über **„Teilen“** schickst du ihn in die WhatsApp-Gruppe. Wer beitritt, wartet auf deine Bestätigung im selben Reiter unter **Mitglieder** – erst dann sieht die Person Mannschaften und Spieltage. Ist ein Code in falsche Hände geraten: **„Neuen Code erzeugen“**, der alte gilt dann nicht mehr.
+Im Reiter **Verein** steht unter **„Vereinsleitung“** der **Einladungscode** mit QR-Code. Über **„Teilen“** schickst du ihn in die WhatsApp-Gruppe. Wer beitritt, wartet auf deine Bestätigung im selben Reiter unter **Mitglieder** – erst dann sieht die Person Mannschaften und Spieltage. Möchte jemand dazu, bekommt die ganze Vereinsleitung Bescheid: unter „Neues“ und, wenn erlaubt, als Mitteilung aufs Handy. Solange jemand wartet, steht die Zahl auch auf dem Start und bei „Mitglieder“. Nach dem Bestätigen erfährt die Person, dass sie dabei ist. Ist ein Code in falsche Hände geraten: **„Neuen Code erzeugen“**, der alte gilt dann nicht mehr.
 
 <p class="bilder">
 <img src="/assets/anleitung/anleitung-5-einladen.png" alt="Reiter „Verein“ mit Einladungscode und QR-Code" width="414" height="900" loading="lazy">
@@ -89,6 +89,15 @@ Mitglieder sagen am Spieltag zu oder ab, die Mannschaftsführung stellt auf. Wä
 </p>
 
 **Plätze buchen:** Unter **Verein → Plätze und Buchungsregeln** trägst du als Vereinsleitung eure Plätze ein und legst fest, wie lange, wie weit im Voraus und wie oft gebucht werden darf. Sinnvolle Vorgaben stehen schon da. Sobald ein Platz eingetragen ist, sehen alle Mitglieder **Verein → Platz buchen**: freie Zeit antippen, Mitspieler auswählen, fertig. Ob im Plan Namen stehen, entscheidest du in den Regeln; ist jemand aus der Jugend dabei, steht dort für andere immer nur „belegt“.
+
+**Plätze sperren:** Heimspiele auf eurer Anlage sperren ihre Plätze von selbst. Beim Verlegen oder Absagen zieht die Sperre mit. Erkennt Courtfunk den Ort nicht, sperrt es nichts, und die Mannschaftsführung sieht das am Spieltag.
+
+- **Wie viele Plätze** eine Mannschaft braucht und wie lange, stellst du an der Mannschaft ein. Vorgegeben sind 3 Plätze für 6 Stunden bei 6er-Mannschaften und 2 Plätze für 5 Stunden bei 4er-Mannschaften. Für einen einzelnen Spieltag kann die Mannschaftsführung das ändern.
+- **Turnier, Platzpflege oder Regen:** Unter **Verein → Plätze und Buchungsregeln → Plätze sperren** sperrst du einzelne oder alle Plätze, einmal, jeden Tag oder jede Woche.
+- **Schon angelegte Heimspiele** übernimmst du einmal auf derselben Seite mit **„Plätze dafür sperren“**.
+- **Training:** Schalte bei einer Gruppe **„Darf Plätze sperren“** ein, dann wählt ihre Verwaltung die Plätze selbst.
+
+Entfallen dadurch Buchungen, zeigt Courtfunk dir vorher, welche. Alle Eingetragenen bekommen Bescheid mit dem Grund.
 
 ## 7. Feedback geben {#feedback}
 
