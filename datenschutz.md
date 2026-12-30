@@ -50,7 +50,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | LK (Leistungsklasse), freiwillig | Meldereihenfolge, Aufstellung | Mitglieder deiner Vereine |
 | ID-Nummer des DTB, freiwillig | eindeutige Zuordnung im Kader; wird nicht geprüft und nirgendwo abgefragt | Mitglieder deiner Vereine |
 | Profilbild, freiwillig | damit dein Team dich leichter erkennt (siehe unten) | nur bestätigte Mitglieder deiner Vereine – **nie** beim Teilen oder auf der Webseite |
-| Zustimmung zu den [Nutzungsregeln](/nutzungsregeln/): Version und Zeitpunkt | Schreiben in Chat, Live-Ticker, Spielsuche und Veranstaltungen (siehe unten) | nur du (und der Betrieb) |
+| Zustimmung zu den [Nutzungsregeln](/nutzungsregeln/): Version und Zeitpunkt | Schreiben in Chat, Live-Ticker, Spielsuche, Veranstaltungen und Ortsliste (siehe unten) | nur du (und der Betrieb) |
 | Zeitpunkte von Anmeldung und letzter Änderung | Betrieb, Fehlersuche | Betrieb |
 
 **Profilbild:** Ob du ein Foto hochlädst, entscheidest du. Du schneidest es in der App zu; gespeichert wird nur ein kleines, quadratisches Bild (256 × 256 Pixel) – **ohne Metadaten** wie Aufnahmeort, Datum oder Kamera. Es liegt bei Supabase in Frankfurt in einem **nicht öffentlichen** Speicher. Abrufen können es nur du und Personen, die mit dir in einem Verein **beide bestätigt** sind; der Server prüft das bei jedem Abruf. Wer noch auf Bestätigung wartet, ein anderer Verein, geteilte Ergebnis-Bilder, -Texte und -Links (Abschnitt 7) und diese Webseite zeigen es nie. Die App hält geladene Fotos nur im Arbeitsspeicher und vergisst sie beim Abmelden. Du kannst das Foto jederzeit ändern oder entfernen (Profil → Profilbild); beim Ändern wird das alte gelöscht. Platzhalter und Kinder ohne eigenes Konto haben kein Profilbild.
@@ -60,6 +60,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | Daten | Wofür |
 |---|---|
 | Verein: Name, Kürzel, Ort, Webseite, Farben, Logo, Einladungscode | Darstellung, Beitritt |
+| **Orte:** Name, Straße, PLZ und Ort von Anlagen und Hallen, die Vereinsleitung oder Mannschaftsführung einträgt, und welche davon die Heimanlage ist | Orte bei Terminen antippen statt abtippen, Adresse am Spieltag. Orte aus privaten Trainings kommen nie von selbst in die Liste |
 | Mitgliedschaft: Rolle (Vereinsleitung/Mitglied), Status (wartet/bestätigt) | Zugriff auf die Vereinsdaten |
 | Mannschaften: Name, Saison, Liga, Spielformat | Organisation |
 | Kader: Meldeposition, Rolle (Mannschaftsführung/Spieler:in) | Organisation |
@@ -135,7 +136,7 @@ Im Chat besprecht ihr Themen, zum Beispiel „Fahrgemeinschaft“. Es gibt nur T
 ### Nutzungsregeln und Wortfilter {#regeln}
 
 - **Nutzungsregeln:** Bevor du zum ersten Mal im Chat, im Live-Ticker, in der Spielsuche oder bei Veranstaltungen schreibst, stimmst du den [Nutzungsregeln](/nutzungsregeln/) zu. Courtfunk speichert dazu dein Konto, die Version der Regeln und den Zeitpunkt. Das gilt für alle deine Vereine. Bei einer neuen Version fragt die App noch einmal. Lesen kannst du ohne Zustimmung.
-- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat, ein Ticker-Text, Ort und Text eines Gesuchs oder ein Text einer Veranstaltung gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
+- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat, ein Ticker-Text, Ort und Text eines Gesuchs, ein Text einer Veranstaltung oder ein Ort der Ortsliste gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
 
 ### Neues und Erinnerungen {#neues}
 
@@ -219,7 +220,7 @@ Unter „Mein Tennis“ kannst du dir **private Trainings** eintragen (z. B. „
 - Courtfunk nutzt **keine Cookies**, keine Werbe-ID, keine Analyse- oder Absturzberichts-Werkzeuge und keine Standortdaten.
 - **Kamera:** nur, wenn du einen QR-Code zum Beitritt scannst (das Bild wird auf dem Gerät ausgewertet und nicht gespeichert oder übertragen) oder selbst ein Profilbild aufnimmst (übertragen wird nur der zugeschnittene Ausschnitt).
 - **Fotos/Dateien:** nur, wenn du ein Profilbild oder die Vereinsleitung ein Logo auswählt. Übertragen wird nur dieses eine Bild (beim Profilbild nur der zugeschnittene, verkleinerte Ausschnitt ohne Metadaten).
-- **Ort in der Karten-App:** Tippst du bei einem Training oder privaten Training auf den Ort, öffnet Courtfunk ihn in einer Karten-App. Weitergegeben wird dabei **nur der Text des Orts** (z. B. „Halle Süd, Platz 3“): auf dem **iPhone an Apple Karten**, unter **Android an die Karten-App**, die du auswählst oder als Standard eingestellt hast, und im **Browser an die Suche von OpenStreetMap**. Gibt es keine passende App, öffnet sich OpenStreetMap im Browser. OpenStreetMap sieht dabei wie jede Webseite deine IP-Adresse (siehe [Datenschutzerklärung der OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Das passiert **nur auf deinen Tipp**. Courtfunk selbst sendet nichts an diese Dienste und bekommt keinen Standort zurück.
+- **Ort in der Karten-App:** Tippst du bei einem Termin (z. B. Spieltag oder Training) oder in der Ortsliste auf den Ort, öffnet Courtfunk ihn in einer Karten-App. Weitergegeben wird dabei **nur die Adresse** oder, wenn keine eingetragen ist, der Text des Orts (z. B. „Halle Süd, Platz 3“): auf dem **iPhone an Apple Karten**, unter **Android an die Karten-App**, die du auswählst oder als Standard eingestellt hast, und im **Browser an die Suche von OpenStreetMap**. Gibt es keine passende App, öffnet sich OpenStreetMap im Browser. OpenStreetMap sieht dabei wie jede Webseite deine IP-Adresse (siehe [Datenschutzerklärung der OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Das passiert **nur auf deinen Tipp**. Courtfunk selbst sendet nichts an diese Dienste und bekommt keinen Standort zurück.
 
 ## 4. Dienstleister {#dienstleister}
 
@@ -233,7 +234,7 @@ Unter „Mein Tennis“ kannst du dir **private Trainings** eintragen (z. B. „
 
 Mit Supabase und Host Europe bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Supabase Inc. hat seinen Sitz in den USA. Die Daten liegen in Frankfurt; ein Zugriff aus den USA (z. B. durch den Support von Supabase) ist dennoch nicht vollständig auszuschließen. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission im Vertrag mit Supabase.
 
-Die **Karten-Apps** (Apple Karten, die Karten-App unter Android, OpenStreetMap) sind keine Dienstleister von Courtfunk. Sie öffnen sich nur, wenn du auf einen Ort tippst, und bekommen dann nur den Text des Orts (Abschnitt 3, „Auf deinem Gerät“).
+Die **Karten-Apps** (Apple Karten, die Karten-App unter Android, OpenStreetMap) sind keine Dienstleister von Courtfunk. Sie öffnen sich nur, wenn du auf einen Ort tippst, und bekommen dann nur die Adresse oder den Text des Orts (Abschnitt 3, „Auf deinem Gerät“).
 
 ## 5. Anmeldung per E-Mail-Code {#anmeldung}
 

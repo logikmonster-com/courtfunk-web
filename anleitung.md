@@ -79,6 +79,8 @@ Bei Jugendlichen hat oft nicht das Kind die App, sondern Mama oder Papa. Dafür 
 
 ## 6. Spieltag: Zusagen, Aufstellung, Live-Stand, Teilen {#spieltag}
 
+Trag zuerst unter **Verein → Orte** eure Heimanlage mit Adresse ein. Sie steht dann bei allen Heimspielen, und ein Tipp darauf öffnet die Karten-App. Auch andere Anlagen und Hallen lassen sich dort eintragen und bei jedem Termin antippen. Das können Vereinsleitung und Mannschaftsführung.
+
 Mitglieder sagen am Spieltag zu oder ab, die Mannschaftsführung stellt auf. Während des Spiels trägt ein:e Spieler:in am Platz den Stand ein, alle anderen sehen ihn sofort. Mit **„Teilen“** geht das Ergebnis als Bild, Text oder Link in die Gruppe – den Link kann jede:r öffnen, auch ohne Courtfunk. Namen erscheinen dabei nur so, wie es auf der Mannschaftsseite eingestellt ist (z. B. nur Initialen).
 
 <p class="bilder">
