@@ -1,0 +1,241 @@
+/* Courtfunk – Admin-Seite (courtfunk#205). Kopf und Grundstile kommen aus
+   monsterform.css und style.css; hier nur, was es dort nicht gibt. Keine festen
+   Farben, keine Pixel außer 1-px-Linien. */
+
+.kopf,
+main {
+  max-width: 64rem;
+}
+main.schmal {
+  max-width: calc(var(--inhalt-breite) + 2 * var(--rand));
+}
+h1:focus {
+  outline: none;
+}
+
+.knopf-leise {
+  min-height: 2.75rem;
+  padding: var(--abstand-xs) var(--abstand-m);
+  border: 1px solid var(--linie);
+  border-radius: 99rem;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--schrift-hinweis);
+  font-weight: var(--schrift-knopf-gewicht);
+  line-height: 1.2;
+  cursor: pointer;
+}
+[aria-busy="true"] .knopf {
+  opacity: 0.6;
+}
+
+/* ── Formulare ────────────────────────────────────────────────────────── */
+
+form .knopf {
+  width: 100%;
+  margin-top: var(--abstand-m);
+}
+form .knopf + .knopf-leise {
+  width: 100%;
+  margin-top: var(--abstand-xs);
+}
+.feld {
+  display: block;
+  margin-top: var(--abstand-m);
+}
+.feld-name {
+  display: block;
+  margin-bottom: var(--abstand-xxs);
+  padding: 0;
+  font-weight: var(--schrift-knopf-gewicht);
+}
+.feld input,
+.feld textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tippflaeche);
+  padding: var(--abstand-s);
+  border: 1px solid var(--leise);
+  border-radius: var(--rundung-klein);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  appearance: none;
+}
+.feld textarea {
+  resize: vertical;
+}
+.feld .hinweis {
+  display: block;
+  margin-top: var(--abstand-xxs);
+}
+.meldung {
+  margin: var(--abstand-s) 0;
+  font-weight: var(--schrift-knopf-gewicht);
+}
+.meldung:empty {
+  margin: 0;
+}
+
+/* ── Zahlen und Liste ─────────────────────────────────────────────────── */
+
+.zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+  gap: var(--abstand-s);
+  margin: 0 0 var(--abstand-l);
+}
+.zahlen div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: var(--abstand-m);
+  border: 1px solid var(--schleier-rand);
+  border-radius: var(--rundung-flaeche);
+  background: var(--schleier);
+}
+.zahlen dt {
+  color: var(--leise);
+  font-size: var(--schrift-hinweis);
+  font-weight: var(--schrift-hinweis-gewicht);
+  line-height: var(--schrift-hinweis-zeile);
+}
+.zahlen dd {
+  margin: 0;
+  font-size: var(--schrift-frage);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.vereine {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vereine li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--abstand-xs) var(--abstand-m);
+  align-items: center;
+  margin: 0;
+  padding: var(--abstand-m) 0;
+  border-top: 1px solid var(--linie);
+}
+.wer {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wer h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.wer p {
+  margin: 0;
+}
+.wer .notiz {
+  margin-top: var(--abstand-xxs);
+  font-size: var(--schrift-hinweis);
+  white-space: pre-line;
+}
+.wie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-xxs) var(--abstand-s);
+  align-items: center;
+}
+.marke-status {
+  padding: 0.125rem var(--abstand-s);
+  border: 1px solid var(--leise);
+  border-radius: 99rem;
+  font-size: var(--schrift-hinweis);
+  font-weight: var(--schrift-knopf-gewicht);
+}
+.marke-status.paying,
+.marke-status.free {
+  border-color: var(--akzent-text);
+  color: var(--akzent-text);
+}
+.marke-status.expired {
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+@media (min-width: 45rem) {
+  .vereine li {
+    grid-template-columns: 1fr 22rem auto;
+  }
+  .wer {
+    grid-column: auto;
+  }
+}
+
+/* ── Ändern ───────────────────────────────────────────────────────────── */
+
+dialog {
+  width: min(32rem, 100% - 2 * var(--abstand-m));
+  max-height: calc(100% - 2 * var(--abstand-m));
+  padding: var(--abstand-l);
+  border: 1px solid var(--linie);
+  border-radius: var(--rundung-flaeche);
+  background: var(--grund);
+  color: var(--text);
+  overflow: auto;
+}
+dialog::backdrop {
+  background: var(--leiste);
+  opacity: 0.8;
+}
+dialog h2 {
+  margin: 0 0 var(--abstand-m);
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wahl {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-s);
+  min-height: var(--sichtbar-mindestens);
+}
+.wahl input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--akzent);
+}
+.schnell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-xs);
+  margin-top: var(--abstand-xs);
+}
+.verlauf {
+  margin-top: var(--abstand-m);
+}
+.verlauf summary {
+  min-height: var(--sichtbar-mindestens);
+  align-content: center;
+  font-weight: var(--schrift-knopf-gewicht);
+  cursor: pointer;
+}
+.verlauf ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.verlauf li {
+  margin: 0;
+  padding: var(--abstand-xs) 0;
+  border-top: 1px solid var(--linie);
+}
+.verlauf li span {
+  display: block;
+}

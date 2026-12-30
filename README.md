@@ -54,3 +54,16 @@ Lokal prüfen:
 
 - `tests/turnier.html`: Tabellen (auch bei Gleichstand), Turnierbaum und Korkenzieher gegen die Testfälle der App, Ergebnis „Alle Prüfungen ok“.
 - `tests/turnier-vorschau.html#t0…` bis `#t8…` (jeweils `t`, eine Ziffer und 31 Nullen): 0 Anmeldung, 1 Gruppen, 2 Endrunde, 3 Endrunde fertig, 4 Turnierbaum mit 21, 5 Turnierbaum fertig, 6 Korkenzieher, 7 ungültiger Link, 8 Turnierbaum, der sich beim Aktualisieren ändert.
+
+## Admin-Seite `/betreiber/` (courtfunk#205)
+
+Nur für den Betreiber: alle Vereine mit Status (Testphase, zahlend, lebenslang kostenlos, abgelaufen), Ende der Testphase, Notiz und Verlauf. `betreiber/index.html` (prod) und `betreiber/dev/index.html` (dev) mit `assets/betreiber.js` und `assets/betreiber.css`. Die Seite ist nirgends verlinkt und bittet Suchmaschinen, sie nicht aufzunehmen. **Das ist kein Schutz:** Wer etwas sehen oder ändern darf, prüft nur der Server bei jedem Aufruf. Freischalten geht nur in Supabase, Anleitung in der README des courtfunk-Repos („Admin-Seite mit Vereinsstatus“).
+
+- **Anmeldung** mit dem normalen Konto und E-Mail-Code, ohne neue Konten anzulegen. Der Zugang liegt höchstens eine Stunde und nur im offenen Tab (`sessionStorage`). Die Web-App unter `/app/` nutzt einen anderen Speicher, Abmelden beendet nur diese eine Sitzung.
+- **Texte** vom Server (Vereinsnamen, Notizen) nur mit `textContent` einsetzen, nie als HTML. Keine fremden Bibliotheken.
+- **Reihenfolge beim Veröffentlichen:** erst die Migration `20270112100000_vereinsstatus.sql` auf prod, dann die Seite.
+
+Lokal prüfen:
+
+- `tests/betreiber.html`: Anmeldung, Liste, Ändern und Abmelden mit erfundenen Daten, Ergebnis „Alle Prüfungen ok“.
+- `tests/betreiber-vorschau.html`: die Seite ohne Server (Code `123456`), mit `#liste` gleich angemeldet, dazu `#kein-zugang`, `#leer` und `#offline`.
