@@ -88,6 +88,8 @@ Mitglieder sagen am Spieltag zu oder ab, die Mannschaftsführung stellt auf. Wä
 <img src="/assets/anleitung/anleitung-8-feedback.png" alt="Profil mit „Feedback geben“" width="414" height="900" loading="lazy">
 </p>
 
+**Plätze buchen:** Unter **Verein → Plätze und Buchungsregeln** trägst du als Vereinsleitung eure Plätze ein und legst fest, wie lange, wie weit im Voraus und wie oft gebucht werden darf. Sinnvolle Vorgaben stehen schon da. Sobald ein Platz eingetragen ist, sehen alle Mitglieder **Verein → Platz buchen**: freie Zeit antippen, Mitspieler auswählen, fertig. Ob im Plan Namen stehen, entscheidest du in den Regeln; ist jemand aus der Jugend dabei, steht dort für andere immer nur „belegt“.
+
 ## 7. Feedback geben {#feedback}
 
 Im **Profil** öffnet **„Feedback geben“** eine Mail an uns. Darin stehen nur die App-Version und das Gerät (z. B. „iOS 26.1“) – keine Namen, keine Vereinsdaten. Auf dem iPhone geht auch: Screenshot machen → **„Beta-Feedback senden“** in TestFlight.
