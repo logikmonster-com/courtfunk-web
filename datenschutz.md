@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 26. Dezember 2026
+Stand: 30. Dezember 2026
 
 <div class="flaeche" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -34,7 +34,7 @@ Dabei gibt es zwei Rollen:
 | Wofür | Verantwortlich | Rolle von Courtfunk |
 |---|---|---|
 | **Dein Konto:** Anmeldung, E-Mail-Adresse, Konto löschen, Support-Anfragen, diese Webseite, deine **privaten Trainings** („Mein Tennis“) | Courtfunk (Christian Bormann) | Verantwortlicher (Art. 4 Nr. 7 DSGVO) |
-| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, Essenslisten, **Vereinsturniere**, **Veranstaltungen**, **Spielsuche**, **Chat**, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
+| **Vereinsdaten:** Mitgliedschaft, Mannschaften, Kader, Spieltage, Zu- und Absagen, Aufstellungen, Ergebnisse, Essenslisten, **Vereinsturniere**, **Veranstaltungen**, **Spielsuche**, **Platzbuchungen**, **Chat**, **Mannschaftskassen**, **Trainingsgruppen** mit Terminen, Einteilung und Kosten – auch die Teilnahme von **Gästen** | **dein Verein** (bei Gästen: der Verein, zu dem die Gruppe gehört) | Auftragsverarbeiter (Art. 28 DSGVO) – Courtfunk verarbeitet diese Daten nur im Auftrag und nach Weisung des Vereins |
 
 Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarbeitung](/avv/)**. Ihn schließt, wer den Verein vertritt (Vorstand oder mit Vollmacht), beim Anlegen des Vereins direkt in der App ab; bestehende Vereine stimmen beim nächsten Öffnen nach. Den Nachweis sieht die Vereinsleitung in der App. Fragen zu den Vereinsdaten (z. B. wer im Kader steht) richtest du am besten an deinen Verein; wir helfen und leiten Anfragen weiter.
 
@@ -50,7 +50,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | LK (Leistungsklasse), freiwillig | Meldereihenfolge, Aufstellung | Mitglieder deiner Vereine |
 | ID-Nummer des DTB, freiwillig | eindeutige Zuordnung im Kader; wird nicht geprüft und nirgendwo abgefragt | Mitglieder deiner Vereine |
 | Profilbild, freiwillig | damit dein Team dich leichter erkennt (siehe unten) | nur bestätigte Mitglieder deiner Vereine – **nie** beim Teilen oder auf der Webseite |
-| Zustimmung zu den [Nutzungsregeln](/nutzungsregeln/): Version und Zeitpunkt | Schreiben in Chat, Live-Ticker, Spielsuche, Veranstaltungen und Ortsliste (siehe unten) | nur du (und der Betrieb) |
+| Zustimmung zu den [Nutzungsregeln](/nutzungsregeln/): Version und Zeitpunkt | Schreiben in Chat, Live-Ticker, Spielsuche, Veranstaltungen, Orte und Plätze (siehe unten) | nur du (und der Betrieb) |
 | Zeitpunkte von Anmeldung und letzter Änderung | Betrieb, Fehlersuche | Betrieb |
 
 **Profilbild:** Ob du ein Foto hochlädst, entscheidest du. Du schneidest es in der App zu; gespeichert wird nur ein kleines, quadratisches Bild (256 × 256 Pixel) – **ohne Metadaten** wie Aufnahmeort, Datum oder Kamera. Es liegt bei Supabase in Frankfurt in einem **nicht öffentlichen** Speicher. Abrufen können es nur du und Personen, die mit dir in einem Verein **beide bestätigt** sind; der Server prüft das bei jedem Abruf. Wer noch auf Bestätigung wartet, ein anderer Verein, geteilte Ergebnis-Bilder, -Texte und -Links (Abschnitt 7) und diese Webseite zeigen es nie. Die App hält geladene Fotos nur im Arbeitsspeicher und vergisst sie beim Abmelden. Du kannst das Foto jederzeit ändern oder entfernen (Profil → Profilbild); beim Ändern wird das alte gelöscht. Platzhalter und Kinder ohne eigenes Konto haben kein Profilbild.
@@ -61,6 +61,8 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 |---|---|
 | Verein: Name, Kürzel, Ort, Webseite, Farben, Logo, Einladungscode | Darstellung, Beitritt |
 | **Orte:** Name, Straße, PLZ und Ort von Anlagen und Hallen, die Vereinsleitung oder Mannschaftsführung einträgt, und welche davon die Heimanlage ist | Orte bei Terminen antippen statt abtippen, Adresse am Spieltag. Orte aus privaten Trainings kommen nie von selbst in die Liste |
+| **Plätze und Buchungsregeln:** Name, Anlage, Belag, Licht, Öffnungszeit und Saison der Plätze; wie lange, wie weit im Voraus und wie oft gebucht werden darf | Plätze eintragen und buchen; keine Angaben zu Personen |
+| **Platzbuchungen:** Platz, Beginn und Ende, Einzel oder Doppel, wer spielt, wie viele Gäste (ohne Namen), bis wann abgesagt werden kann | Tagesplan der Plätze, faire Verteilung (siehe unten) |
 | Mitgliedschaft: Rolle (Vereinsleitung/Mitglied), Status (wartet/bestätigt) | Zugriff auf die Vereinsdaten |
 | Mannschaften: Name, Saison, Liga, Spielformat | Organisation |
 | Kader: Meldeposition, Rolle (Mannschaftsführung/Spieler:in) | Organisation |
@@ -117,6 +119,16 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 - **Entfernen:** Die Vereinsleitung kann ein offenes Gesuch entfernen. Ort und Text werden dabei gelöscht.
 - **Löschen:** Sieben Tage nach dem Termin löscht der Server das Gesuch mit allen Meldungen. Deine Meldung kannst du bis zum Beginn selbst zurückziehen.
 
+**Platzbuchungen:** Mitglieder buchen freie Zeiten im Tagesplan und tragen ein, wer mitspielt. Kinder ohne eigenes Konto buchen ihre Eltern.
+
+- **Sehen:** Wann ein Platz belegt ist, sehen alle bestätigten Mitglieder des Vereins. Ob dort auch die Namen stehen, legt die Vereinsleitung in den Buchungsregeln fest. Schaltet sie die Namen aus, steht für andere Mitglieder nur „belegt“; die Eingetragenen, die Eltern eingetragener Kinder ohne eigenes Konto und die Vereinsleitung sehen die Namen weiter.
+- **Jugend:** Ist jemand aus einer Jugendmannschaft dabei, sehen die Namen nur die Eingetragenen und die Eltern eingetragener Kinder ohne eigenes Konto. Für alle anderen, auch für die Vereinsleitung, steht dort „belegt“. Das setzt der Server durch.
+- **Gäste** werden nur gezählt. Ihren Namen fragt Courtfunk nicht.
+- **Grenzen:** Damit alle zum Spielen kommen, zählt der Server deine offenen Buchungen, auch die, in denen dich andere eintragen. Ist deine Grenze erreicht, erfährt das, wer mit dir buchen will, mit der Zahl deiner offenen Buchungen, aber nicht, wann du spielst.
+- **Bescheid:** Trägt dich jemand ein oder sagt ab, steht das unter „Neues“, ohne Namen.
+- **Absagen** können alle Eingetragenen, für Kinder ohne eigenes Konto ihre Eltern, und die Vereinsleitung.
+- **Löschen:** Vier Wochen nach dem Spiel löscht der Server die Buchung mit allen Namen, eine abgesagte am Tag nach dem Termin.
+
 Eigene Ticker-Texte kann die Verfasser:in jederzeit löschen, Mannschaftsführung und Vereinsleitung ebenso. Wer sein Konto löscht, nimmt seine Ticker-Texte mit.
 
 Diese Daten sieht **nur, wer im selben Verein bestätigt ist**. Das regelt der Server selbst (Row Level Security), nicht nur die App: Ein anderer Verein sieht nichts davon. Wer noch auf Bestätigung wartet, sieht nur den Vereinsnamen und das Logo. Für den Chat, für Mannschaftskassen und Trainingsgruppen gelten engere Regeln (nächste Abschnitte). Auch die Liste **„Essen und Mitbringen“** sieht nur die Mannschaft – Kader, Mannschaftsführung und die Eltern ihrer Kinder –, nicht der übrige Verein und auch nicht die Vereinsleitung, wenn sie nicht zur Mannschaft gehört. Bitte schreibt dort keine Angaben zur Gesundheit (z. B. Allergien) einzelner Personen hinein.
@@ -136,13 +148,13 @@ Im Chat besprecht ihr Themen, zum Beispiel „Fahrgemeinschaft“. Es gibt nur T
 ### Nutzungsregeln und Wortfilter {#regeln}
 
 - **Nutzungsregeln:** Bevor du zum ersten Mal im Chat, im Live-Ticker, in der Spielsuche oder bei Veranstaltungen schreibst, stimmst du den [Nutzungsregeln](/nutzungsregeln/) zu. Courtfunk speichert dazu dein Konto, die Version der Regeln und den Zeitpunkt. Das gilt für alle deine Vereine. Bei einer neuen Version fragt die App noch einmal. Lesen kannst du ohne Zustimmung.
-- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat, ein Ticker-Text, Ort und Text eines Gesuchs, ein Text einer Veranstaltung oder ein Ort der Ortsliste gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
+- **Wortfilter:** Bevor ein Titel oder Beitrag im Chat, ein Ticker-Text, Ort und Text eines Gesuchs, ein Text einer Veranstaltung, ein Ort der Ortsliste oder der Name eines Platzes gespeichert wird, vergleicht der Server ihn mit einer kurzen Liste grober Beleidigungen. Bei einem Treffer wird der Text nicht gespeichert, und du kannst ihn anders formulieren. Der Treffer wird weder festgehalten noch jemandem gemeldet. Das geschieht auf unserem Server in Frankfurt, ohne weiteren Dienstleister und ohne künstliche Intelligenz.
 
 ### Neues und Erinnerungen {#neues}
 
 Unter der Glocke steht, was sich **für dich** geändert hat, zum Beispiel ein verlegter Spieltag, deine Aufstellung oder ein Training, das ausfällt. Dazu kommen Erinnerungen an deine Termine und an eine fehlende Zu- oder Absage.
 
-- **Gespeichert** wird je Person nur der Anlass, zu welchem Spieltag, Training, Gesuch, welcher Veranstaltung oder welcher Mannschaft er gehört, wann er entstand und ob du ihn gelesen hast. Den Text bildet der Server erst beim Öffnen aus den aktuellen Daten.
+- **Gespeichert** wird je Person nur der Anlass, zu welchem Spieltag, Training, Gesuch, welcher Veranstaltung, welcher Platzbuchung oder welcher Mannschaft er gehört, wann er entstand und ob du ihn gelesen hast. Den Text bildet der Server erst beim Öffnen aus den aktuellen Daten.
 - **Nur du siehst deine Einträge.** Weder dein Verein noch die Mannschaftsführung sieht, was dir angezeigt wurde oder was du gelesen hast. Das regelt der Server (Row Level Security).
 - **Keine Namen, keine Beträge:** In den Texten stehen Mannschaft, Gegner, Zeit, Ort und deine Position, nie der Name eines Mitglieds, und bei der Mannschaftskasse kein Betrag.
 - **Neue Gesuche** der Spielsuche erscheinen dort nur, wenn du das einschaltest. Meldungen und Absagen zu deinen eigenen Spielen sind voreingestellt an.
@@ -284,7 +296,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Nur mit deiner Erlaubnis.** Courtfunk erklärt kurz, worum es geht, dann fragt dein Handy (Android bis Version 12 fragt nicht selbst, dort gilt dein Ja in Courtfunk). Du kannst Mitteilungen jederzeit abschalten, ganz oder je Bereich: in der App unter Profil → Mitteilungen oder in den Einstellungen deines Handys. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO).
 - **Auf dem iPhone dient Apple nur als Zustelldienst** (Apple Push Notification Service). Apple sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl am App-Symbol und eine zufällige Kennung des Eintrags. Ist dein iPhone nicht erreichbar, hält Apple die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Google bekommt vom iPhone nichts.
 - **Auf Android dient Google nur als Zustelldienst** (Firebase Cloud Messaging). Google sieht dabei den Geräteschlüssel, den Text der Mitteilung, die Zahl der ungelesenen Einträge, den Bereich (z. B. „Training“) und eine zufällige Kennung des Eintrags. Ist dein Handy nicht erreichbar, hält Google die Mitteilung höchstens 24 Stunden zur Zustellung bereit. Damit die Zustellung klappt, vergibt Google eine zufällige Kennung für die installierte App und erhält technische Angaben wie Gerätemodell, Android-Version und App-Version. Das alles beginnt erst, wenn du Mitteilungen einschaltest. Weitere Dienste von Google oder Firebase nutzt Courtfunk nicht, insbesondere keine Auswertung (Analytics) und keine Werbe-ID. Auf Handys ohne Google-Dienste gibt es keine Mitteilungen.
-- **Keine Klarnamen.** Courtfunk schreibt in Mitteilungen höchstens Mannschaft, Gegner, Gruppe, Ort, Zeit, deine Position und den Titel eines Chat-Themas. Weil ihr Orte, Gruppennamen und Titel selbst eintippt, prüft der Server jeden Text vor dem Versand auf Namen aus dem Verein. Findet er einen, kommt die Mitteilung mit neutralem Text („Training verlegt – Mehr dazu in Courtfunk“). Nicht erkennen kann diese Prüfung Namen, die der Verein nicht als Mitglied, Gast oder Kaderplatz führt, Spitznamen und einzelne Namensteile, die sehr kurz oder zugleich ein gewöhnliches Wort sind (z. B. „Schwarz“).
+- **Keine Klarnamen.** Courtfunk schreibt in Mitteilungen höchstens Mannschaft, Gegner, Gruppe, Ort, Platz, Zeit, deine Position und den Titel eines Chat-Themas. Weil ihr Orte, Gruppennamen und Titel selbst eintippt, prüft der Server jeden Text vor dem Versand auf Namen aus dem Verein. Findet er einen, kommt die Mitteilung mit neutralem Text („Training verlegt – Mehr dazu in Courtfunk“). Nicht erkennen kann diese Prüfung Namen, die der Verein nicht als Mitglied, Gast oder Kaderplatz führt, Spitznamen und einzelne Namensteile, die sehr kurz oder zugleich ein gewöhnliches Wort sind (z. B. „Schwarz“).
 - **Was Courtfunk speichert:** je Gerät den **Geräteschlüssel (Token)**, die Plattform, die App-Variante, bei Apple den Zustellweg und wann das Gerät angemeldet und zuletzt gesehen wurde; dazu deine Schalter und je Eintrag, ob und wann er verschickt wurde. Keinen Gerätenamen und keine Werbe-ID.
 - **Nachts ist Ruhe:** Zwischen 22 und 7 Uhr verschickt Courtfunk nichts, außer einer Testmitteilung, die du selbst auslöst.
 - **Löschen:** Beim Abmelden und beim Löschen des Kontos wird der Geräteschlüssel gelöscht (Abschnitt 9).
@@ -300,6 +312,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
   - **Vereinsturniere:** Bevor Gruppen oder Paarungen feststehen, wird deine Anmeldung gelöscht. Danach bleiben die Ergebnisse stehen, aber **ohne deinen Namen**; auch deine LK im Turnier wird gelöscht.
   - **Veranstaltungen:** Deine Antworten werden gelöscht, und was du übernommen hast, wird wieder frei.
   - **Spielsuche:** Deine Meldungen und Zusagen werden gelöscht. Hast du selbst gesucht, fällt ein kommendes Spiel aus, und dein Name und dein Text werden entfernt; vergangene Gesuche stehen bis zur Löschung nach sieben Tagen ohne deinen Namen da.
+  - **Platzbuchungen:** Dein Name wird aus allen Buchungen gelöscht. Künftige Buchungen, in denen du stehst, sind damit abgesagt; die anderen bekommen Bescheid.
   - **Nutzungsregeln:** Deine Zustimmung wird gelöscht.
   - **Neues und Erinnerungen:** Alle deine Einträge werden gelöscht.
   - **Mitteilungen:** Deine Geräteschlüssel und deine Schalter werden gelöscht.
@@ -310,7 +323,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Mannschaftskasse:** Kassenwart und Mannschaftsführung können einzelne Einzahlungen und Ausgaben jederzeit löschen und eine Abrechnung zurückziehen, solange nichts davon erledigt ist, die Mannschaftsführung auch die ganze Kasse. Sonst bleibt sie, solange es die Mannschaft gibt; mit der Mannschaft wird sie gelöscht.
 - **Essen und Mitbringen:** Die Mannschaftsführung kann Zeilen und Vorlagen jederzeit löschen. Sonst bleibt die Liste, solange es den Spieltag gibt, und die Vorlagen, solange es die Mannschaft gibt.
 - **Zahlungsdaten des Kassenwarts** werden sofort gelöscht, wenn der Kassenwart sie entfernt, die Aufgabe abgibt (auch, wenn die Mannschaftsführung jemand anderen bestimmt), die Mannschaft oder den Verein verlässt oder sein Konto löscht. Hat jemand aus der Mannschaftsführung sie hinterlegt, gilt dasselbe, wenn er oder sie die Mannschaft nicht mehr führt oder ein anderer Kassenwart bestimmt wird. Spätestens **zwölf Monate nach dem Ende der Saison** löscht der Server sie automatisch (täglich); die Sommersaison endet am 30. September, die Wintersaison am 31. März.
-- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht. Aus den Trainingsgruppen dieses Vereins trittst du aus wie unten bei „Trainingsgruppe verlassen“. Teilnahmen als Gast sind davon nicht betroffen. Bei Veranstaltungen und in der Spielsuche dieses Vereins gilt dasselbe wie beim Löschen des Kontos.
+- **Verein verlassen:** Du fällst aus allen Kadern dieses Vereins; Verbindungen als Elternteil zu Kindern dieses Vereins werden gelöscht. Aus den Trainingsgruppen dieses Vereins trittst du aus wie unten bei „Trainingsgruppe verlassen“. Teilnahmen als Gast sind davon nicht betroffen. Bei Veranstaltungen, in der Spielsuche und bei Platzbuchungen dieses Vereins gilt dasselbe wie beim Löschen des Kontos.
 - **Trainingsgruppe verlassen** (oder von der Verwaltung entfernt werden, auch als Gast): Deine Zu- und Absagen zu **künftigen** Terminen werden gelöscht. Deine Teilnahme bleibt mit dem Datum des Austritts gespeichert, mit vergangenen Zusagen, Einteilungen, Regeln und Kostenanteilen. Das ist nötig, damit die Kosten der Gruppe nachvollziehbar bleiben. **Zwölf Monate nach dem Austritt** löscht der Server deine Teilnahme automatisch (täglich) samt Zusagen, Einteilungen und Regeln. Deine Kostenanteile bleiben dann ohne Namen stehen wie beim Löschen des Kontos. Kommst du vorher zurück, gilt wieder deine alte Teilnahme.
 - **Trainingsgruppe löschen** (Verwaltung): Alles zur Gruppe wird gelöscht – Termine, Zu- und Absagen, Teilnehmer:innen und Gäste, Anfragen, Gast-Code, Regeln, Einteilungen, Kosten und Anteile, Chat. Einzelne Termine und Kostenposten kann die Verwaltung auch einzeln löschen.
 - **Verein löschen** (Vereinsleitung): Alle Daten des Vereins – Mannschaften, Kader, Spieltage, Antworten, Mannschaftskassen, Trainingsgruppen samt Teilnahme von Gästen, Logo – werden gelöscht. Dazu gehören alle Chats. Private Trainings gehören nicht zum Verein und bleiben.
@@ -319,6 +332,7 @@ Wenn du es erlaubst, schickt Courtfunk dir das, was unter „Neues“ steht, auc
 - **Veranstaltungen:** Angaben, Antworten und die Liste „Wird gebraucht“ werden 30 Tage nach dem Ende automatisch gelöscht (täglich).
 - **Turnier-Webseite:** Der Link zeigt vier Wochen nach dem letzten Turniertag nichts mehr, wenn ihn die Turnierleitung nicht wieder einschaltet. Der Schlüssel wird gelöscht, wenn sie ihn abschaltet oder erneuert, spätestens mit dem Turnier. Deine Zustimmung zum Namen wird mit deiner Teilnahme gelöscht.
 - **Spielsuche:** Gesuche und Meldungen werden sieben Tage nach dem Termin automatisch gelöscht (täglich).
+- **Platzbuchungen** werden vier Wochen nach dem Spiel mit allen Namen automatisch gelöscht, abgesagte am Tag nach dem Termin (täglich).
 - **Gegner am Spieltag** werden ein Jahr nach dem Spieltag automatisch gelöscht, der Stand bleibt (Abschnitt 3).
 - Sonst speichert Courtfunk die Daten, solange dein Konto bzw. der Verein besteht. Der Verein kann einzelne Einträge (z. B. alte Spieltage) jederzeit löschen.
 - **Sicherungskopien:** Supabase erstellt regelmäßig Sicherungskopien der Datenbank. Gelöschte Daten können darin noch bis zu deren Ablauf (in der Regel wenige Tage) enthalten sein und werden dann überschrieben.
@@ -335,6 +349,7 @@ Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden
 - **Chat:** Im Chat einer Jugendmannschaft lesen und schreiben alle, die dazugehören: Kinder mit eigenem Konto, verbundene Eltern und die Mannschaftsführung. Ein Kind mit eigenem Konto ist Mitglied des Vereins und liest auch im Vereins-Chat mit. Private Nachrichten zwischen zwei Personen gibt es nicht. Jeder Beitrag lässt sich melden.
 - **Veranstaltungen:** Für ein Kind ohne eigenes Konto antworten die Eltern. Ob ein Name von einem Kind ist, zeigt Courtfunk dort nicht an.
 - **Spielsuche:** Ein Kind mit eigenem Konto ist Mitglied des Vereins und kann wie alle Mitglieder Gesuche sehen, einstellen und sich melden. Courtfunk speichert kein Alter und kann Jugendliche dort nicht kennzeichnen.
+- **Platzbuchungen:** Für ein Kind ohne eigenes Konto buchen die Eltern. Ist jemand aus einer Jugendmannschaft dabei, steht im Plan für alle anderen nur „belegt“, egal, was der Verein sonst eingestellt hat. Weil Courtfunk kein Alter speichert, erkennt es Jugendliche mit eigenem Konto nur, wenn sie in einer Jugendmannschaft gemeldet oder als Jugend gekennzeichnet sind.
 - **Neues und Erinnerungen:** Hat das Kind kein eigenes Konto, bekommen verbundene Eltern die Einträge, z. B. „Dein Kind spielt Einzel 3“ – ohne den Namen des Kindes. Mit eigenem Konto bekommt sie das Kind selbst. Dasselbe gilt für Mitteilungen auf dem Handy, wenn die Person sie dort erlaubt hat.
 - **Mannschaftskasse:** Führt eine Jugendmannschaft eine Kasse, stehen dort auch Einzahlungen, Auslagen und die Abrechnung für das Kind. Verbundene Eltern sehen sie, dazu Kassenstand und Ausgaben der Mannschaft; die Beträge anderer Kinder sehen sie nicht (Abschnitt 3, „Mannschaftskasse“).
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
