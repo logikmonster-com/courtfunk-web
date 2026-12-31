@@ -5,7 +5,7 @@ permalink: /avv/
 # Aktuelle Version – gleich wie `avvVersion` und `avvVersionVom` in der App
 # (courtfunk: lib/data/avv.dart) und `public.avv_version()` auf dem Server.
 avv_version: "1.1"
-avv_stand: "11.01.2027"
+avv_stand: "04.01.2027"
 ---
 # Vertrag zur Auftragsverarbeitung
 
