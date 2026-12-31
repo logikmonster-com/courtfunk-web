@@ -5,7 +5,7 @@ permalink: /datenschutz/
 ---
 # Datenschutzerklärung
 
-Stand: 30. Dezember 2026
+Stand: 31. Dezember 2026
 
 <div class="flaeche" markdown="1">
 **Entwurf.** Diese Erklärung beschreibt ehrlich, was Courtfunk heute tatsächlich tut und was in den nächsten Schritten geplant ist. Sie ist noch **nicht fachlich (juristisch) geprüft** und wird vor dem Start mit echten Vereinen fachlich geprüft. Bis dahin läuft Courtfunk nur in einer Testphase.
@@ -62,7 +62,7 @@ Mit jedem Verein, der Courtfunk nutzt, besteht ein **[Vertrag zur Auftragsverarb
 | Verein: Name, Kürzel, Ort, Webseite, Farben, Logo, Einladungscode | Darstellung, Beitritt |
 | **Orte:** Name, Straße, PLZ und Ort von Anlagen und Hallen, die Vereinsleitung oder Mannschaftsführung einträgt, und welche davon die Heimanlage ist | Orte bei Terminen antippen statt abtippen, Adresse am Spieltag. Orte aus privaten Trainings kommen nie von selbst in die Liste |
 | **Plätze und Buchungsregeln:** Name, Anlage, Belag, Licht, Öffnungszeit und Saison der Plätze; wie lange, wie weit im Voraus und wie oft gebucht werden darf | Plätze eintragen und buchen; keine Angaben zu Personen |
-| **Platzbuchungen:** Platz, Beginn und Ende, Einzel oder Doppel, wer spielt, wie viele Gäste (ohne Namen), bis wann abgesagt werden kann | Tagesplan der Plätze, faire Verteilung (siehe unten) |
+| **Platzbuchungen:** Platz, Beginn und Ende, Einzel oder Doppel, wer spielt, wie viele Gäste (ohne Namen), ob jemand aus der Jugend dabei war (damit die Buchung für andere „belegt“ bleibt), bis wann abgesagt werden kann | Tagesplan der Plätze, faire Verteilung (siehe unten) |
 | **Platzsperren:** Platz, Beginn und Ende, Grund (Heimspiel, Training, Turnier, Veranstaltung, Platzpflege, Wetter oder anderes), freiwillig ein kurzer Text; wie viele Plätze eine Mannschaft bei Heimspielen braucht | freie Plätze für Spieltage, Training und Pflege (siehe unten) |
 | Mitgliedschaft: Rolle (Vereinsleitung/Mitglied), Status (wartet/bestätigt) | Zugriff auf die Vereinsdaten |
 | Mannschaften: Name, Saison, Liga, Spielformat | Organisation |
@@ -358,7 +358,7 @@ Bei Kindern gilt in Courtfunk: so wenig wie möglich, und die Eltern entscheiden
 - **Chat:** Im Chat einer Jugendmannschaft lesen und schreiben alle, die dazugehören: Kinder mit eigenem Konto, verbundene Eltern und die Mannschaftsführung. Ein Kind mit eigenem Konto ist Mitglied des Vereins und liest auch im Vereins-Chat mit. Private Nachrichten zwischen zwei Personen gibt es nicht. Jeder Beitrag lässt sich melden.
 - **Veranstaltungen:** Für ein Kind ohne eigenes Konto antworten die Eltern. Ob ein Name von einem Kind ist, zeigt Courtfunk dort nicht an.
 - **Spielsuche:** Ein Kind mit eigenem Konto ist Mitglied des Vereins und kann wie alle Mitglieder Gesuche sehen, einstellen und sich melden. Courtfunk speichert kein Alter und kann Jugendliche dort nicht kennzeichnen.
-- **Platzbuchungen:** Für ein Kind ohne eigenes Konto buchen die Eltern. Ist jemand aus einer Jugendmannschaft dabei, steht im Plan für alle anderen nur „belegt“, egal, was der Verein sonst eingestellt hat. Weil Courtfunk kein Alter speichert, erkennt es Jugendliche mit eigenem Konto nur, wenn sie in einer Jugendmannschaft gemeldet oder als Jugend gekennzeichnet sind.
+- **Platzbuchungen:** Für ein Kind ohne eigenes Konto buchen die Eltern. Ist jemand aus einer Jugendmannschaft dabei, steht im Plan für alle anderen nur „belegt“, egal, was der Verein sonst eingestellt hat. Das bleibt für diese Buchung so, auch wenn die Person später nicht mehr zur Jugend gehört oder die Mannschaft gelöscht wird. Weil Courtfunk kein Alter speichert, erkennt es Jugendliche mit eigenem Konto nur, wenn sie in einer Jugendmannschaft gemeldet oder als Jugend gekennzeichnet sind.
 - **Neues und Erinnerungen:** Hat das Kind kein eigenes Konto, bekommen verbundene Eltern die Einträge, z. B. „Dein Kind spielt Einzel 3“ – ohne den Namen des Kindes. Mit eigenem Konto bekommt sie das Kind selbst. Dasselbe gilt für Mitteilungen auf dem Handy, wenn die Person sie dort erlaubt hat.
 - **Mannschaftskasse:** Führt eine Jugendmannschaft eine Kasse, stehen dort auch Einzahlungen, Auslagen und die Abrechnung für das Kind. Verbundene Eltern sehen sie, dazu Kassenstand und Ausgaben der Mannschaft; die Beträge anderer Kinder sehen sie nicht (Abschnitt 3, „Mannschaftskasse“).
 - **Codes** sind zufällig, gelten bis zum Zurückziehen oder Erneuern und lassen sich nur von Mannschaftsführung bzw. Eltern anzeigen. Nach zehn Fehlversuchen in einer Stunde ist das Einlösen kurz gesperrt; dafür merkt sich Courtfunk nur Konto und Zeitpunkt des Fehlversuchs.
