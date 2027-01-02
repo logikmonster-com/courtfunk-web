@@ -323,11 +323,12 @@
         const mtb = isMatchTiebreak(i, thirdSet);
         const was = i < before.sets.length ? setWinner(before.sets[i], mtb) : null;
         const now = setWinner(after.sets[i], mtb);
-        // Live gezählter Tiebreak (#37): "Tiebreak an … 7:5".
+        // Live gezählter Tiebreak (#37): "Tiebreak an … 7:5". Live zählen beide Seiten,
+        // nachgetragen steht oft nur die des Verlierers (courtfunk#229).
         const b = i < before.sets.length ? before.sets[i] : { own: 0, opp: 0 };
         const a = after.sets[i];
-        if (was === null && now !== null && !mtb && isSixAll(b) && isTiebreakSet(a) && hasTiebreak(a)) {
-          const pts = o.games(a.tbOwn || 0, a.tbOpp || 0);
+        if (was === null && now !== null && !mtb && isSixAll(b) && isTiebreakSet(a) && a.tbOwn != null && a.tbOpp != null) {
+          const pts = o.games(a.tbOwn, a.tbOpp);
           out.push(now === 'own' ? ['tiebreakWon', 'Tiebreak an ' + us + ' ' + pts] : ['tiebreakLost', 'Tiebreak an ' + opponent + ' ' + pts]);
         }
         if (was !== null || now === null || (matchOver && i === after.sets.length - 1)) continue;
@@ -341,6 +342,59 @@
           : ['matchLost', 'Verloren ' + o.sets(after, thirdSet)]);
       }
     }
+    return out;
+  }
+
+  /** Kann eine Partie vom Stand before im Spiel zu after kommen? (_fuehrtZu in der App, courtfunk#229) */
+  function fuehrtZu(before, after, thirdSet) {
+    if (isFinished(before)) return false;
+    if (after.outcome === 'walkover') return true;
+    if (before.sets.length > after.sets.length) return false;
+    return before.sets.every((b, i) => {
+      const a = after.sets[i];
+      if (setWinner(b, isMatchTiebreak(i, thirdSet)) !== null) return sameSet(a, b);
+      if (a.own < b.own || a.opp < b.opp) return false;
+      const gleich = a.own === b.own && a.opp === b.opp;
+      return !(gleich && ((a.tbOwn || 0) < (b.tbOwn || 0) || (a.tbOpp || 0) < (b.tbOpp || 0)));
+    });
+  }
+
+  /**
+   * Nimmt den neuen Stand in den Weg einer Partie auf (_fortschreiben in der App, courtfunk#229).
+   * Eine Berichtigung ersetzt das Falsche: Frühere Sätze werden an ihrer Stelle berichtigt,
+   * Schritte, die nicht mehr zum nächsten führen, fallen samt Einträgen weg.
+   */
+  function fortschreiben(path, e, after, thirdSet) {
+    const back = path.findIndex((st) => sameScore(st.state, after));
+    if (back >= 0) { path.splice(back + 1); return; }
+    const last = path[path.length - 1].state;
+    if (last.outcome === 'normal' && after.outcome === 'normal' && last.sets.length === after.sets.length) {
+      last.sets.forEach((alt, i) => {
+        const neu = after.sets[i];
+        const nurTiebreak = alt.own === neu.own && alt.opp === neu.opp && setWinner(alt, isMatchTiebreak(i, thirdSet)) !== null;
+        if (sameSet(alt, neu) || (i === last.sets.length - 1 && !nurTiebreak)) return;
+        path.forEach((st, k) => {
+          if (st.state.sets.length <= i || !sameSet(st.state.sets[i], alt)) return;
+          path[k] = { event: st.event, state: Object.assign({}, st.state, { sets: st.state.sets.map((x, n) => (n === i ? neu : x)) }) };
+        });
+      });
+    }
+    const top = path[path.length - 1];
+    const gleicheSaetze = top.state.sets.length === after.sets.length && top.state.sets.every((x, i) => sameSet(x, after.sets[i]));
+    if (gleicheSaetze && top.state.outcome === after.outcome) path[path.length - 1] = { event: top.event, state: after };
+    else path.push({ event: e, state: after });
+    for (let k = path.length - 2; k > 0; k--) {
+      if (!fuehrtZu(path[k].state, path[k + 1].state, thirdSet)) path.splice(k, 1);
+    }
+  }
+
+  /**
+   * Der Weg einer Partie ohne das Berichtigte (_bereinigt in der App). Erst am Ende gerechnet:
+   * Ein versehentliches Minus nähme sonst Schritte weg, die nach "Rückgängig" wieder gelten.
+   */
+  function bereinigt(path, thirdSet) {
+    const out = [path[0]];
+    for (const st of path.slice(1)) fortschreiben(out, st.event, st.state, thirdSet);
     return out;
   }
 
@@ -367,6 +421,7 @@
       } else if (e.action === 'finalize') finals.push(e);
       else if (e.action === 'reopen') finals.pop();
     }
+    for (const [r, path] of paths) paths.set(r, bereinigt(path, thirdSet));
     const steps = [];
     for (const [r, path] of paths) for (let i = 1; i < path.length; i++) steps.push([r, path[i], path[i - 1].state]);
     steps.sort((a, b) => a[1].event.id - b[1].event.id);

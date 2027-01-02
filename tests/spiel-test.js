@@ -88,6 +88,16 @@
   const tbEvents = [tbEv(30, [[6, 6]], 'live'), tbEv(31, [[6, 6, 6, 5]], 'live'), tbEv(32, [[7, 6, 7, 5]], 'live')];
   eq('Ticker: Tiebreak an … (Heim)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', H).map((t) => t.text), ['Tiebreak an TCS 7:5', 'Satz an TCS 7:6 (7:5)']);
   eq('Ticker: Tiebreak an … (Auswärts gedreht)', L.autoTicker(tbEvents, {}, MT, 'TCS', 'TC Gegner', A).map((t) => t.text), ['Tiebreak an TCS 5:7', 'Satz an TCS 6:7 (5:7)']);
+
+  // Korrekturen (courtfunk#229, test/ergebnisse229_test.dart)
+  const gehalten = [[1, 0], [1, 1], [2, 1], [2, 2], [3, 2], [3, 1], [3, 2]].map((x, i) => tbEv(40 + i, [x], 'live'));
+  eq('Ticker: versehentliches Minus und zurück ergibt kein Break', L.autoTicker(gehalten, { 'single-1': 'own' }, MT, 'TCS', 'TC Gegner', H).map((t) => t.text), []);
+  eq('Ticker: Tiebreak-Stand nachgetragen, kein Tiebreak-Eintrag', L.autoTicker([tbEv(30, [[6, 6]], 'live'), tbEv(31, [[7, 6]], 'live'), tbEv(32, [[7, 6, null, 5]], 'live')].map((e) => (e.id === 32 ? Object.assign({}, e, { after: Object.assign({}, e.after, { sets: [{ own: 7, opp: 6, tb_opp: 5 }] }) }) : e)), {}, MT, 'TCS', 'TC Gegner', H).map((t) => t.text), ['Satz an TCS 7:6 (7:5)']);
+  const tk = (states, first) => L.autoTicker(states.map(([sets, status, winner, outcome], i) => ev(40 + i, 'single-1', st(sets, status, winner, outcome))), { 'single-1': first || null }, MT, 'TCS', 'TC Gegner').map((t) => t.text);
+  eq('Ergebnis berichtigt', tk([[[[6, 4], [6, 3]], 'finished', 'own'], [[[6, 4], [6, 2]], 'finished', 'own']]), ['Satz an TCS 6:4', 'Gewonnen 6:4 6:2', 'Zwischenstand 1:0']);
+  eq('Kampflos für die falsche Seite', tk([[[], 'finished', 'own', 'walkover'], [[], 'finished', 'opp', 'walkover']]), ['Kampflos an TC Gegner', 'Zwischenstand 0:1']);
+  eq('Fertiger Satz berichtigt', tk([[[[5, 4]], 'live'], [[[6, 4]], 'live'], [[[6, 3]], 'live']]), ['Satz an TCS 6:3']);
+  eq('Früherer Satz berichtigt, Breaks danach bleiben', tk([[[[5, 4]], 'live'], [[[6, 4]], 'live'], [[[6, 4], [1, 0]], 'live'], [[[6, 4], [2, 0]], 'live'], [[[4, 6], [2, 0]], 'live']], 'own'), ['Satz an TC Gegner 4:6', 'Break zum 2:0']);
   eq('Rechnen bleibt aus eigener Sicht', L.totals(sc([[6, 4], [6, 3]], 'finished', 'own'), MT).points, [1, 0]);
 
   // Gegner am Spieltag (courtfunk#40): Server kürzt, Seite ordnet nur an.
